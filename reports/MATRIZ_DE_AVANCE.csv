@@ -1,0 +1,7 @@
+etapa,estado,evidencia
+1,en ejecución,docs/FUENTES_BASE.sha256
+2,en diseño,03_arquitectura/CONTRATO_FUNCIONAL.json
+3,en ejecución,06_codigo_referencia/test_modelo_logico.py
+4,en edición,04_qa/METODOLOGIA_APLICADA_CANONICA.md
+5,planificada,02_pliego/MATRIZ_TRAZABILIDAD.csv
+6,planificada,scripts/preflight.sh
