@@ -1,0 +1,12 @@
+flanco,evento,READY,B7..B0,D7..D0,MON,FIN,estado_antes,INICIO_antes,estado_despues,CRED_despues,R2..R0_despues,Y7_N..Y0_N_despues,cuenta_despues
+1,reset liberado; sincronizadores en arranque,0,11111111,00000000,0,0,E3,0,E3,0,000,11111111,0
+2,liberacion completa,1,11111111,00000000,0,0,E3,0,E0,0,000,11111111,0
+3,aceptar moneda,1,11111111,00000000,1,0,E0,0,E1,1,000,11111111,0
+4,B5 sin existencia,1,11011111,00000100,0,0,E1,0,E1,1,000,11111111,0
+5,B2 y B1 con producto,1,11111001,00000110,0,0,E1,1,E2_captura,1,010,11111111,0
+6,tecla cambia a B7; primera habilitacion para canal 2,1,01111111,10000000,0,0,E2_captura,0,E2_marcha,1,010,11111011,0
+7,moneda durante marcha,1,01111111,00000000,1,0,E2_marcha,0,E2_marcha,1,010,11111011,1
+8,FIN muestreado,1,01111111,00000000,0,1,E2_marcha,0,E3,0,010,11111111,2
+9,tecla aun pulsada,1,01111111,11111111,0,0,E3,0,E3,0,010,11111111,0
+10,reposo,1,11111111,00000000,0,0,E3,0,E0,0,010,11111111,0
+11,sin credito,1,11111011,11111111,0,0,E0,0,E0,0,010,11111111,0
