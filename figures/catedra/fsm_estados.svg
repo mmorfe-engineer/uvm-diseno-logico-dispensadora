@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img">
+<title>Máquina de Estados Finitos (FSM) de Control de Ciclo</title>
+<rect width="960" height="420" fill="#ffffff"/>
+<rect x="10" y="10" width="940" height="400" rx="8" fill="#fbfcfd" stroke="#a5b7a4" stroke-width="2"/>
+<text x="25" y="40" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#036f6d">MÁQUINA DE ESTADOS FINITOS (FSM) DE CONTROL DE CICLO</text>
+<text x="25" y="62" font-family="Arial, Liberation Sans, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#142e35">Autómata síncrono para autorización exclusiva, retención y despacho seguro (100 Hz)</text>
+<rect x="40" y="140" width="120" height="80" rx="10" fill="#f3f5ef" stroke="#036f6d" stroke-width="2"/>
+<text x="100" y="170" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#036f6d">E0</text>
+<text x="100" y="195" font-family="Arial, Liberation Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#142e35">ESPERA</text>
+<text x="100" y="212" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#142e35">CRED=0, RUN=0</text>
+<rect x="210" y="140" width="130" height="80" rx="10" fill="#f3f5ef" stroke="#036f6d" stroke-width="2"/>
+<text x="275" y="170" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#036f6d">E1</text>
+<text x="275" y="195" font-family="Arial, Liberation Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#142e35">SELECCIÓN</text>
+<text x="275" y="212" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#142e35">CRED=1, RUN=0</text>
+<rect x="390" y="140" width="140" height="80" rx="10" fill="#e8f4f3" stroke="#b54f28" stroke-width="2"/>
+<text x="460" y="168" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#b54f28">E2 CAPTURA</text>
+<text x="460" y="190" font-family="Arial, Liberation Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#142e35">LOAD R2..R0</text>
+<text x="460" y="208" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#142e35">Salidas inhibidas (1)</text>
+<rect x="580" y="140" width="140" height="80" rx="10" fill="#fbeee6" stroke="#b54f28" stroke-width="3"/>
+<text x="650" y="168" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#b54f28">E2 MARCHA</text>
+<text x="650" y="190" font-family="Arial, Liberation Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#142e35">RUN=1 (HAB)</text>
+<text x="650" y="208" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#c62828">1 canal activo (0)</text>
+<rect x="770" y="140" width="140" height="80" rx="10" fill="#f3f5ef" stroke="#2e7d32" stroke-width="2"/>
+<text x="840" y="168" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#2e7d32">E3</text>
+<text x="840" y="190" font-family="Arial, Liberation Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#142e35">LIBERACIÓN</text>
+<text x="840" y="208" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#142e35">LOCK, espera reposo</text>
+<rect x="485" y="290" width="140" height="80" rx="10" fill="#fdecea" stroke="#c62828" stroke-width="2"/>
+<text x="555" y="318" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#c62828">E4</text>
+<text x="555" y="340" font-family="Arial, Liberation Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#c62828">FALLO / TC</text>
+<text x="555" y="358" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#142e35">Bloqueo hasta Reset</text>
+<line x1="160" y1="180" x2="210" y2="180" stroke="#036f6d" stroke-width="2"/>
+<polygon points="210,180 203.0717967697245,184.0 203.0717967697245,176.0" fill="#036f6d"/>
+<text x="185" y="170" font-family="Arial, Liberation Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#036f6d">MON↑</text>
+<line x1="340" y1="180" x2="390" y2="180" stroke="#036f6d" stroke-width="2"/>
+<polygon points="390,180 383.0717967697245,184.0 383.0717967697245,176.0" fill="#036f6d"/>
+<text x="365" y="160" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#036f6d">SEL_VAL</text>
+<text x="365" y="172" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#036f6d">∧ DISP_SEL</text>
+<line x1="530" y1="180" x2="580" y2="180" stroke="#b54f28" stroke-width="2"/>
+<polygon points="580,180 573.0717967697245,184.0 573.0717967697245,176.0" fill="#b54f28"/>
+<text x="555" y="170" font-family="Arial, Liberation Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#b54f28">FIN=0</text>
+<line x1="720" y1="180" x2="770" y2="180" stroke="#2e7d32" stroke-width="2"/>
+<polygon points="770,180 763.0717967697245,184.0 763.0717967697245,176.0" fill="#2e7d32"/>
+<text x="745" y="160" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#2e7d32">FIN=1 ∧</text>
+<text x="745" y="172" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#2e7d32">TC=0</text>
+<line x1="840" y1="140" x2="840" y2="95" stroke="#2e7d32" stroke-width="2"/>
+<line x1="840" y1="95" x2="100" y2="95" stroke="#2e7d32" stroke-width="2"/>
+<line x1="100" y1="95" x2="100" y2="140" stroke="#2e7d32" stroke-width="2"/>
+<polygon points="100,140 96.0,133.0717967697245 104.0,133.0717967697245" fill="#2e7d32"/>
+<text x="470" y="85" font-family="Arial, Liberation Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#2e7d32">Teclas libres ∧ ¬MON ∧ ¬FIN ∧ READY</text>
+<line x1="630" y1="220" x2="580" y2="290" stroke="#c62828" stroke-width="2"/>
+<polygon points="580,290 580.7720024464572,282.0373363613258 587.2818702161111,286.68724191107856" fill="#c62828"/>
+<text x="630" y="260" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="700" text-anchor="start" fill="#c62828">TC=1 (timeout)</text>
+<line x1="440" y1="220" x2="500" y2="290" stroke="#c62828" stroke-width="1" stroke-dasharray="4,2"/>
+<polygon points="500,290 492.4541586947257,287.3428814487086 498.5282115136481,282.1365504610609" fill="#c62828"/>
+<text x="435" y="260" font-family="Arial, Liberation Sans, sans-serif" font-size="9" font-weight="400" text-anchor="start" fill="#c62828">FIN=1 (anomalía)</text>
+<line x1="625" y1="330" x2="840" y2="330" stroke="#142e35" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="840" y1="330" x2="840" y2="220" stroke="#142e35" stroke-width="1"/>
+<polygon points="840,220 844.0,226.9282032302755 836.0,226.9282032302755" fill="#142e35"/>
+<text x="730" y="345" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#142e35">RESET_N=0 (manual)</text>
+</svg>
