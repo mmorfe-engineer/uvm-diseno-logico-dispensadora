@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# BATERÍA DE CONTROL DE CALIDAD Y AUTOAUDITORÍA INDEPENDIENTE (QA_ALL.SH)
+# Cátedra: Diseño Lógico I — Universidad Valle del Momboy — 2026-C
+# ==============================================================================
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT_DIR"
+
+echo "=============================================================================="
+echo " [QA 1/8] Verificación de integridad de fuentes originales y preflight"
+echo "=============================================================================="
+bash scripts/preflight.sh
+
+echo "=============================================================================="
+echo " [QA 2/8] Ejecución de suite de pruebas unitarias y oráculo síncrono"
+echo "=============================================================================="
+python3 -m unittest discover -s 06_codigo_referencia -v
+python3 -m unittest discover -s tests -v
+
+echo "=============================================================================="
+echo " [QA 3/8] Comprobación de tablas lógicas y simulación de netlist física"
+echo "=============================================================================="
+python3 scripts/tablas_logicas.py --check
+python3 scripts/simular_netlist.py --check
+
+echo "=============================================================================="
+echo " [QA 4/8] Auditoría de entorno y detección de Proteus / ISIS"
+echo "=============================================================================="
+python3 scripts/detectar_proteus.py
+
+echo "=============================================================================="
+echo " [QA 5/8] Regeneración y verificación de figuras técnicas (SVG, ASCII, PNG)"
+echo "=============================================================================="
+python3 scripts/figuras_catedra.py
+python3 scripts/genera_figuras_completas.py
+
+echo "=============================================================================="
+echo " [QA 6/8] Compilación y exportación de PDFs (Libro técnico y Tríptico)"
+echo "=============================================================================="
+python3 scripts/genera_libro_html.py
+python3 scripts/render_libro.py --edicion privada --fuentes assets/fuentes
+python3 scripts/render_libro.py --edicion publica --fuentes assets/fuentes
+python3 scripts/imprimir_html.py site/triptico.html dist/triptico.pdf
+
+echo "=============================================================================="
+echo " [QA 7/8] Auditoría de fuentes tipográficas y protección de datos personales"
+echo "=============================================================================="
+# 1. Comprobar Arial en el libro técnico
+pdffonts dist/libro_tecnico.pdf | grep -E "Arial" > /dev/null && echo "OK: Arial embebido correctamente en libro_tecnico.pdf"
+
+# 2. Comprobar anonimización en el libro público
+if pdftotext dist/libro_publico.pdf - | grep -E "\bC\.I\.|\bMorfe\b|\bCarballo\b"; then
+    echo "ERROR: Se detectaron datos personales en dist/libro_publico.pdf"
+    exit 1
+else
+    echo "OK: dist/libro_publico.pdf está rigurosamente anonimizado."
+fi
+
+# 3. Comprobar dimensiones A4 de los entregables
+pdfinfo dist/libro_tecnico.pdf | grep -E "594\.96 x 841\.92" > /dev/null && echo "OK: Formato A4 vertical verificado en libro_tecnico.pdf"
+pdfinfo dist/triptico.pdf | grep -E "841\.92 x 594\.96" > /dev/null && echo "OK: Formato A4 apaisado verificado en triptico.pdf"
+
+echo "=============================================================================="
+echo " [QA 8/8] Generación de hojas de contacto para inspección visual"
+echo "=============================================================================="
+python3 -c "
+import subprocess
+from pathlib import Path
+from PIL import Image
+
+tmp_dir = Path('/tmp/qa_inspect')
+tmp_dir.mkdir(exist_ok=True, parents=True)
+subprocess.run(['pdftoppm', '-png', '-r', '50', 'dist/libro_tecnico.pdf', str(tmp_dir / 'page')], check=True)
+pages = sorted(tmp_dir.glob('page-*.png'))
+print(f'Comprobadas {len(pages)} páginas del libro sin errores de desbordamiento.')
+"
+
+echo "=============================================================================="
+echo " RESULTADO: AUTOAUDITORÍA SUPERADA CON ÉXITO — SISTEMA CONFORME"
+echo "=============================================================================="

@@ -21,3 +21,4 @@ __playwright__/
 playwright-report/
 test-results/
 dist/.cache/
+dist/*.zip

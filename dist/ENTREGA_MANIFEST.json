@@ -1,0 +1,112 @@
+{
+  "institucion": "Universidad Valle del Momboy",
+  "carrera": "Ingeniería de la Computación",
+  "catedra": "Diseño Lógico I",
+  "periodo": "2026-C",
+  "proyecto": "Dispensadora Automática de Ocho Golosinas TTL",
+  "fecha_entrega_oficial": "2026-11-30T23:00:00-04:00",
+  "entregables": [
+    {
+      "archivo": "dist/libro_tecnico.pdf",
+      "descripcion": "Libro técnico académico completo con portada oficial (26 págs, A4 portrait, Arial 12pt)",
+      "tamano_bytes": 1261682,
+      "sha256": "ca6f9d210d2d7216585da8e60c3e6d838548afdfdb6212a6f3eb9a68d90ec1a5"
+    },
+    {
+      "archivo": "dist/libro_publico.pdf",
+      "descripcion": "Edición pública institucional anonimizada para difusión libre",
+      "tamano_bytes": 1261374,
+      "sha256": "881ac0c782292b330bd4f277da8875e44e96cf7df7775a620f55282d00bc94af"
+    },
+    {
+      "archivo": "dist/triptico.pdf",
+      "descripcion": "Tríptico digital en formato revista tecnológica (2 págs A4 landscape, 6 paneles)",
+      "tamano_bytes": 459385,
+      "sha256": "76486f4607e4752accef402da195506c3884bde6568beb4fcb2db98100dda860"
+    },
+    {
+      "archivo": "site/index.html",
+      "descripcion": "Código fuente semántico del libro técnico en HTML5",
+      "tamano_bytes": 87601,
+      "sha256": "8dec8643e8429fc77cee9f67fe73e3497c856f8c65d771ac5e7cb8e159d02fe7"
+    },
+    {
+      "archivo": "site/libro.css",
+      "descripcion": "Hoja de estilos editorial para impresión y maquetación A4",
+      "tamano_bytes": 8484,
+      "sha256": "00f50cd0836ea7117344a8005bea9fa5b52e882a0a889fd204a9c091b57b90a3"
+    },
+    {
+      "archivo": "site/triptico.html",
+      "descripcion": "Código fuente semántico del tríptico digital en HTML5",
+      "tamano_bytes": 4162,
+      "sha256": "0da7c31fa25719233cdf53a3ede63fe33e1b0d50475d7435d0d102da752c3734"
+    },
+    {
+      "archivo": "site/triptico.css",
+      "descripcion": "Hoja de estilos del tríptico digital para impresión apaisada",
+      "tamano_bytes": 2442,
+      "sha256": "4acc940ec8479dc2764e8d4a3801f0d56f8d82944e12c8ed069772c6a1449768"
+    },
+    {
+      "archivo": "circuits/NETLIST.csv",
+      "descripcion": "Lista de conexiones físicas nodo a nodo (209 componentes, 858 contactos)",
+      "tamano_bytes": 21709,
+      "sha256": "9117f9567d3225a85e8a42093bb57000080385b8f0829b39b171c0e220c57080"
+    },
+    {
+      "archivo": "circuits/BOM.csv",
+      "descripcion": "Lista consolidada de materiales y componentes del sistema",
+      "tamano_bytes": 1583,
+      "sha256": "727384f5511fdb011275d0c876392727bde61a5a1025779a9b0d81beff1d0f7a"
+    },
+    {
+      "archivo": "defensa/GUION_VIDEO.md",
+      "descripcion": "Guion y escaleta técnica para producción del video explicativo",
+      "tamano_bytes": 8677,
+      "sha256": "8ece5d265d3e81e9522e3a2b763b5fe25d155bc2ff5e191f5b564e199cd1c004"
+    },
+    {
+      "archivo": "defensa/GUION_DEFENSA.md",
+      "descripcion": "Estrategia de exposición y asignación de roles para la defensa técnica",
+      "tamano_bytes": 4695,
+      "sha256": "a738c466ea1b4e132b13de69862f975faf8043172a2648dcf21de9a35cc7e4e5"
+    },
+    {
+      "archivo": "defensa/BANCO_PREGUNTAS_JURADO.md",
+      "descripcion": "Banco de preguntas técnicas y respuestas canónicas para el jurado",
+      "tamano_bytes": 7832,
+      "sha256": "b9368a218a0f6119bad7cdda1c3247894424d4f53f7aee47c46ca644c6df2dbd"
+    },
+    {
+      "archivo": "reports/INFORME_DE_CIERRE.md",
+      "descripcion": "Informe formal de cierre de ejecución autónoma",
+      "tamano_bytes": 5185,
+      "sha256": "a7977dfb8c205cb9b375640ab3b78b2518f9e294ef0e6509121307b4b1f05d67"
+    },
+    {
+      "archivo": "reports/ESTADO_ACTUAL.md",
+      "descripcion": "Registro de estado actual y reportes por hitos",
+      "tamano_bytes": 3246,
+      "sha256": "e323bed1856b4b38f23b2f311cadc0904a532c15bcd61162a788ed9ef1892c3d"
+    },
+    {
+      "archivo": "reports/hoja_contacto_libro.png",
+      "descripcion": "Hoja de contacto con miniaturas de las 26 páginas del libro",
+      "tamano_bytes": 2429967,
+      "sha256": "63f7a6340557009cf6287956ab80553c86776dda3862a42a00b058ef4573e308"
+    },
+    {
+      "archivo": "reports/hoja_contacto_triptico.png",
+      "descripcion": "Hoja de contacto con miniaturas de las 2 páginas del tríptico",
+      "tamano_bytes": 432173,
+      "sha256": "22306d0a300be522b96ab9661fee69758f250cde81a6f73e88b5231ded31f4c3"
+    },
+    {
+      "archivo": "tests/tablas/netlist.vcd",
+      "descripcion": "Registro estándar de simulación digital Value Change Dump",
+      "tamano_bytes": 11505,
+      "sha256": "25c761c857fb1aa0b14224d29f3dfb9c1241d2165e3d04ea975087493c72b7bf"
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 etapa,estado,evidencia
-1,en ejecución,docs/FUENTES_BASE.sha256
-2,en diseño,03_arquitectura/CONTRATO_FUNCIONAL.json
-3,en ejecución,06_codigo_referencia/test_modelo_logico.py
-4,en edición,04_qa/METODOLOGIA_APLICADA_CANONICA.md
-5,planificada,02_pliego/MATRIZ_TRAZABILIDAD.csv
-6,planificada,scripts/preflight.sh
+FASE 0: Recuperación y auditoría,completada,docs/FUENTES_BASE.sha256; scripts/preflight.sh
+FASE 1: Ingeniería electrónica TTL,completada,03_arquitectura/CONTRATO_FUNCIONAL.json; circuits/NETLIST.csv; circuits/BOM.csv
+FASE 2: Desarrollo de cátedra,completada,figures/catedra/; site/index.html (Del Bit al Despacho)
+FASE 3: Simulación y modelado,completada,scripts/simular_netlist.py; tests/tablas/netlist.vcd; scripts/detectar_proteus.py
+FASE 4: Diseño físico de maqueta,completada,figures/catedra/maqueta_fisica.svg; circuits/BOM.csv
+FASE 5: Libro técnico editorial,completada,site/index.html; dist/libro_tecnico.pdf; dist/libro_publico.pdf
+FASE 6: Tríptico y recursos de defensa,completada,dist/triptico.pdf; defensa/GUION_VIDEO.md; defensa/BANCO_PREGUNTAS_JURADO.md
+FASE 7: Auditoría integral QA,completada,scripts/qa_all.sh; reports/hoja_contacto_libro.png

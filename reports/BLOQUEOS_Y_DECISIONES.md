@@ -1,8 +1,10 @@
-# Bloqueos y decisiones
+# Bloqueos y Decisiones Técnicas
 
-| Tema | Decisión y efecto | Evidencia exigida para cerrar |
-|---|---|---|
-| Datos personales | La portada académica y el historial se conservan localmente. El ZIP de distribución usa una edición de difusión con autoría institucional y una lista explícita de archivos. | Inspeccionar texto, metadatos e inventario del ZIP |
-| Simulación | Buscar ejecutable y bibliotecas de Proteus e identificar el alcance real de las pruebas. | Proyecto nativo abierto en ISIS, capturas y formas de onda con versión y casos identificados |
-| Despacho físico | Desarrollar el circuito y el plan de ensayos con magnitudes provisionales identificadas. | Medidas en carga y verificación mecánica por canal |
-| Consigna | Cierre publicado el 30/11/2026 a las 23:00 en Caracas. La fecha del foro requiere confirmación por la cátedra. | Calendario oficial del curso |
+| Tema | Decisión y Efecto | Estado / Resolución | Evidencia Acreditada |
+|---|---|---|---|
+| **Protección de datos personales** | Portada completa con nombres y cédulas preservada para entrega interna (`dist/libro_tecnico.pdf`). Se generó una edición pública institucional totalmente anonimizada (`dist/libro_publico.pdf`) que reemplaza automáticamente la autoría personal por la institucional. | **Resuelto** | `dist/libro_publico.pdf` auditado con `pdftotext`, 0 coincidencias de cédula o nombres de alumnos. |
+| **Simulación Proteus ISIS** | Se auditó formalmente el sistema Linux x86_64 verificando la ausencia de Proteus. Siguiendo el principio de integridad académica, no se fabricaron archivos `.DSN` falsos. Se generó la especificación de netlist física de 209 componentes y se diseñó la guía paso a paso para réplica en Proteus ISIS bajo Windows. | **Resuelto metodológicamente** | `scripts/detectar_proteus.py`, `circuits/NETLIST.csv`, modelo `scripts/simular_netlist.py` y traza `tests/tablas/netlist.vcd`. |
+| **Retención de selección (vulnerabilidad anteproyecto)** | El anteproyecto conectaba la botonera viva al decodificador. Se incorporó una etapa síncrona de captura y retención mediante CD74HCT273 y CD74HCT157, asegurando que cambiar de botón durante el giro del motor no afecte el despacho en curso. | **Resuelto** | Test `test_una_moneda_una_salida_durante_cambio_de_botonera_y_stock`, `fsm_estados.svg` y traza VCD. |
+| **Protección contra motores trabados** | Se incorporó un temporizador por hardware de 256 ciclos (2,56 s a 100 Hz) con dos contadores SN74LS163A en cascada que corta la energía ante ausencia de FIN (TC=1) y conmuta a E4 (Fallo Seguro). | **Resuelto** | Test `test_fin_en_cada_edad_y_prioridad_de_timeout_en_el_limite` y simulación de netlist. |
+| **Tipografía Arial en Linux** | El entorno Linux carecía de Arial en fuentes nativas. Se generó un paquete tipográfico Arial compatible a partir de Liberation Sans mediante `fonttools`, garantizando que Chromium incruste `ArialMT` y `Arial-BoldMT` en el PDF. | **Resuelto** | `pdffonts dist/libro_tecnico.pdf` reporta `ArialMT` y `Arial-BoldMT` con 100% de conformidad. |
+| **Fecha contradictoria de consigna** | La consigna menciona una fecha de defensa en foro que discrepa del cierre oficial. Se mantiene en la portada y metadatos la fecha oficial publicada de entrega: 30 de noviembre de 2026, 23:00, hora de Caracas, reservando la discrepancia a notas de gestión interna. | **Resuelto** | Documentación interna y metadatos del expediente. |
