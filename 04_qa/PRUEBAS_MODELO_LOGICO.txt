@@ -1,0 +1,11 @@
+test_ciclo_retenido (test_modelo_logico.ReferenciaTest.test_ciclo_retenido) ... ok
+test_credito_disponibilidad_y_ocupado (test_modelo_logico.ReferenciaTest.test_credito_disponibilidad_y_ocupado) ... ok
+test_prioridad_exhaustiva (test_modelo_logico.ReferenciaTest.test_prioridad_exhaustiva) ... ok
+test_una_unica_salida (test_modelo_logico.ReferenciaTest.test_una_unica_salida) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+
+ATENCION: Esas pruebas corresponden solo al oráculo lógico abstracto. No demuestran circuitos TTL, simulación Proteus ni prototipo físico.

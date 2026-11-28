@@ -1,0 +1,25 @@
+﻿ID,Area,Requisito,Origen,Evidencia requerida,Estado inicial
+R01,Pliego,"8 golosinas; compuertas, codificador, multiplexor, decodificador y demultiplexor",Enunciado + anteproyecto,Mapa pliego-a-evidencia y descomposición lógica,VERIFICAR
+R02,Pliego,Tríptico revista digital de seis paneles,Moodle copiado por el usuario,PDF y HTML tríptico con contenidos verificables,PENDIENTE
+R03,Pliego,"Simulación Proteus nativa, comprobada",Moodle,DSN/PDSPRJ + capturas + registro de ensayos,PENDIENTE
+R04,Pliego,Proyecto físico completamente operativo,Moodle,8 mecanismos y pruebas reales documentadas,PENDIENTE
+R05,Pliego,Video explicativo con demostración,Moodle,Archivo o enlace validado sin capturas ficticias,PENDIENTE
+R06,Pliego,Defensa en foro Chat jurado,Moodle,"Guion, Q&A; fecha a confirmar fuera del libro",PENDIENTE
+R07,Diseño,8 botones B0-B7 con prioridad B7 mayor,Anteproyecto p4-5,Tabla de verdad y pruebas selección múltiple,MODELADO
+R08,Diseño,"74LS148 salidas activas bajas, EI=0 y GS valida",Anteproyecto p4-5 + TI,"Pinout, tabla de verdad, inversión única y netlist",AUDITAR
+R09,Diseño,74LS151 D0-D7 disponibilidad real/interruptores,Anteproyecto p5 + TI,"Selección A B C, salida Y/W justificada y pruebas",AUDITAR
+R10,Diseño,74LS138 habilitaciones + 8 salidas bajas,Anteproyecto p5-6 + TI,"A0->A, A1->B, A2->C y G1/G2 correctos",AUDITAR
+R11,Diseño,74LS74 almacena crédito y reset seguro,Anteproyecto p5 + TI,"CLK pulso acondicionado, PRE/CLR, diagrama temporal",AUDITAR
+R12,Diseño,Registro de selección durante todo el despacho,Ampliación necesaria,"Máquina de estados, latch 3 bits y exclusión por OCUPADO",PENDIENTE
+R13,Diseño,Antirrebote del usuario y sensor de moneda,Ingeniería de implementación,Red de acondicionamiento y ensayos,PENDIENTE
+R14,Diseño,"8 actuadores, drivers y protección inductiva",Anteproyecto p5-6 + viabilidad,Circuito de potencia pin a pin y medidas de corriente,PENDIENTE
+R15,Diseño,FIN y reinicio seguro; timeout de fallo,Anteproyecto p6 + ampliación,Secuencia sin pulsos múltiples ni energía continua,PENDIENTE
+R16,Desarrollo de cátedra,"Tablas, Karnaugh, puertas equivalentes",Consigna docente,Explicación gate-level MUX/DEMUX/encoder/decoder y comparación CI,PENDIENTE
+R17,Editorial,"A4 vertical, Arial 12, interlineado 1.15 cuerpo",Observaciones del usuario,Medición CSS y exportación PDF A4 portrait,PENDIENTE
+R18,Editorial,"Diseño editorial revista, fotos pertinentes, no repetidas",Observaciones del usuario,"Inventario multimedia, créditos y diversidad visual",PENDIENTE
+R19,Editorial,"APA 7 citas, bibliografía y figuras 100 palabras",Observaciones del usuario,Citas auditadas y figuras con nota técnica original,PENDIENTE
+R20,Editorial,"Portada, índice, introducción, objetivos, bibliografía páginas propias",Observaciones del usuario,"QA de saltos, páginas, contenido no desbordado",PENDIENTE
+R21,QA,Sin evidencias simuladas/maqueta inventadas,Integridad académica,Manifiesto: conceptual/simulación real/foto real,PENDIENTE
+R22,QA,Diagramas editables con ASCII 1:1,Observaciones del usuario,DOT/SVG/PNG + ASCII + prueba correspondencia semántica,PENDIENTE
+R23,QA,Compilación y evidencia del video + tríptico,Pliego,Vincular entregables al expediente sin incluir análisis de gestión,PENDIENTE
+R24,Repositorio,"Git, historia, README y paquete reproducible",Objetivo del usuario,"Script de build, hashes, tags; push solo con autorización",PENDIENTE

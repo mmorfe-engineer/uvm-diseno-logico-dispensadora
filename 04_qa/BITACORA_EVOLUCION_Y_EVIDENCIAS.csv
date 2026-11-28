@@ -1,0 +1,11 @@
+id,etapa,actividad,hallazgo_o_resultado,evidencia,estado,observaciones
+I-001,Anteproyecto,Fuente canónica recibida,"7 páginas de objetivos, bloques, diagrama y conexiones funcionales",01_fuentes_originales/Anteproyecto_Dispensadora_Definitivo.pdf,Documentado,Contenido de referencia; no circuito físico
+I-002,Revisión de infografías,Primera lámina de estilo blueprint,"Detectadas denominaciones de integrados incorrectas, etiquetas deformadas y problemas de conexión",04_qa/AUDITORIA_HISTORICA.md,Documentado,Auditoría visual; no prueba electrónica
+I-003,Revisión de infografías,Segunda lámina ilustrada,Detectadas conexiones insuficientes y ausencia de detalle secuencial,04_qa/AUDITORIA_HISTORICA.md,Documentado,Iteración conceptual
+I-004,Revisión de arquitectura,Lámina técnica posterior,"Identificados problemas de inversores, GS/EI y correspondencia de bits/pines",04_qa/AUDITORIA_HISTORICA.md,Documentado,Requiere cotejo con hojas de datos
+I-005,Evaluación editorial,Versión v2 rechazada,"Desajustes de formato, etiquetas superpuestas, gráficos simplificados y foto repetida",04_qa/AUDITORIA_HISTORICA.md,Documentado,No constituir versión de entrega
+I-006,Modelo abstracto,Tests Python del comportamiento,Cuatro pruebas unitarias pasan en el modelo lógico de referencia,06_codigo_referencia/test_modelo_logico.py,Comprobado en entorno de referencia,No equivale a simulación en Proteus
+I-007,Diseño ejecutable,Arquitectura pin-a-pin,Pendiente de implementación y cotejo con datasheets,,No ejecutado,Mantener pendiente hasta evidenciar
+I-008,Simulación,Esquema Proteus ISIS,Pendiente de archivo DSN y ejecución,,No ejecutado,No inventar DSN
+I-009,Prototipo,Sistema electromecánico de 8 salidas,Pendiente de construcción y ensayo,,No ejecutado,No inventar fotografías
+I-010,Entrega,"Tríptico, video y defensa",Pendiente de derivar de sistema validado,,No ejecutado,No declarar aprobado

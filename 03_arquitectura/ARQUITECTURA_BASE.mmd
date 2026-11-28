@@ -1,0 +1,11 @@
+flowchart LR
+ B1[1. Selección B0-B7] -->|8 entradas activas bajas| B3[3. Codificador 74LS148]
+ B3 -->|A2 A1 A0| B4[4. MUX 74LS151]
+ B3 -->|A2 A1 A0| B6[6. Decoder 74LS138]
+ B3 -->|SEL_VAL| B5[5. Lógica y registro de ciclo]
+ B2[2. Sensor + 74LS74] -->|CRED| B5
+ B4 -->|DISP_SEL| B5
+ B5 -->|HAB y código retenido| B6
+ B6 -->|Y0-Y7 activas bajas| B7[7. Controladores y despacho]
+ B7 -->|FIN| B5
+ B5 -->|RESET| B2

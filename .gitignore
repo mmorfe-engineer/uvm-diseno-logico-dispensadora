@@ -1,0 +1,23 @@
+__pycache__/
+.pytest_cache/
+.cache/
+node_modules/
+dist/*.tmp
+screenshots/tmp/
+*.pyc
+.DS_Store
+
+# Generados temporales y entornos locales
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.log
+*.swp
+*.bak
+*.tmp
+__playwright__/
+playwright-report/
+test-results/
+dist/.cache/

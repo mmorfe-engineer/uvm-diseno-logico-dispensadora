@@ -1,0 +1,95 @@
+{
+  "estado": "MODELO DE REFERENCIA NO VERIFICADO EN PROTEUS",
+  "productos": 8,
+  "sin_microcontrolador": true,
+  "bloques": [
+    {
+      "id": 1,
+      "nombre": "Selección B0-B7",
+      "salidas": [
+        "B0..B7"
+      ]
+    },
+    {
+      "id": 2,
+      "nombre": "Validación de crédito",
+      "ic": "74LS74",
+      "salidas": [
+        "CRED"
+      ]
+    },
+    {
+      "id": 3,
+      "nombre": "Codificador de prioridad",
+      "ic": "74LS148",
+      "salidas": [
+        "A2 A1 A0",
+        "SEL_VAL"
+      ]
+    },
+    {
+      "id": 4,
+      "nombre": "Multiplexor de disponibilidad",
+      "ic": "74LS151",
+      "entradas": [
+        "D0..D7",
+        "A2 A1 A0"
+      ],
+      "salidas": [
+        "DISP_SEL"
+      ]
+    },
+    {
+      "id": 5,
+      "nombre": "Control y memoria de ciclo",
+      "entradas": [
+        "SEL_VAL",
+        "CRED",
+        "DISP_SEL",
+        "FIN"
+      ],
+      "salidas": [
+        "INICIO",
+        "HAB",
+        "OCUPADO",
+        "RESET"
+      ]
+    },
+    {
+      "id": 6,
+      "nombre": "Decodificador",
+      "ic": "74LS138",
+      "entradas": [
+        "A2 A1 A0",
+        "HAB"
+      ],
+      "salidas": [
+        "Y0..Y7 activas en bajo"
+      ]
+    },
+    {
+      "id": 7,
+      "nombre": "Potencia y despacho",
+      "entradas": [
+        "Y0..Y7"
+      ],
+      "salidas": [
+        "FIN"
+      ]
+    }
+  ],
+  "restricciones": [
+    "No accionar motores directamente desde TTL",
+    "Capturar selección y mantenerla durante ciclo",
+    "La validación de crédito debe ser un pulso acondicionado",
+    "La disponibilidad D0..D7 debe tener una realización física definida",
+    "Nada de Proteus DSN fabricado sin comprobar en Proteus"
+  ],
+  "tabla_estados": [
+    "E0 sin credito",
+    "E1 preparado",
+    "E2 despacho",
+    "E3 confirmacion/reinicio",
+    "E4 fallo seguro"
+  ]
+}
