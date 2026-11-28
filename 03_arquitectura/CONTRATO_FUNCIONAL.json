@@ -1,5 +1,5 @@
 {
-  "estado": "MODELO DE REFERENCIA NO VERIFICADO EN PROTEUS",
+  "estado": "Diseño lógico y especificación de implementación. Las pruebas reproducibles ejercitan funciones binarias por flancos.",
   "productos": 8,
   "sin_microcontrolador": true,
   "bloques": [
@@ -13,9 +13,16 @@
     {
       "id": 2,
       "nombre": "Validación de crédito",
-      "ic": "74LS74",
+      "ic": "SN74LS74A",
       "salidas": [
         "CRED"
+      ],
+      "entradas": [
+        "CLK",
+        "MON sincronizada",
+        "MON_PREV",
+        "lógica D de crédito",
+        "RESET_N"
       ]
     },
     {
@@ -43,16 +50,25 @@
       "id": 5,
       "nombre": "Control y memoria de ciclo",
       "entradas": [
+        "A2 A1 A0",
         "SEL_VAL",
         "CRED",
         "DISP_SEL",
-        "FIN"
+        "FIN",
+        "MON",
+        "CLK",
+        "RESET_N",
+        "READY",
+        "TC"
       ],
       "salidas": [
         "INICIO",
-        "HAB",
-        "OCUPADO",
-        "RESET"
+        "R2 R1 R0",
+        "LOAD",
+        "RUN (HAB)",
+        "LOCK",
+        "FAULT",
+        "D del registro de crédito"
       ]
     },
     {
@@ -60,8 +76,12 @@
       "nombre": "Decodificador",
       "ic": "74LS138",
       "entradas": [
-        "A2 A1 A0",
-        "HAB"
+        "R0→A",
+        "R1→B",
+        "R2→C",
+        "HAB→G1",
+        "G2A_N=0",
+        "G2B_N=0"
       ],
       "salidas": [
         "Y0..Y7 activas en bajo"
@@ -86,10 +106,34 @@
     "Nada de Proteus DSN fabricado sin comprobar en Proteus"
   ],
   "tabla_estados": [
-    "E0 sin credito",
-    "E1 preparado",
-    "E2 despacho",
-    "E3 confirmacion/reinicio",
-    "E4 fallo seguro"
-  ]
+    "E0: espera de moneda",
+    "E1: crédito y selección",
+    "E2_captura: LOAD, salida inhibida",
+    "E2_marcha: RUN, una salida activa",
+    "E3: LOCK, liberación de tecla, moneda y FIN",
+    "E4: FAULT, requiere RESET"
+  ],
+  "tiempo": {
+    "reloj_hz_nominal": 100,
+    "flanco": "ascendente",
+    "sincronizacion": "dos registros para contactos acondicionados",
+    "calentamiento": "READY habilita la salida de LOCK después de estabilizar las entradas",
+    "temporizador": "Dos SN74LS163A en cascada, CLR síncrono activo bajo conectado a RUN, terminal 255; límite de 256 periodos desde la habilitación."
+  },
+  "senales": {
+    "B0..B7": "Botones sincronizados. Pulsado=0. Prioridad de B7 a B0.",
+    "D0..D7": "Disponibilidad sincronizada. Existencia=1.",
+    "A2..A0": "Código instantáneo positivo después de 3 inversores; A0 es el bit de peso 1.",
+    "SEL_VAL": "Inversión de GS_N del 148, distingue selección 0 y reposo.",
+    "DISP_SEL": "Y directa del 151.",
+    "R2..R0": "Dirección retenida. CD74HCT157 selecciona valor anterior o A; tres D del CD74HCT273 capturan al flanco.",
+    "INICIO": "E1 y SEL_VAL y DISP_SEL y FIN=0; habilita captura durante el flanco.",
+    "OCUPADO": "LOAD o RUN.",
+    "HAB": "RUN en operación.",
+    "CRED": "Crédito saturado. Se conserva en E1 y las dos subfases E2.",
+    "MON": "Nivel sincronizado del contacto de crédito. Evento por flanco MON y no MON_PREV.",
+    "FIN": "Confirmación sincronizada. En LOAD provoca fallo; en RUN completa el ciclo salvo TC.",
+    "TC": "Cuenta 255 durante RUN; tiene prioridad sobre FIN.",
+    "RESET_N": "Reinicio general activo bajo; el fin de una venta borra el crédito por su lógica D."
+  }
 }
