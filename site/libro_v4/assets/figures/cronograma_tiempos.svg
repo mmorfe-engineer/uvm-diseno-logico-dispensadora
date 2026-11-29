@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img">
+<title>Cronograma de señales de un ciclo de venta exitoso</title>
+<rect width="960" height="460" fill="#ffffff"/>
+<rect x="10" y="10" width="940" height="440" rx="8" fill="#fdfefe" stroke="#a5b7a4" stroke-width="2"/>
+<text x="25" y="38" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#036f6d">DIAGRAMA TEMPORAL SÍNCRONO — DESPACHO DE CANAL 2 (100 Hz)</text>
+<text x="25" y="58" font-family="Arial, Liberation Sans, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#142e35">Secuencia de captura, excitación exclusiva y rearme seguro libre de rebotes</text>
+<line x1="180.0" y1="75" x2="180.0" y2="430" stroke="#e0e8e6" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="217.0" y="85" font-family="Arial, Liberation Sans, sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#6b8580">T0</text>
+<line x1="254.0" y1="75" x2="254.0" y2="430" stroke="#e0e8e6" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="291.0" y="85" font-family="Arial, Liberation Sans, sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#6b8580">T1</text>
+<line x1="328.0" y1="75" x2="328.0" y2="430" stroke="#e0e8e6" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="365.0" y="85" font-family="Arial, Liberation Sans, sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#6b8580">T2</text>
+<line x1="402.0" y1="75" x2="402.0" y2="430" stroke="#e0e8e6" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="439.0" y="85" font-family="Arial, Liberation Sans, sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#6b8580">T3</text>
+<line x1="476.0" y1="75" x2="476.0" y2="430" stroke="#e0e8e6" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="513.0" y="85" font-family="Arial, Liberation Sans, sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#6b8580">T4</text>
+<line x1="550.0" y1="75" x2="550.0" y2="430" stroke="#e0e8e6" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="587.0" y="85" font-family="Arial, Liberation Sans, sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#6b8580">T5</text>
+<line x1="624.0" y1="75" x2="624.0" y2="430" stroke="#e0e8e6" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="661.0" y="85" font-family="Arial, Liberation Sans, sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#6b8580">T6</text>
+<line x1="698.0" y1="75" x2="698.0" y2="430" stroke="#e0e8e6" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="735.0" y="85" font-family="Arial, Liberation Sans, sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#6b8580">T7</text>
+<line x1="772.0" y1="75" x2="772.0" y2="430" stroke="#e0e8e6" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="809.0" y="85" font-family="Arial, Liberation Sans, sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#6b8580">T8</text>
+<line x1="846.0" y1="75" x2="846.0" y2="430" stroke="#e0e8e6" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="883.0" y="85" font-family="Arial, Liberation Sans, sans-serif" font-size="11" font-weight="400" text-anchor="middle" fill="#6b8580">T9</text>
+<line x1="920.0" y1="75" x2="920.0" y2="430" stroke="#e0e8e6" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="25" y="117" font-family="Arial, Liberation Sans, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#142e35">CLK (100 Hz)</text>
+<polyline points="180.0,121 180.0,107 217.0,107 217.0,121 254.0,121 254.0,121 254.0,107 291.0,107 291.0,121 328.0,121 328.0,121 328.0,107 365.0,107 365.0,121 402.0,121 402.0,121 402.0,107 439.0,107 439.0,121 476.0,121 476.0,121 476.0,107 513.0,107 513.0,121 550.0,121 550.0,121 550.0,107 587.0,107 587.0,121 624.0,121 624.0,121 624.0,107 661.0,107 661.0,121 698.0,121 698.0,121 698.0,107 735.0,107 735.0,121 772.0,121 772.0,121 772.0,107 809.0,107 809.0,121 846.0,121 846.0,121 846.0,107 883.0,107 883.0,121 920.0,121" stroke="#142e35" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="25" y="144" font-family="Arial, Liberation Sans, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#142e35">MON (moneda)</text>
+<polyline points="180,148 254.0,148 254.0,134 365.0,134 365.0,148 920.0,148" stroke="#036f6d" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="25" y="171" font-family="Arial, Liberation Sans, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#142e35">CRED (74LS74)</text>
+<polyline points="180,175 328.0,175 328.0,161 698.0,161 698.0,175 920.0,175" stroke="#036f6d" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="25" y="198" font-family="Arial, Liberation Sans, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#142e35">/B2 (pulsador)</text>
+<polyline points="180,188 365.0,188 365.0,202 587.0,202 587.0,188 920.0,188" stroke="#142e35" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="25" y="225" font-family="Arial, Liberation Sans, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#142e35">SEL_VAL (74LS148)</text>
+<polyline points="180,229 365.0,229 365.0,215 587.0,215 587.0,229 920.0,229" stroke="#142e35" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="25" y="252" font-family="Arial, Liberation Sans, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#142e35">DISP_SEL (74LS151)</text>
+<line x1="180" y1="242" x2="920.0" y2="242" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="25" y="279" font-family="Arial, Liberation Sans, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#142e35">LOAD (registro)</text>
+<polyline points="180,283 402.0,283 402.0,269 476.0,269 476.0,283 920.0,283" stroke="#b54f28" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="25" y="306" font-family="Arial, Liberation Sans, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#142e35">R2 R1 R0</text>
+<line x1="180" y1="303" x2="476.0" y2="303" stroke="#a5b7a4" stroke-width="1.5"/>
+<rect x="476.0" y="296" width="444.0" height="14" rx="4" fill="#e8f4f3" stroke="#036f6d" stroke-width="1"/>
+<text x="516.0" y="307" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="700" text-anchor="start" fill="#036f6d">010 (Canal 2 retenido)</text>
+<text x="25" y="333" font-family="Arial, Liberation Sans, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#142e35">RUN (habilitación)</text>
+<polyline points="180,337 476.0,337 476.0,323 698.0,323 698.0,337 920.0,337" stroke="#b54f28" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="25" y="360" font-family="Arial, Liberation Sans, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#142e35">/Y2 (salida 138)</text>
+<polyline points="180,350 476.0,350 476.0,364 698.0,364 698.0,350 920.0,350" stroke="#c62828" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="25" y="387" font-family="Arial, Liberation Sans, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#142e35">FIN (sensor caída)</text>
+<polyline points="180,391 624.0,391 624.0,377 683.2,377 683.2,391 920.0,391" stroke="#2e7d32" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="25" y="414" font-family="Arial, Liberation Sans, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#142e35">ESTADO FSM</text>
+<rect x="181.0" y="402" width="146.0" height="18" rx="2" fill="#f3f5ef" stroke="#a5b7a4" stroke-width="1"/>
+<text x="254.0" y="415" font-family="Arial, Liberation Sans, sans-serif" font-size="9" font-weight="700" text-anchor="middle" fill="#142e35">E0 ESPERA</text>
+<rect x="329.0" y="402" width="72.0" height="18" rx="2" fill="#e8f4f3" stroke="#a5b7a4" stroke-width="1"/>
+<text x="365.0" y="415" font-family="Arial, Liberation Sans, sans-serif" font-size="9" font-weight="700" text-anchor="middle" fill="#142e35">E1</text>
+<rect x="403.0" y="402" width="72.0" height="18" rx="2" fill="#e8f4f3" stroke="#a5b7a4" stroke-width="1"/>
+<text x="439.0" y="415" font-family="Arial, Liberation Sans, sans-serif" font-size="9" font-weight="700" text-anchor="middle" fill="#142e35">E2 CAP</text>
+<rect x="477.0" y="402" width="220.0" height="18" rx="2" fill="#fbeee6" stroke="#a5b7a4" stroke-width="1"/>
+<text x="587.0" y="415" font-family="Arial, Liberation Sans, sans-serif" font-size="9" font-weight="700" text-anchor="middle" fill="#142e35">E2 MARCHA (DESPACHO ACTIVO)</text>
+<rect x="699.0" y="402" width="146.0" height="18" rx="2" fill="#e8f4f3" stroke="#a5b7a4" stroke-width="1"/>
+<text x="772.0" y="415" font-family="Arial, Liberation Sans, sans-serif" font-size="9" font-weight="700" text-anchor="middle" fill="#142e35">E3 LIB</text>
+<rect x="847.0" y="402" width="72.0" height="18" rx="2" fill="#f3f5ef" stroke="#a5b7a4" stroke-width="1"/>
+<text x="883.0" y="415" font-family="Arial, Liberation Sans, sans-serif" font-size="9" font-weight="700" text-anchor="middle" fill="#142e35">E0</text>
+</svg>

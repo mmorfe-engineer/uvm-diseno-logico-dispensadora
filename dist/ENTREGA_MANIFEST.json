@@ -10,19 +10,19 @@
       "archivo": "dist/libro_tecnico.pdf",
       "descripcion": "Libro técnico académico completo con portada oficial (26 págs, A4 portrait, Arial 12pt)",
       "tamano_bytes": 1261682,
-      "sha256": "52ba91764265976c5904beae716fa23da92d42d977dd7da211b2e8857405cbb8"
+      "sha256": "6a947d4702728756f28cdf44d41f18a8f217e67c86c91672135e3dc05ecfe944"
     },
     {
       "archivo": "dist/libro_publico.pdf",
       "descripcion": "Edición pública institucional anonimizada para difusión libre",
       "tamano_bytes": 1261374,
-      "sha256": "54d905e10c46d526c33b282a30078065937ca3484f3d63a74dcc95d1fe1dfd27"
+      "sha256": "92a498b8db2de2b5e91fc34e55a434481a1dc6a9f87484544542f3c146427c8e"
     },
     {
       "archivo": "dist/triptico.pdf",
       "descripcion": "Tríptico digital en formato revista tecnológica (2 págs A4 landscape, 6 paneles)",
       "tamano_bytes": 459385,
-      "sha256": "26cd740881a735785efde5f5682098050eb31b9a5462e04954d87c0b2e5543b3"
+      "sha256": "68e9ee6e6bcce6d4c48ee318fd242e08aa46a3afaaee5df7f6c2558b3265858d"
     },
     {
       "archivo": "site/index.html",
@@ -112,13 +112,13 @@
       "archivo": "dist/libro_tecnico_v3.pdf",
       "descripcion": "Libro técnico académico definitivo V3 Reforzado (24 págs, A4 portrait, Arial 12pt)",
       "tamano_bytes": 1441007,
-      "sha256": "b5ea942666e4d3896f4636e37463baa60e422836e0c602e0740558796cc6dd59"
+      "sha256": "e1909cfe5e2b87214a3e2d09d8b126f325094dc25cf6579724aff6d5e251727a"
     },
     {
       "archivo": "dist/libro_publico_v3.pdf",
       "descripcion": "Edición pública institucional anonimizada V3 Reforzada (24 págs, A4 portrait)",
       "tamano_bytes": 1441041,
-      "sha256": "e8d0e66f1e8b1fe00a74caeb63e76095800b61b35ed27c69b94a829eee8706c1"
+      "sha256": "d7edf507973e3ad573ec736032b3dd7b78d927d16eac15967c987d45753ce0ce"
     },
     {
       "archivo": "dist/preview_v3.png",
@@ -161,6 +161,60 @@
       "descripcion": "Mosaico en alta resolución de las 24 páginas del libro técnico V3",
       "tamano_bytes": 4325001,
       "sha256": "e3acaebadb913a8784e4594f495c81220297ec50708c8b0e87419d02b93ba137"
+    },
+    {
+      "archivo": "dist/libro_tecnico_v4.pdf",
+      "descripcion": "Libro técnico académico definitivo V4 Reconstruido (26 págs, A4 portrait, Arial 12pt)",
+      "tamano_bytes": 1527816,
+      "sha256": "ab63089f86e320cc915727bcb98ba3ad20165c48b830efafa92ad6c5956559ce"
+    },
+    {
+      "archivo": "dist/libro_publico_v4.pdf",
+      "descripcion": "Edición pública institucional anonimizada V4 Reconstruida (26 págs, A4 portrait)",
+      "tamano_bytes": 1527630,
+      "sha256": "4b096fda7bfc9b9b1f6685fc7c3dcdea72a49ae096e085594825c4725751808f"
+    },
+    {
+      "archivo": "dist/preview_v4.png",
+      "descripcion": "Mosaico visual de láminas clave de la edición definitiva V4",
+      "tamano_bytes": 754130,
+      "sha256": "879b7004f85627c12c29700b709638a536310a0d4e0204ce8de74cf34a2e11ef"
+    },
+    {
+      "archivo": "site/libro_v4/index.html",
+      "descripcion": "Código fuente semántico del libro técnico V4 en HTML5",
+      "tamano_bytes": 95361,
+      "sha256": "c30d33d214451344b47b4f486f1c4ccdeea1f424c82368637b4f3c4ce86cdefd"
+    },
+    {
+      "archivo": "site/libro_v4/plantilla.css",
+      "descripcion": "Hoja de estilos editorial optimizada para formato A4 de 26 páginas V4",
+      "tamano_bytes": 6795,
+      "sha256": "d7ed3848b3dbd03399276b408a9ca4b8efe430b3486b3f2f965e0881dc7f400d"
+    },
+    {
+      "archivo": "reports/AUDITORIA_FONDO_PRE_V4.md",
+      "descripcion": "Informe de auditoría previa de fondo frente a la Directriz Única V4 (15 controles)",
+      "tamano_bytes": 12885,
+      "sha256": "0cbf5d089fd2b945fa580c027e941fca31ed6e9efea734195615c2f7de1c22cc"
+    },
+    {
+      "archivo": "reports/AUDITORIA_FONDO_POST_V4.md",
+      "descripcion": "Informe de auditoría de fondo posterior y certificación de conformidad V4",
+      "tamano_bytes": 7804,
+      "sha256": "c1f619bf55d673176cd4051979e2d1982c48f5590741faf5fb99409973adfdfd"
+    },
+    {
+      "archivo": "reports/COMPARACION_V3_V4.md",
+      "descripcion": "Informe comparativo integral forense entre la versión V3 y la versión V4",
+      "tamano_bytes": 8092,
+      "sha256": "5d659242fd5779d7f622945f91f00764ab4a951a0abd067e6d3024283d82d68c"
+    },
+    {
+      "archivo": "reports/hoja_contacto_libro_v4.png",
+      "descripcion": "Mosaico en alta resolución de las 26 páginas del libro técnico V4",
+      "tamano_bytes": 2024580,
+      "sha256": "1b45264db90467ee9cbe4b249a5b14f4b85f58da7c44ed87660570dbd3fce9f9"
     }
   ]
 }
