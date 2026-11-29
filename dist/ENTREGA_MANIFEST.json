@@ -10,19 +10,19 @@
       "archivo": "dist/libro_tecnico.pdf",
       "descripcion": "Libro técnico académico completo con portada oficial (26 págs, A4 portrait, Arial 12pt)",
       "tamano_bytes": 1261682,
-      "sha256": "ca6f9d210d2d7216585da8e60c3e6d838548afdfdb6212a6f3eb9a68d90ec1a5"
+      "sha256": "52ba91764265976c5904beae716fa23da92d42d977dd7da211b2e8857405cbb8"
     },
     {
       "archivo": "dist/libro_publico.pdf",
       "descripcion": "Edición pública institucional anonimizada para difusión libre",
       "tamano_bytes": 1261374,
-      "sha256": "881ac0c782292b330bd4f277da8875e44e96cf7df7775a620f55282d00bc94af"
+      "sha256": "54d905e10c46d526c33b282a30078065937ca3484f3d63a74dcc95d1fe1dfd27"
     },
     {
       "archivo": "dist/triptico.pdf",
       "descripcion": "Tríptico digital en formato revista tecnológica (2 págs A4 landscape, 6 paneles)",
       "tamano_bytes": 459385,
-      "sha256": "76486f4607e4752accef402da195506c3884bde6568beb4fcb2db98100dda860"
+      "sha256": "26cd740881a735785efde5f5682098050eb31b9a5462e04954d87c0b2e5543b3"
     },
     {
       "archivo": "site/index.html",
@@ -107,6 +107,60 @@
       "descripcion": "Registro estándar de simulación digital Value Change Dump",
       "tamano_bytes": 11505,
       "sha256": "25c761c857fb1aa0b14224d29f3dfb9c1241d2165e3d04ea975087493c72b7bf"
+    },
+    {
+      "archivo": "dist/libro_tecnico_v3.pdf",
+      "descripcion": "Libro técnico académico definitivo V3 Reforzado (24 págs, A4 portrait, Arial 12pt)",
+      "tamano_bytes": 1441007,
+      "sha256": "b5ea942666e4d3896f4636e37463baa60e422836e0c602e0740558796cc6dd59"
+    },
+    {
+      "archivo": "dist/libro_publico_v3.pdf",
+      "descripcion": "Edición pública institucional anonimizada V3 Reforzada (24 págs, A4 portrait)",
+      "tamano_bytes": 1441041,
+      "sha256": "e8d0e66f1e8b1fe00a74caeb63e76095800b61b35ed27c69b94a829eee8706c1"
+    },
+    {
+      "archivo": "dist/preview_v3.png",
+      "descripcion": "Mosaico visual de contacto y vista previa de las 24 páginas del libro V3",
+      "tamano_bytes": 3035973,
+      "sha256": "d9d73f03298bdbdd640063b262bdcc31056a9a21e718d505b88c499a0e584086"
+    },
+    {
+      "archivo": "site/libro_v3/index.html",
+      "descripcion": "Código fuente semántico del libro técnico V3 en HTML5",
+      "tamano_bytes": 78404,
+      "sha256": "2bb5dd28fc6e857d1b992756a3fd5c06b4c5588b9f13ea3f4d88b729b55adf38"
+    },
+    {
+      "archivo": "site/libro_v3/plantilla.css",
+      "descripcion": "Hoja de estilos editorial canónica V3 para formato A4 de 24 páginas",
+      "tamano_bytes": 5680,
+      "sha256": "27c09e5d5ac1e690ecc03a037d966202078b00870f49cda43d5f2e26b3d2b428"
+    },
+    {
+      "archivo": "reports/AUDITORIA_FONDO_PRE_V3.md",
+      "descripcion": "Informe de auditoría profunda de fondo previa a la maquetación V3 (18 controles)",
+      "tamano_bytes": 30092,
+      "sha256": "99a6a20b4cb5a480b99402d1bad8980aacc062d9ca206701f5290987503a5bd5"
+    },
+    {
+      "archivo": "reports/AUDITORIA_FONDO_POST_V3.md",
+      "descripcion": "Informe de auditoría de fondo posterior con dictamen de aprobación V3",
+      "tamano_bytes": 8374,
+      "sha256": "265e406393681919f1ba6da70a304c01f1a9d19d8e0cdae6b7f1b148ca48ffd0"
+    },
+    {
+      "archivo": "reports/COMPARACION_V2_V3.md",
+      "descripcion": "Informe comparativo integral entre la versión V2 y la versión V3",
+      "tamano_bytes": 8437,
+      "sha256": "cd7dac8b2d4afe74f8612d4da9b33a537b5161ea7635f19ef12930158495c4fc"
+    },
+    {
+      "archivo": "reports/hoja_contacto_libro_v3.png",
+      "descripcion": "Mosaico en alta resolución de las 24 páginas del libro técnico V3",
+      "tamano_bytes": 4325001,
+      "sha256": "e3acaebadb913a8784e4594f495c81220297ec50708c8b0e87419d02b93ba137"
     }
   ]
 }

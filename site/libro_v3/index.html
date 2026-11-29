@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Del bit al despacho &middot; Cuaderno de Ingenier&iacute;a V3 &middot; UVM 2026-C</title>
+  <link rel="stylesheet" href="plantilla.css">
+</head>
+<body>
+<!-- CUADERNO DE INGENIER&Iacute;A DEFINITIVO V3 REFORZADO &mdash; DISE&Ntilde;O L&Oacute;GICO I &middot; UNIVERSIDAD VALLE DEL MOMBOY -->
+
+<section class="page cover" id="p01">
+  <div class="hero">
+    <img src="assets/vending-concept.svg" alt="Esquema conceptual de la dispensadora">
+  </div>
+  <div class="cover-content">
+    <div class="cover-label">UNIVERSIDAD VALLE DEL MOMBOY<br/>INGENIER&Iacute;A DE LA COMPUTACI&Oacute;N<br/>DISE&Ntilde;O L&Oacute;GICO I &middot; 2026-C</div>
+    <h1>Del bit<br/>al despacho.</h1>
+    <div class="bar"></div>
+    <p class="subtitle">Dise&ntilde;o l&oacute;gico, control secuencial y arquitectura de una dispensadora autom&aacute;tica de ocho productos mediante circuitos TTL</p>
+    <p style="font-size:9pt;color:#8cc0c6;margin-top:20px;letter-spacing:.08em;font-weight:bold">CUADERNO DE INGENIER&Iacute;A &middot; EDICI&Oacute;N ACAD&Eacute;MICA V3</p>
+  </div>
+  <div class="bottom-meta">
+    Martin Morfe.&deg;. &nbsp;&middot;&nbsp; Martin Alejandro Carballo<br/>Caracas, noviembre de 2026<br/><span style="font-size:8pt;opacity:.7">C.I. 8.263.711 &nbsp;&middot;&nbsp; C.I. 30.539.018 &nbsp;&middot;&nbsp; Gr&aacute;fica de portada: ilustraci&oacute;n conceptual de arquitectura digital.</span>
+  </div>
+</section>
+
+<section class="page" id="p02">
+  <div class="inner">
+    <div class="page-head"><span>UVM &middot; DISE&Ntilde;O L&Oacute;GICO I</span><span>CUADERNO DE INGENIER&Iacute;A 2026-C</span></div>
+    <div class="overline">Estructura general de la obra</div>
+    <h1 class="serif">Contenido</h1>
+    <div class="bar"></div>
+    <p class="lead">Una publicaci&oacute;n t&eacute;cnica para comprender la arquitectura de control, desde la deducci&oacute;n matem&aacute;tica y el dise&ntilde;o combinacional hasta la verificaci&oacute;n determinista del sistema.</p>
+    
+    <ol class="contents" style="margin-top:14px">
+      <li style="padding:9px 0"><span><b>01</b> Introducci&oacute;n <small>&middot; planteamiento y perspectiva metodol&oacute;gica</small></span><span>03</span></li>
+      <li style="padding:9px 0"><span><b>02</b> Objetivos de ingenier&iacute;a <small>&middot; especificaci&oacute;n can&oacute;nica y desaf&iacute;os</small></span><span>04</span></li>
+      <li style="padding:9px 0"><span><b>03</b> Metodolog&iacute;a de aporte <small>&middot; integraci&oacute;n de competencias en computaci&oacute;n</small></span><span>05</span></li>
+      <li style="padding:9px 0"><span><b>04</b> Marco te&oacute;rico I <small>&middot; l&oacute;gica combinacional, codificaci&oacute;n y multiplexado</small></span><span>06</span></li>
+      <li style="padding:9px 0"><span><b>05</b> Marco te&oacute;rico II <small>&middot; l&oacute;gica secuencial, cerrojos y temporizaci&oacute;n</small></span><span>07</span></li>
+      <li style="padding:9px 0"><span><b>06</b> Marco te&oacute;rico III <small>&middot; familias l&oacute;gicas (LS vs. HCT) y conmutaci&oacute;n de potencia</small></span><span>08</span></li>
+      <li style="padding:9px 0"><span><b>07</b> Desarrollo de c&aacute;tedra I <small>&middot; deducci&oacute;n booleana, tablas y mapas de Karnaugh</small></span><span>09</span></li>
+      <li style="padding:9px 0"><span><b>08</b> Desarrollo de c&aacute;tedra II <small>&middot; decodificaci&oacute;n 138 y control de existencias 151</small></span><span>10</span></li>
+      <li style="padding:9px 0"><span><b>09</b> Arquitectura del sistema <small>&middot; l&aacute;mina t&eacute;cnica general de los 7 bloques</small></span><span>11</span></li>
+      <li style="padding:9px 0"><span><b>10</b> Bloques 1, 2 y 3 <small>&middot; anti-rebote RC, codificador 74LS148 y selecci&oacute;n de stock</small></span><span>12</span></li>
+      <li style="padding:9px 0"><span><b>11</b> Bloques 4 y 5 <small>&middot; cr&eacute;dito s&iacute;ncrono 74LS74A y retenci&oacute;n de direcci&oacute;n 273/157</small></span><span>13</span></li>
+      <li style="padding:9px 0"><span><b>12</b> Bloque 6 <small>&middot; m&aacute;quina de estados FSM, reloj TLC555 y timeout 74LS163A</small></span><span>14</span></li>
+      <li style="padding:9px 0"><span><b>13</b> Bloque 7 <small>&middot; drivers MOSFET IRLZ44N, diodos flyback y corte por leva</small></span><span>15</span></li>
+      <li style="padding:9px 0"><span><b>14</b> Cronograma temporal <small>&middot; sincronizaci&oacute;n de fases y transacciones cr&iacute;ticas</small></span><span>16</span></li>
+      <li style="padding:9px 0"><span><b>15</b> Dise&ntilde;o f&iacute;sico y mec&aacute;nico <small>&middot; gabinete, bandejas, espirales helicoidales y tolva</small></span><span>17</span></li>
+      <li style="padding:9px 0"><span><b>16</b> Lista consolidada de materiales <small>&middot; BOM de 209 componentes f&iacute;sicos y 32 CIs</small></span><span>18</span></li>
+      <li style="padding:9px 0"><span><b>17</b> Simulaci&oacute;n y verificaci&oacute;n <small>&middot; modelo de netlist, 858 contactos y gu&iacute;a Proteus</small></span><span>19</span></li>
+      <li style="padding:9px 0"><span><b>18</b> An&aacute;lisis y conclusiones <small>&middot; balance t&eacute;cnico, resiliencia y recomendaciones</small></span><span>20</span></li>
+      <li style="padding:9px 0"><span><b>19</b> Referencias bibliogr&aacute;ficas <small>&middot; fuentes acad&eacute;micas y fichas seg&uacute;n normas APA 7</small></span><span>21</span></li>
+      <li style="padding:9px 0"><span><b>20</b> Anexos t&eacute;cnicos A, B y C <small>&middot; pinouts de CIs, esquemas ASCII y banco de laboratorio</small></span><span>22</span></li>
+    </ol>
+
+    <div style="background:#e8f0f1;padding:10px 16px;margin-top:16px;border-left:4px solid var(--teal)">
+      <div class="overline" style="margin:0 0 3px">Principio de rigor editorial</div>
+      <p class="small" style="margin:0">Cada cap&iacute;tulo inicia en p&aacute;gina propia. Todos los esquemas y tablas corresponden al dise&ntilde;o l&oacute;gico verificado mediante modelos deterministas y netlists punto a punto.</p>
+    </div>
+    <div class="folio"><span>&Iacute;ndice general &middot; Estructura de la publicaci&oacute;n</span><span>02</span></div>
+  </div>
+</section>
+
+<section class="page" id="p03">
+  <div class="inner">
+    <div class="page-head"><span>01 / Planteamiento</span><span>Introducci&oacute;n</span></div>
+    <div class="overline">Perspectiva metodol&oacute;gica</div>
+    <h1 class="serif">Ingenier&iacute;a que<br/>se puede explicar.</h1>
+    <div class="bar"></div>
+    <div class="split">
+      <article>
+        <p class="lead">La arquitectura digital constituye el v&iacute;nculo formal entre la deducci&oacute;n matem&aacute;tica de una funci&oacute;n l&oacute;gica y el comportamiento determinista de un sistema f&iacute;sico.</p>
+        <p>El dise&ntilde;o de una dispensadora autom&aacute;tica de ocho productos comerciales mediante l&oacute;gica cableada TTL representa un problema cl&aacute;sico y formativo fundamental en la Ingenier&iacute;a de la Computaci&oacute;n. En ausencia deliberada de microcontroladores o software embebido, toda la inteligencia del sistema descansa en la correcta interconexi&oacute;n de circuitos integrados combinacionales y secuenciales de peque&ntilde;a y mediana escala (SSI/MSI).</p>
+        <p>El sistema debe gestionar m&uacute;ltiples condiciones as&iacute;ncronas del mundo real: monedas insertadas de forma sostenida, rebotes mec&aacute;nicos en pulsadores, solicitudes simult&aacute;neas de productos, bandejas con inventario agotado y atascos mec&aacute;nicos en los actuadores de entrega.</p>
+        <p>Para solventar estos desaf&iacute;os, este cuaderno documenta una arquitectura segmentada en siete bloques funcionales, verificando matem&aacute;ticamente cada transici&oacute;n mediante el &aacute;lgebra de Boole, el an&aacute;lisis de tiempos de propagaci&oacute;n y la validaci&oacute;n computacional de su netlist.</p>
+        <div class="sidebar" style="margin-top:16px">
+          <div class="overline" style="margin-bottom:5px">Deslinde metodol&oacute;gico</div>
+          <p class="small" style="margin:0">El proyecto distingue con total transparencia entre el modelo l&oacute;gico computacional formalmente verificado, la gu&iacute;a de montaje para simulaci&oacute;n y el prototipo electromec&aacute;nico de taller.</p>
+        </div>
+      </article>
+      <div>
+        <img src="assets/fotos/maquina.jpg" alt="M&aacute;quina expendedora autom&aacute;tica en entorno real" style="width:100%;height:190px;object-fit:cover;border:1px solid var(--grid);border-radius:2px;">
+        <div class="caption"><strong>Figura 1. Sistema electromec&aacute;nico de dispensaci&oacute;n.</strong> Configuraci&oacute;n t&iacute;pica de gabinete comercial con compartimiento de bandejas, espirales helicoidales y tolva basculante inferior. El circuito dise&ntilde;ado en este proyecto gobierna ocho canales con arquitectura TTL y drivers MOSFET. Fotograf&iacute;a documental (Unsplash/CC).</div>
+        <div class="rule" style="margin:16px 0"></div>
+        <p class="small"><b>La imagen explica el contexto:</b> La automatizaci&oacute;n por hardware requiere acoplar la toma de decisiones binaria a baja corriente (+5 V TTL) con actuadores de potencia inductivos (motores de 6 V CC), exigiendo aislamiento y protecci&oacute;n contra sobretensiones.</p>
+      </div>
+    </div>
+    <div class="folio"><span>Planteamiento / Introducci&oacute;n al sistema</span><span>03</span></div>
+  </div>
+</section>
+
+<section class="page" id="p04">
+  <div class="inner">
+    <div class="page-head"><span>02 / Prop&oacute;sito</span><span>Objetivos de ingenier&iacute;a</span></div>
+    <div class="overline">Marco de aplicaci&oacute;n</div>
+    <h1 class="serif">Un sistema.<br/>Tres desaf&iacute;os.</h1>
+    <div class="bar"></div>
+    <div class="chapter-intro" style="margin-bottom:18px">
+      <div class="overline" style="color:#80c6c7">Objetivo general can&oacute;nico</div>
+      <p style="font-size:12.5pt;line-height:1.35;margin:0">Dise&ntilde;ar, modelar y verificar la arquitectura l&oacute;gica de control para una m&aacute;quina dispensadora autom&aacute;tica de ocho productos mediante circuitos integrados combinacionales y secuenciales TTL, garantizando despacho unitario exclusivo, validaci&oacute;n estricta de cr&eacute;dito y existencias, retenci&oacute;n estable de direcci&oacute;n y temporizaci&oacute;n de seguridad ante fallos mec&aacute;nicos.</p>
+    </div>
+    
+    <div class="feature" style="display:grid;grid-template-columns:55px 1fr;gap:12px;margin-bottom:14px">
+      <div class="number">01</div>
+      <div>
+        <h3>Selecci&oacute;n y codificaci&oacute;n de prioridad</h3>
+        <p class="small" style="margin-top:4px">Implementar la reducci&oacute;n determinista de ocho pulsadores de teclado a un c&oacute;digo binario natural de 3 bits (A2..A0) mediante el integrado SN74LS148, resolviendo pulsaciones simult&aacute;neas por orden de prioridad y adaptando las polaridades activas en bajo a niveles l&oacute;gicos positivos.</p>
+      </div>
+    </div>
+
+    <div class="feature" style="display:grid;grid-template-columns:55px 1fr;gap:12px;margin-bottom:14px">
+      <div class="number">02</div>
+      <div>
+        <h3>Validaci&oacute;n de cr&eacute;dito y cerrojo de direcci&oacute;n</h3>
+        <p class="small" style="margin-top:4px">Integrar un biestable de memoria s&iacute;ncrono (SN74LS74A), multiplexado de sensores de inventario (SN74LS151) y registro de retenci&oacute;n de direcci&oacute;n (CD74HCT273/157) para bloquear solicitudes no autorizadas y evitar la conmutaci&oacute;n de canal durante el ciclo de giro del motor.</p>
+      </div>
+    </div>
+
+    <div class="feature" style="display:grid;grid-template-columns:55px 1fr;gap:12px;margin-bottom:18px">
+      <div class="number">03</div>
+      <div>
+        <h3>Despacho exclusivo, temporizaci&oacute;n y rearme</h3>
+        <p class="small" style="margin-top:4px">Desarrollar la decodificaci&oacute;n de potencia (SN74LS138) con drivers MOSFET independientes y diodos flyback, temporizador astable TLC555 a 100,7 Hz con cascada 74LS163A (timeout de 2,56 s) y circuito de reinicio seguro por detecci&oacute;n de impacto en tolva o intervenci&oacute;n manual.</p>
+      </div>
+    </div>
+
+    <div class="concept-frame" style="justify-content:space-between">
+      <div class="pill"><b>FILTRADO RC</b><br/>Anti-rebote 22 ms</div><div class="arrow">&rarr;</div>
+      <div class="pill"><b>74LS148</b><br/>Prioridad 8 a 3</div><div class="arrow">&rarr;</div>
+      <div class="pill"><b>74LS151</b><br/>MUX existencias</div><div class="arrow">&rarr;</div>
+      <div class="pill"><b>FSM &amp; CERROJO</b><br/>Retenci&oacute;n R2..R0</div><div class="arrow">&rarr;</div>
+      <div class="pill"><b>74LS138</b><br/>DEMUX potencia</div>
+    </div>
+    <div class="folio"><span>Alcance / Objetivos del proyecto</span><span>04</span></div>
+  </div>
+</section>
+
+<section class="page" id="p05">
+  <div class="inner">
+    <div class="page-head"><span>03 / Metodolog&iacute;a integrada</span><span>Ingenier&iacute;a de la Computaci&oacute;n &middot; valor adicional</span></div>
+    <div class="overline">Optimizaci&oacute;n de la comunicaci&oacute;n t&eacute;cnica</div>
+    <h1 class="serif" style="font-size:28pt">Dise&ntilde;ar tambi&eacute;n c&oacute;mo se explica.</h1>
+    <div class="bar"></div>
+    <p class="lead" style="margin-bottom:14px">El circuito l&oacute;gico constituye el objeto central del proyecto. La optimizaci&oacute;n sistem&aacute;tica de su documentaci&oacute;n es una iniciativa complementaria: aplicar competencias de Ingenier&iacute;a de la Computaci&oacute;n para estructurar, mantener, verificar y reproducir el conocimiento t&eacute;cnico.</p>
+    
+    <div class="concept-frame" style="margin:8px 0 18px;justify-content:space-between">
+      <div class="pill" style="width:28%">An&aacute;lisis y<br/><b>verificaci&oacute;n t&eacute;cnica</b></div><div class="arrow">&rarr;</div>
+      <div class="pill" style="width:28%">Estructura y<br/><b>representaci&oacute;n digital</b></div><div class="arrow">&rarr;</div>
+      <div class="pill" style="width:28%">Publicaci&oacute;n<br/><b>reproducible</b></div>
+    </div>
+
+    <h3>Una ampliaci&oacute;n deliberada del alcance formativo</h3>
+    <p style="margin-top:8px">Como iniciativa complementaria al desarrollo electr&oacute;nico, se propuso optimizar la forma en que se organiza, transmite y verifica la informaci&oacute;n t&eacute;cnica del proyecto. La decisi&oacute;n parte de una consideraci&oacute;n propia de la Ingenier&iacute;a de la Computaci&oacute;n: un resultado t&eacute;cnico adquiere mayor utilidad cuando su documentaci&oacute;n puede consultarse, comprobarse, mantenerse y reproducirse sin ambig&uuml;edad.</p>
+    <p>Por ello, una vez formulado el contenido conforme a los requisitos de la c&aacute;tedra, se implement&oacute; un proceso editorial basado en descomposici&oacute;n modular, estructuraci&oacute;n sem&aacute;ntica de contenidos, maquetaci&oacute;n HTML/CSS, construcci&oacute;n de gr&aacute;ficos vectoriales SVG, control de versiones y verificaci&oacute;n automatizada de la publicaci&oacute;n.</p>
+
+    <div class="col2" style="margin-top:16px;gap:12px">
+      <div class="feature"><div class="overline" style="margin-bottom:4px">01 &middot; Arquitectura</div><h3>Informaci&oacute;n estructurada</h3><p class="small" style="margin-top:6px">Jerarqu&iacute;a sem&aacute;ntica un&iacute;voca entre requisitos docentes, deducciones booleanas, netlist, BOM consolidada y anexos.</p></div>
+      <div class="feature"><div class="overline" style="margin-bottom:4px">02 &middot; Implementaci&oacute;n</div><h3>HTML5/CSS3 y gr&aacute;ficos SVG</h3><p class="small" style="margin-top:6px">Maquetaci&oacute;n editorial precisa en c&oacute;digo abierto, con diagramas vectoriales escalables derivados de la verdad del circuito.</p></div>
+      <div class="feature"><div class="overline" style="margin-bottom:4px">03 &middot; Trazabilidad</div><h3>Control de versiones local</h3><p class="small" style="margin-top:6px">Trazabilidad hist&oacute;rica en Git de cada modificaci&oacute;n t&eacute;cnica, garantizando reproducibilidad y custodia estricta de datos.</p></div>
+      <div class="feature"><div class="overline" style="margin-bottom:4px">04 &middot; Verificaci&oacute;n</div><h3>Control de calidad (QA)</h3><p class="small" style="margin-top:6px">Scripts de compilaci&oacute;n determinista, verificaci&oacute;n de tipograf&iacute;a Arial 12 pt e inspecci&oacute;n de l&iacute;mites de p&aacute;gina sin desbordamiento.</p></div>
+    </div>
+
+    <div class="sidebar" style="margin-top:16px">
+      <b>Principio de evidencia y honestidad acad&eacute;mica</b>
+      <p class="small" style="margin:6px 0 0">La calidad del resultado se juzga tanto por la fidelidad entre textos, ecuaciones y esquemas como por la accesibilidad visual, la trazabilidad de las fuentes y la consistencia del documento final, describiendo como realizadas &uacute;nicamente las actividades plenamente corroboradas.</p>
+    </div>
+    <div class="folio"><span>Metodolog&iacute;a / Competencias integradas</span><span>05</span></div>
+  </div>
+</section>
+
+<section class="page" id="p06">
+  <div class="inner">
+    <div class="page-head"><span>04 / Marco te&oacute;rico</span><span>Cap&iacute;tulo I &middot; L&oacute;gica combinacional</span></div>
+    <div class="chapter-hero" style="margin-bottom:18px">
+      <div class="overline" style="color:#85cbd0">Fundamentos de dise&ntilde;o digital</div>
+      <h2 class="serif">La decisi&oacute;n combinacional</h2>
+      <p class="small" style="color:#c7e4e7;margin-top:6px">&Aacute;lgebra de Boole, codificaci&oacute;n con prioridad y conmutaci&oacute;n de datos sin memoria.</p>
+    </div>
+
+    <div class="photo-essay" style="gap:14px;margin-bottom:16px">
+      <div>
+        <img src="assets/fotos/integrados.jpg" alt="Circuitos integrados l&oacute;gicos TTL y CMOS" style="width:100%;height:180px;object-fit:cover;border:1px solid var(--grid);border-radius:2px;">
+        <p class="caption"><b>Figura 2. Dispositivos l&oacute;gicos DIP de peque&ntilde;a y mediana escala.</b> Muestra de circuitos integrados est&aacute;ndar TTL/CMOS montados en laboratorio para pruebas de caracterizaci&oacute;n l&oacute;gica (Archivo t&eacute;cnico UVM).</p>
+      </div>
+      <div>
+        <h3>Del &aacute;lgebra al silicio</h3>
+        <p class="small">Los sistemas combinacionales generan salidas dependientes exclusivamente del estado instant&aacute;neo de sus entradas. De acuerdo con Floyd (2015), la reducci&oacute;n de minit&eacute;rminos mediante mapas de Karnaugh minimiza el conteo de compuertas y el retardo de propagaci&oacute;n.</p>
+        <div class="sidebar" style="margin-top:10px">
+          <b class="small">DISPOSITIVOS CLAVE</b>
+          <p class="small" style="margin:6px 0 0">&bull; <b>SN74LS148:</b> Codificador octal a binario con prioridad.<br/>&bull; <b>SN74LS151:</b> Selector de datos de 8 canales a 1.<br/>&bull; <b>SN74LS138:</b> Decodificador/demultiplexor 3 a 8.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule" style="margin:14px 0"></div>
+
+    <div class="overline">Funciones combinacionales en la dispensadora</div>
+    <div class="col2" style="gap:14px">
+      <div class="feature">
+        <span class="tag">CODIFICACI&Oacute;N CON PRIORIDAD</span>
+        <p class="small" style="margin-top:8px">El SN74LS148 asigna precedencia estricta a la l&iacute;nea de mayor &iacute;ndice activo (/I7 &gt; /I6 &gt; .. &gt; /I0). Esto elimina cualquier ambig&uuml;edad cuando el usuario pulsa m&uacute;ltiples teclas simult&aacute;neamente, impidiendo activaciones cruzadas destructivas en los motores (Tocci et al., 2017).</p>
+      </div>
+      <div class="feature">
+        <span class="tag">SELECCI&Oacute;N Y MULTIPLEXADO</span>
+        <p class="small" style="margin-top:8px">El SN74LS151 opera como un conmutador multiposici&oacute;n digital. Enruta la se&ntilde;al del sensor de existencias del canal seleccionado (Di) hacia la l&iacute;nea de autorizaci&oacute;n `DISP_SEL`. Si el sensor detecta falta de producto (Di=0), el despacho se veta antes de activar potencia.</p>
+      </div>
+    </div>
+
+    <div class="folio"><span>Marco te&oacute;rico / Cap&iacute;tulo I &middot; L&oacute;gica combinacional</span><span>06</span></div>
+  </div>
+</section>
+
+<section class="page" id="p07">
+  <div class="inner">
+    <div class="page-head"><span>04 / Marco te&oacute;rico</span><span>Cap&iacute;tulo II &middot; L&oacute;gica secuencial</span></div>
+    <div class="chapter-hero" style="margin-bottom:18px">
+      <div class="overline" style="color:#85cbd0">Sincronizaci&oacute;n y memoria</div>
+      <h2 class="serif">Estados, memoria y tiempo</h2>
+      <p class="small" style="color:#c7e4e7;margin-top:6px">Biestables tipo D, cerrojos de registro, contadores s&iacute;ncronos y bases de tiempo astables.</p>
+    </div>
+
+    <div class="split">
+      <article>
+        <p class="lead">A diferencia de la l&oacute;gica pura, los sistemas secuenciales poseen memoria interna: su comportamiento depende de la secuencia hist&oacute;rica de entradas.</p>
+        <p>En la dispensadora, la l&oacute;gica secuencial resuelve tres funciones indispensables: el registro del cr&eacute;dito monetario tras el paso de una moneda, la retenci&oacute;n inviolable de la direcci&oacute;n del producto durante el movimiento mec&aacute;nico, y la medici&oacute;n del tiempo m&aacute;ximo de entrega para protecci&oacute;n del motorreductor (Mano &amp; Ciletti, 2013).</p>
+        <p>La m&aacute;quina de estados finitos (FSM) se estructura bajo el modelo s&iacute;ncrono de Moore, donde las salidas est&aacute;n libres de glitches transitorios combinacionales, gobernada por un reloj maestro de onda cuadrada.</p>
+        <div class="sidebar" style="margin-top:14px">
+          <div class="overline" style="margin-bottom:5px">Biestable SN74LS74A</div>
+          <p class="small" style="margin:0">Flip-flop D con entradas as&iacute;ncronas de borrado (/CLR) y precarga (/PRE). Almacena el bit de cr&eacute;dito `CRED` sincronizado al flanco positivo de reloj.</p>
+        </div>
+      </article>
+
+      <div>
+        <table class="tech-table">
+          <thead>
+            <tr><th>Componente</th><th>Funci&oacute;n t&eacute;cnica</th><th>Tiempo prop.</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>TLC555</b></td><td>Oscilador astable 100,7 Hz (T &approx; 10 ms)</td><td>Rise: 15 ns</td></tr>
+            <tr><td><b>74LS163A (x2)</b></td><td>Cascada s&iacute;ncrona 8 bits (m&oacute;dulo 256)</td><td>t_pd &approx; 14 ns</td></tr>
+            <tr><td><b>CD74HCT273</b></td><td>Registro octal D con /RESET com&uacute;n</td><td>t_pd &approx; 18 ns</td></tr>
+            <tr><td><b>CD74HCT157</b></td><td>Selector 2:1 cu&aacute;druple de direcci&oacute;n</td><td>t_pd &approx; 16 ns</td></tr>
+            <tr><td><b>SN74LS74A</b></td><td>Biestable de cr&eacute;dito y bloqueo</td><td>t_pd &approx; 15 ns</td></tr>
+          </tbody>
+        </table>
+
+        <div class="rule" style="margin:14px 0"></div>
+        <div class="overline">Temporizador astable de precisi&oacute;n</div>
+        <p class="small">El oscilador astable TLC555 en tecnolog&iacute;a LinCMOS sustituye al 555 bipolar convencional para reducir el consumo en reposo y evitar ca&iacute;das bruscas de tensi&oacute;n en el carril de +5 V durante las transiciones internas (Texas Instruments, 2002).</p>
+      </div>
+    </div>
+
+    <div class="folio"><span>Marco te&oacute;rico / Cap&iacute;tulo II &middot; L&oacute;gica secuencial</span><span>07</span></div>
+  </div>
+</section>
+
+<section class="page" id="p08">
+  <div class="inner">
+    <div class="page-head"><span>04 / Marco te&oacute;rico</span><span>Cap&iacute;tulo III &middot; Familias l&oacute;gicas y potencia</span></div>
+    <div class="chapter-hero" style="margin-bottom:18px">
+      <div class="overline" style="color:#85cbd0">Integridad el&eacute;ctrica y conmutaci&oacute;n</div>
+      <h2 class="serif">Familias l&oacute;gicas e interfaz</h2>
+      <p class="small" style="color:#c7e4e7;margin-top:6px">Coexistencia 74LS/74HCT, desacoplo de carril y conmutaci&oacute;n inductiva con MOSFET.</p>
+    </div>
+
+    <div class="photo-essay" style="gap:14px;margin-bottom:14px">
+      <div>
+        <img src="assets/fotos/sensor.jpg" alt="M&oacute;dulo sensor y acondicionamiento el&eacute;ctrico" style="width:100%;height:180px;object-fit:cover;border:1px solid var(--grid);border-radius:2px;">
+        <p class="caption"><b>Figura 3. Acondicionamiento de se&ntilde;ales mec&aacute;nicas.</b> Los sensores mec&aacute;nicos y &oacute;pticos requieren redes RC y disparadores de Schmitt para entregar transiciones l&oacute;gicas abruptas sin oscilaciones par&aacute;sitas.</p>
+      </div>
+      <div>
+        <h3>Compatibilidad 74LS y 74HCT</h3>
+        <p class="small">La coexistencia de bipolares Schottky (74LS) y CMOS de alta velocidad (74HCT) es totalmente compatible debido a la etapa de entrada adaptada de la serie HCT:</p>
+        <p class="small" style="margin-top:6px">
+          &bull; V_OH(min)(74LS) = 2,7 V &gt; V_IH(min)(74HCT) = 2,0 V (Margen alto NMH = 0,7 V).<br/>
+          &bull; V_OL(max)(74LS) = 0,4 V &lt; V_IL(max)(74HCT) = 0,8 V (Margen bajo NML = 0,4 V).
+        </p>
+        <p class="small" style="margin-top:6px">La serie 74HC pura no puede recibir directamente salidas 74LS porque exige V_IH(min) = 3,5 V.</p>
+      </div>
+    </div>
+
+    <div class="rule" style="margin:12px 0"></div>
+
+    <div class="overline">Etapa de potencia de estado s&oacute;lido y diodos flyback</div>
+    <div class="col2" style="gap:14px">
+      <div class="feature">
+        <span class="tag">MOSFET CANAL N (IRLZ44N / AO3400A)</span>
+        <p class="small" style="margin-top:6px">Dispositivos de nivel l&oacute;gico con V_GS(th) &le; 2,0 V. Con V_GS = 4,5 V, R_DS(on) &lt; 0,028 &Omega;. Disipaci&oacute;n en carga nominal (350 mA): P_D = 3,43 mW. Resistencia pull-down de 100 k&Omega; en compuerta para garantizar corte en el arranque.</p>
+      </div>
+      <div class="feature">
+        <span class="tag">RECTIFICADOR FLYBACK 1N4007 / SCHOTTKY 1N5819</span>
+        <p class="small" style="margin-top:6px">El 1N4007 es un <b>diodo rectificador de silicio est&aacute;ndar</b> (I_F=1 A, V_RRM=1000 V). En conmutaci&oacute;n espaciada DC (&lt; 1 Hz) absorbe eficazmente la fuerza contraelectromotriz (V = -L di/dt), sujetando el drenador a V_M + 0,8 V &approx; 6,8 V. En alta frecuencia se emplea el diodo Schottky 1N5819.</p>
+      </div>
+    </div>
+
+    <div class="folio"><span>Marco te&oacute;rico / Cap&iacute;tulo III &middot; Familias l&oacute;gicas y potencia</span><span>08</span></div>
+  </div>
+</section>
+
+<section class="page" id="p09">
+  <div class="inner">
+    <div class="page-head"><span>05 / Desarrollo de c&aacute;tedra</span><span>Deducci&oacute;n booleana y Karnaugh</span></div>
+    <div class="overline">Formulaci&oacute;n algebraica estricta</div>
+    <h1 class="serif" style="font-size:26pt">Deducci&oacute;n de la direcci&oacute;n binaria.</h1>
+    <div class="bar"></div>
+    <p class="lead" style="margin-bottom:12px">A partir del teclado de ocho botones independientes K0..K7 con prioridad ascendente, se deducen las ecuaciones m&iacute;nimas de direcci&oacute;n A2, A1, A0.</p>
+
+    <div class="split">
+      <div>
+        <table class="tech-table" style="font-size:9pt">
+          <thead>
+            <tr><th>Bot&oacute;n activo</th><th>Condici&oacute;n booleana de pulsaci&oacute;n</th><th>A2</th><th>A1</th><th>A0</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Ninguno</td><td>/K7 &middot; /K6 &middot; /K5 &middot; /K4 &middot; /K3 &middot; /K2 &middot; /K1 &middot; /K0</td><td>X</td><td>X</td><td>X</td></tr>
+            <tr><td>Canal 0 (K0)</td><td>K0 &middot; /K1 &middot; /K2 &middot; /K3 &middot; /K4 &middot; /K5 &middot; /K6 &middot; /K7</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>Canal 1 (K1)</td><td>K1 &middot; /K2 &middot; /K3 &middot; /K4 &middot; /K5 &middot; /K6 &middot; /K7</td><td>0</td><td>0</td><td>1</td></tr>
+            <tr><td>Canal 2 (K2)</td><td>K2 &middot; /K3 &middot; /K4 &middot; /K5 &middot; /K6 &middot; /K7</td><td>0</td><td>1</td><td>0</td></tr>
+            <tr><td>Canal 3 (K3)</td><td>K3 &middot; /K4 &middot; /K5 &middot; /K6 &middot; /K7</td><td>0</td><td>1</td><td>1</td></tr>
+            <tr><td>Canal 4 (K4)</td><td>K4 &middot; /K5 &middot; /K6 &middot; /K7</td><td>1</td><td>0</td><td>0</td></tr>
+            <tr><td>Canal 5 (K5)</td><td>K5 &middot; /K6 &middot; /K7</td><td>1</td><td>0</td><td>1</td></tr>
+            <tr><td>Canal 6 (K6)</td><td>K6 &middot; /K7</td><td>1</td><td>1</td><td>0</td></tr>
+            <tr><td>Canal 7 (K7)</td><td>K7</td><td>1</td><td>1</td><td>1</td></tr>
+          </tbody>
+        </table>
+        
+        <div class="sidebar" style="margin-top:12px;padding:10px 14px">
+          <div class="overline" style="margin-bottom:3px">Ecuaciones can&oacute;nicas simplificadas</div>
+          <p class="small" style="margin:0;font-family:monospace">
+            A2 = K7 + K6 + K5 + K4<br/>
+            A1 = K7 + K6 + !K5&middot;!K4&middot;(K3 + K2)<br/>
+            A0 = K7 + !K6&middot;K5 + !K6&middot;!K4&middot;K3 + !K6&middot;!K4&middot;!K2&middot;K1<br/>
+            GS = K7 + K6 + K5 + K4 + K3 + K2 + K1 + K0
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div class="diagram">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+            <b class="small">FIGURA 4 &middot; MAPA DE KARNAUGH PARA A2</b>
+            <span class="stamp">DEDUCCI&Oacute;N FORMAL</span>
+          </div>
+          <img src="assets/figures/karnaugh.svg" alt="Mapa de Karnaugh para A2" style="width:100%;height:auto;display:block;">
+        </div>
+        <div class="caption"><strong>Figura 4. Mapa de Karnaugh para la variable de direcci&oacute;n A2.</strong> Se observa el agrupamiento adyacente de 8 minit&eacute;rminos que conduce a la expresi&oacute;n irreductible A2 = K4 + K5 + K6 + K7, implementada internamente por compuertas en el SN74LS148.</div>
+      </div>
+    </div>
+
+    <div class="folio"><span>Desarrollo de c&aacute;tedra / Deducci&oacute;n booleana</span><span>09</span></div>
+  </div>
+</section>
+
+<section class="page" id="p10">
+  <div class="inner">
+    <div class="page-head"><span>05 / Desarrollo de c&aacute;tedra</span><span>Decodificaci&oacute;n y selecci&oacute;n</span></div>
+    <div class="overline">S&iacute;ntesis combinacional MSI</div>
+    <h1 class="serif" style="font-size:26pt">Demultiplexado y existencias.</h1>
+    <div class="bar"></div>
+    <p class="lead" style="margin-bottom:12px">El c&oacute;digo de direcci&oacute;n retenido R2..R0 gobierna en paralelo el multiplexor de stock SN74LS151 y el decodificador de potencia SN74LS138.</p>
+
+    <div class="split">
+      <div>
+        <div class="diagram">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+            <b class="small">FIGURA 5 &middot; EQUIVALENCIA DEMULTIPLEXORA</b>
+            <span class="stamp">DECODIFICADOR 74LS138</span>
+          </div>
+          <img src="assets/figures/demultiplexado.svg" alt="Demultiplexado con 74LS138" style="width:100%;height:auto;display:block;">
+        </div>
+        <div class="caption"><strong>Figura 5. Equivalencia demultiplexora de las salidas del 74LS138.</strong> La habilitaci&oacute;n G1 = RUN transfiere la orden activa en bajo a la salida seleccionada /Yi = /(RUN &middot; mi), la cual es invertida por el 74HCT14 para excitar el MOSFET correspondiente.</div>
+      </div>
+
+      <div>
+        <h3>L&oacute;gica de autorizaci&oacute;n combinacional</h3>
+        <p class="small">El despacho requiere satisfacer la conjunci&oacute;n de tres condiciones l&oacute;gicas simult&aacute;neas en el instante de muestreo:</p>
+        <p class="small" style="font-family:monospace;background:#eef3f2;padding:8px;border-left:3px solid var(--teal)">
+          PEDIDO = SEL_VAL &middot; DISP_SEL<br/>
+          INICIO = PREP &middot; PEDIDO<br/>
+          PREP   = BASE_LIBRE &middot; CRED
+        </p>
+        <p class="small" style="margin-top:8px">Donde `SEL_VAL` indica al menos un bot&oacute;n pulsado (/GS=0), `DISP_SEL` es la salida del 74LS151 que confirma existencias f&iacute;sicas (Di=1), `CRED` es el biestable de moneda activa, y `BASE_LIBRE` verifica que la m&aacute;quina no se encuentre despachando ni en estado de bloqueo por falla.</p>
+        
+        <div class="rule" style="margin:12px 0"></div>
+        <div class="feature">
+          <span class="tag">INVERSI&Oacute;N OBLIGATORIA DE SALIDAS</span>
+          <p class="small" style="margin-top:6px">Las salidas del 74LS138 son activas en bajo (/Y0../Y7). La inversi&oacute;n mediante compuertas 74HCT14 garantiza que los siete canales no seleccionados mantengan sus compuertas MOSFET r&iacute;gidamente conectadas a 0 V, eliminando corrientes cruzadas.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="folio"><span>Desarrollo de c&aacute;tedra / Decodificaci&oacute;n y selecci&oacute;n</span><span>10</span></div>
+  </div>
+</section>
+
+<section class="page" id="p11">
+  <div class="inner">
+    <div class="page-head"><span>06 / Ingenier&iacute;a del sistema</span><span>L&aacute;mina general de arquitectura</span></div>
+    <div class="overline">Arquitectura integral de 7 bloques</div>
+    <h1 class="serif" style="font-size:26pt">El camino del dato al motor.</h1>
+    <div class="bar"></div>
+    
+    <div class="diagram" style="padding:10px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+        <b class="small">FIGURA 6 &middot; DIAGRAMA DE BLOQUES DE LA DISPENSADORA AUTOM&Aacute;TICA TTL</b>
+        <span class="stamp">ESPECIFICACI&Oacute;N CAN&Oacute;NICA DE C&Aacute;TEDRA</span>
+      </div>
+      <img src="assets/figures/arquitectura_bloques.svg" alt="Arquitectura general de 7 bloques" style="width:100%;height:auto;max-height:175mm;display:block;">
+    </div>
+
+    <div class="caption" style="margin-top:8px">
+      <strong>Figura 6. Arquitectura modular de 7 bloques funcionales de la dispensadora autom&aacute;tica.</strong> El sistema procesa los 8 pulsadores de entrada (K0..K7) a trav&eacute;s de filtros pasabajos RC e inversores Schmitt 74HCT14 (Bloque 1), codificando la direcci&oacute;n con prioridad mediante el SN74LS148 (Bloque 2). El SN74LS151 eval&uacute;a las existencias (D0..D7) en el Bloque 3. La moneda valida el biestable de cr&eacute;dito 74LS74A (Bloque 4), transfiriendo la direcci&oacute;n al registro de retenci&oacute;n CD74HCT273 gobernado por el selector CD74HCT157 (Bloque 5). La FSM y el temporizador en cascada 2x 74LS163A excitados por el oscilador TLC555 (Bloque 6) habilitan la se&ntilde;al `RUN`, decodificando el canal activo con el SN74LS138 hacia 8 drivers MOSFET con protecci&oacute;n flyback y corte por leva (Bloque 7).
+    </div>
+
+    <div class="folio"><span>Ingenier&iacute;a del sistema / Arquitectura de 7 bloques</span><span>11</span></div>
+  </div>
+</section>
+
+<section class="page" id="p12">
+  <div class="inner">
+    <div class="page-head"><span>06 / Ingenier&iacute;a del sistema</span><span>Bloques 1, 2 y 3 &middot; Entrada y selecci&oacute;n</span></div>
+    <div class="overline">Acondicionamiento y captura l&oacute;gica</div>
+    <h1 class="serif" style="font-size:26pt">Acondicionamiento, prioridad y stock.</h1>
+    <div class="bar"></div>
+
+    <div class="split">
+      <div>
+        <h3>Bloque 1 &middot; Filtro RC y anti-rebotes</h3>
+        <p class="small">Los interruptores mec&aacute;nicos presentan rebotes met&aacute;licos de hasta 10 ms. Cada una de las 18 l&iacute;neas de entrada incorpora una red paso bajo RC con resistencia de 22 k&Omega; y condensador de 1 &mu;F (&tau; = 22 ms), seguida por un inversor Schmitt-trigger CD74HCT14 (V_T+ = 2,7 V, V_T- = 1,6 V). La histeresis V_H &approx; 1,1 V garantiza salidas digitales limpias sin ruidos.</p>
+        
+        <div class="diagram" style="margin:10px 0;padding:6px">
+          <b class="small">FIGURA 7 &middot; CODIFICADOR CON PRIORIDAD</b>
+          <img src="assets/figures/prioridad.svg" alt="Circuito 74LS148" style="width:100%;height:auto;display:block;">
+        </div>
+        <p class="caption"><b>Figura 7. Etapa de codificaci&oacute;n SN74LS148.</b> El integrado convierte 8 l&iacute;neas activas en bajo a 3 bits negados. Los inversores 74HCT14 entregan A2..A0 en l&oacute;gica positiva.</p>
+      </div>
+
+      <div>
+        <h3>Bloque 2 &middot; Codificador de prioridad 74LS148</h3>
+        <p class="small">El SN74LS148 atiende al bot&oacute;n de mayor peso num&eacute;rico. Su patilla de habilitaci&oacute;n de entrada /EI se conecta a masa (`GND`). La se&ntilde;al de grupo /GS pasa a nivel bajo cuando existe al menos una entrada presionada. Al invertirla se genera `SEL_VAL = 1`, indicando que el c&oacute;digo A2..A0 representa una selecci&oacute;n v&aacute;lida.</p>
+
+        <div class="rule" style="margin:12px 0"></div>
+
+        <h3>Bloque 3 &middot; Multiplexado de existencias 74LS151</h3>
+        <p class="small">El selector SN74LS151 conecta a sus entradas D0..D7 los microswitches de palanca de fin de inventario de cada bandeja. Sus selectores S2..S0 reciben el bus de direcci&oacute;n codificado A2..A0. La salida directa Y genera la se&ntilde;al `DISP_SEL`, reflejando instant&aacute;neamente si el producto requerido tiene stock disponible antes de iniciar la transacci&oacute;n.</p>
+
+        <div class="sidebar" style="margin-top:12px">
+          <b class="small">PINOUT DE CONTROL</b>
+          <p class="small" style="margin:4px 0 0">
+            &bull; 74LS148: Pin 5 (/EI a GND), Pin 14 (/GS a inv), Pines 6,7,9 (/A2../A0).<br/>
+            &bull; 74LS151: Pin 7 (/G a GND), Pin 5 (Y como `DISP_SEL`), Pines 9,10,11 (S0..S2).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="folio"><span>Ingenier&iacute;a del sistema / Bloques 1, 2 y 3</span><span>12</span></div>
+  </div>
+</section>
+
+<section class="page" id="p13">
+  <div class="inner">
+    <div class="page-head"><span>06 / Ingenier&iacute;a del sistema</span><span>Bloques 4 y 5 &middot; Memoria y retenci&oacute;n</span></div>
+    <div class="overline">Gesti&oacute;n de estado y seguridad de bus</div>
+    <h1 class="serif" style="font-size:26pt">Cr&eacute;dito s&iacute;ncrono y cerrojo de direcci&oacute;n.</h1>
+    <div class="bar"></div>
+
+    <div class="split">
+      <article>
+        <h3>Bloque 4 &middot; Memoria de cr&eacute;dito s&iacute;ncrona</h3>
+        <p class="small">El cr&eacute;dito se administra mediante un biestable s&iacute;ncrono tipo D (U12A, SN74LS74A) disparado por el reloj maestro del sistema `CLK`. La entrada D_CRED implementa la ecuaci&oacute;n:</p>
+        <p class="small" style="font-family:monospace;background:#eef3f2;padding:8px;border-left:3px solid var(--teal)">
+          D_CRED = (CRED + FLANCO_MON) &middot; !RESET_CRED
+        </p>
+        <p class="small">La se&ntilde;al `FLANCO_MON` detecta la transici&oacute;n positiva de la moneda mediante biestables previos de sincronizaci&oacute;n. El cr&eacute;dito se extingue cuando `RESET_CRED = 1`, activado por finalizaci&oacute;n exitosa (`DONE = 1`) o disparo por timeout (`TRIP = 1`). Esto impide reintentos no autorizados o doble despacho con una sola moneda.</p>
+
+        <div class="sidebar" style="margin-top:14px">
+          <div class="overline" style="margin-bottom:4px">Inmunidad a moneda atascada</div>
+          <p class="small" style="margin:0">Si el microswitch de moneda se queda presionado indefinidamente, el detector de flancos ignora el nivel alto continuo: se exige obligatoriamente un nuevo flanco de subida precedido por retorno a nivel bajo.</p>
+        </div>
+      </article>
+
+      <div>
+        <h3>Bloque 5 &middot; Cerrojo de direcci&oacute;n (CD74HCT273 + 157)</h3>
+        <p class="small">Durante la operaci&oacute;n de giro del motorreductor (1,5 s a 2,0 s), el usuario podr&iacute;a soltar el bot&oacute;n o pulsar otro. Si el bus de direcci&oacute;n alimentase directamente al decodificador de potencia, el motor conmutar&iacute;a violentamente a otro canal en marcha, destruyendo los acoples mec&aacute;nicos.</p>
+        <p class="small">Para asegurar inviolabilidad, la direcci&oacute;n A2..A0 se almacena en el registro octal s&iacute;ncrono CD74HCT273 (`U14`) en el ciclo de arranque (`LOAD = 1`), generando las l&iacute;neas registradas R2..R0.</p>
+        <p class="small">El multiplexor cu&aacute;druple 2:1 CD74HCT157 (`U13`) conmuta entre el teclado en vivo (Ai) cuando la m&aacute;quina est&aacute; en reposo y la direcci&oacute;n retenida (Ri) mientras la m&aacute;quina se encuentra en la fase activa de despacho (`RUN = 1`).</p>
+        
+        <div class="feature" style="margin-top:14px">
+          <span class="tag">RETENCI&Oacute;N INVARIANTE</span>
+          <p class="small" style="margin-top:6px">Una vez energizado el motor de la bandeja seleccionada, el sistema queda completamente ciego ante cualquier pulsaci&oacute;n externa hasta la finalizaci&oacute;n completa de la vuelta de la espiral helicoidal.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="folio"><span>Ingenier&iacute;a del sistema / Bloques 4 y 5</span><span>13</span></div>
+  </div>
+</section>
+
+<section class="page" id="p14">
+  <div class="inner">
+    <div class="page-head"><span>06 / Ingenier&iacute;a del sistema</span><span>Bloque 6 &middot; Control secuencial y temporizaci&oacute;n</span></div>
+    <div class="overline">M&aacute;quina de estados finitos y protecci&oacute;n</div>
+    <h1 class="serif" style="font-size:26pt">FSM, reloj y temporizador de seguridad.</h1>
+    <div class="bar"></div>
+
+    <div class="split">
+      <div>
+        <div class="diagram" style="padding:8px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+            <b class="small">FIGURA 8 &middot; GRAFO DE ESTADOS FSM</b>
+            <span class="stamp">MODELO S&Iacute;NCRONO MOORE</span>
+          </div>
+          <img src="assets/figures/fsm_estados.svg" alt="Grafo de estados FSM" style="width:100%;height:auto;display:block;">
+        </div>
+        <div class="caption"><strong>Figura 8. Grafo de transiciones de la FSM de control.</strong> Estados deterministas: E0 (Reposo), E1 (Cr&eacute;dito v&aacute;lido), E2 (Despacho activo con temporizaci&oacute;n en marcha), E3 (Fin exitoso por impacto en tolva) y E4 (Falla por timeout de 2,56 s con bloqueo de seguridad).</div>
+      </div>
+
+      <div>
+        <h3>C&aacute;lculo anal&iacute;tico del reloj TLC555</h3>
+        <p class="small">El oscilador astable TLC555 opera con R_A = 10 k&Omega;, R_B = 66,5 k&Omega; (1%) y condensador de pel&iacute;cula C_T = 100 nF (5%):</p>
+        <p class="small" style="font-family:monospace;background:#eef3f2;padding:6px;border-left:3px solid var(--teal)">
+          T_high = 0,693 &middot; (RA + RB) &middot; CT = 5,30 ms<br/>
+          T_low  = 0,693 &middot; RB &middot; CT        = 4,61 ms<br/>
+          Periodo T = 9,91 ms &approx; 10 ms (f = 100,7 Hz)
+        </p>
+
+        <h3>Temporizador en cascada 74LS163A</h3>
+        <p class="small">Dos contadores s&iacute;ncronos de 4 bits SN74LS163A (U15 y U16) forman un divisor por 256. La l&iacute;nea RCO del primer contador habilita al segundo:</p>
+        <p class="small" style="font-family:monospace;background:#eef3f2;padding:6px;border-left:3px solid var(--teal)">
+          T_timeout = 256 &middot; T = 256 &middot; 9,91 ms = 2,537 s &approx; 2,56 s
+        </p>
+        <p class="small">Si transcurren 2,56 s de giro sin que el sensor de tolva detecte la ca&iacute;da de la golosina (`FIN = 1`), la se&ntilde;al TC pasa a nivel alto activando el estado E4 (`FAULT`), desconectando el motor para evitar la rotura del motorreductor o el vaciado no controlado de mercanc&iacute;a.</p>
+      </div>
+    </div>
+
+    <div class="folio"><span>Ingenier&iacute;a del sistema / Bloque 6</span><span>14</span></div>
+  </div>
+</section>
+
+<section class="page" id="p15">
+  <div class="inner">
+    <div class="page-head"><span>06 / Ingenier&iacute;a del sistema</span><span>Bloque 7 &middot; Etapa de potencia y actuadores</span></div>
+    <div class="overline">Conmutaci&oacute;n de alta corriente y supresi&oacute;n inductiva</div>
+    <h1 class="serif" style="font-size:26pt">Potencia, MOSFETs y protecci&oacute;n flyback.</h1>
+    <div class="bar"></div>
+
+    <div class="split">
+      <div>
+        <div class="diagram" style="padding:8px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+            <b class="small">FIGURA 9 &middot; ESQUEMA DEL DRIVER DE POTENCIA</b>
+            <span class="stamp">CANAL INDEPENDIENTE</span>
+          </div>
+          <img src="assets/figures/etapa_potencia.svg" alt="Driver MOSFET de potencia con protecci&oacute;n" style="width:100%;height:auto;display:block;">
+        </div>
+        <div class="caption"><strong>Figura 9. Interfaz de potencia independiente por canal.</strong> El inversor 74HCT14 convierte la orden activa en bajo /Yi del 74LS138 en +5 V hacia la compuerta del MOSFET IRLZ44N/AO3400A. El diodo flyback en antiparalelo absorbe el transitorio inductivo de desconexi&oacute;n.</div>
+      </div>
+
+      <div>
+        <img src="assets/fotos/canales.jpg" alt="Bandejas de canales helicoidales" style="width:100%;height:140px;object-fit:cover;border:1px solid var(--grid);border-radius:2px;margin-bottom:8px">
+        <div class="caption" style="margin-top:0;margin-bottom:10px"><b>Figura 10. Canales helicoidales con motorreductores 6 V CC.</b> Acople mec&aacute;nico directo de la espiral con leva de corte angular de 360&deg;.</div>
+
+        <h3>C&aacute;lculo el&eacute;ctrico del driver</h3>
+        <p class="small">
+          &bull; <b>Resistencia de compuerta (R_G = 1,2 k&Omega;):</b> Limita el pico de corriente de carga del condensador de compuerta C_iss &approx; 1700 pF a I_peak &le; 4,1 mA, dentro del r&eacute;gimen seguro de salida del 74HCT14 (4 mA continuo).<br/>
+          &bull; <b>Resistencia pull-down (R_PD = 100 k&Omega;):</b> Mantiene V_GS = 0 V durante transitorios de encendido y reinicio.<br/>
+          &bull; <b>Diodo volante 1N4007 / 1N5819:</b> Diodo montado con c&aacute;todo a +6 V y &aacute;nodo a drenador. Al cortar el MOSFET, la inductancia del motor genera un pico inverso. El diodo entra en conducci&oacute;n directa sujetando V_DS(max) &le; 6,8 V, protegiendo con holgura la tensi&oacute;n de ruptura del transistor (V_DSS = 55 V).
+        </p>
+      </div>
+    </div>
+
+    <div class="folio"><span>Ingenier&iacute;a del sistema / Bloque 7</span><span>15</span></div>
+  </div>
+</section>
+
+<section class="page" id="p16">
+  <div class="inner">
+    <div class="page-head"><span>06 / Ingenier&iacute;a del sistema</span><span>Cronograma de tiempos de transacci&oacute;n</span></div>
+    <div class="overline">Din&aacute;mica temporal del ciclo de entrega</div>
+    <h1 class="serif" style="font-size:26pt">Sincronizaci&oacute;n y fases del ciclo.</h1>
+    <div class="bar"></div>
+
+    <div class="diagram" style="padding:10px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+        <b class="small">FIGURA 11 &middot; CRONOGRAMA TEMPORAL DEL CICLO DE DESPACHO Y DISPARO POR TIMEOUT</b>
+        <span class="stamp">DIAGRAMA DE TIEMPOS VECTORES S&Iacute;NTESIS</span>
+      </div>
+      <img src="assets/figures/cronograma_tiempos.svg" alt="Cronograma de tiempos de la dispensadora" style="width:100%;height:auto;max-height:165mm;display:block;">
+    </div>
+
+    <div class="caption" style="margin-top:8px">
+      <strong>Figura 11. Cronograma de se&ntilde;ales digitales durante el ciclo operativo.</strong> En t1, la inserci&oacute;n de moneda valida `CRED=1`. En t2, la pulsaci&oacute;n de un bot&oacute;n con stock activo genera `PEDIDO=1`, transfiriendo la direcci&oacute;n a R2..R0 y levantando `RUN=1`. El motorreductor gira la espiral. Si la golosina cae antes de 2,56 s (t3), el sensor de tolva genera el pulso `FIN=1`, cancelando el cr&eacute;dito, apagando el motor y pasando a reposo. En caso de atasco (t4), el contador alcanza la cuenta 255 (`TC=1`), provocando el apagado de emergencia (`FAULT=1`) y bloqueando la unidad hasta el rearme manual.
+    </div>
+
+    <div class="folio"><span>Ingenier&iacute;a del sistema / Cronograma de tiempos</span><span>16</span></div>
+  </div>
+</section>
+
+<section class="page" id="p17">
+  <div class="inner">
+    <div class="page-head"><span>07 / Construcci&oacute;n f&iacute;sica</span><span>Dise&ntilde;o mec&aacute;nico y gabinete</span></div>
+    <div class="overline">Integraci&oacute;n de arquitectura de taller</div>
+    <h1 class="serif" style="font-size:26pt">Gabinete, bandejas y mecanismos.</h1>
+    <div class="bar"></div>
+
+    <div class="split">
+      <div>
+        <div class="diagram" style="padding:8px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+            <b class="small">FIGURA 12 &middot; PLANO ISOM&Eacute;TRICO DE MAQUETA</b>
+            <span class="stamp">DISTRIBUCI&Oacute;N MEC&Aacute;NICA</span>
+          </div>
+          <img src="assets/figures/maqueta_fisica.svg" alt="Plano isom&eacute;trico de la maqueta" style="width:100%;height:auto;display:block;">
+        </div>
+        <div class="caption"><strong>Figura 12. Arquitectura f&iacute;sica de la m&aacute;quina dispensadora.</strong> Estructura en MDF de 9 mm (450 mm &times; 350 mm &times; 700 mm), con ventana de acr&iacute;lico frontal, bandejas en dos niveles de cuatro canales cada una, tolva receptora con sensor &oacute;ptico y panel de control frontal.</div>
+      </div>
+
+      <div>
+        <img src="assets/fotos/frontal.jpg" alt="Panel frontal de interfaz de usuario" style="width:100%;height:150px;object-fit:cover;border:1px solid var(--grid);border-radius:2px;margin-bottom:8px">
+        <div class="caption" style="margin-top:0;margin-bottom:12px"><b>Figura 13. Vista frontal de interfaz de usuario.</b> Selector de productos, ranura de moneda, indicadores LED y ventana de visualizaci&oacute;n.</div>
+
+        <h3>Especificaciones mec&aacute;nicas de ensamble</h3>
+        <p class="small">
+          &bull; <b>Dimensiones:</b> 450 mm (ancho) &times; 350 mm (profundidad) &times; 700 mm (alto).<br/>
+          &bull; <b>Espirales helicoidales:</b> Alambre de acero cincado de 3 mm de di&aacute;metro, paso de 25 mm, acopladas directamente al eje D de 3 mm de los motores Pololu 1094 LP.<br/>
+          &bull; <b>Tolva colectora:</b> Fondo inclinado a 30&deg; fabricado en policarbonato con barrera infrarroja transversal en la zona de ca&iacute;da para accionar el contacto `FIN`.<br/>
+          &bull; <b>Seguridad de mantenimiento:</b> Interruptor general bipolar con fusible de protecci&oacute;n de 0,5 A en l&iacute;nea de +5 V y 2,0 A en l&iacute;nea de +6 V.
+        </p>
+      </div>
+    </div>
+
+    <div class="folio"><span>Construcci&oacute;n f&iacute;sica / Maqueta electromec&aacute;nica</span><span>17</span></div>
+  </div>
+</section>
+
+<section class="page" id="p18">
+  <div class="inner">
+    <div class="page-head"><span>08 / Lista de materiales</span><span>Lista consolidada de componentes (BOM)</span></div>
+    <div class="overline">Desglose f&iacute;sico exhaustivo</div>
+    <h1 class="serif" style="font-size:26pt">Lista de componentes (BOM).</h1>
+    <div class="bar"></div>
+    <p class="lead" style="margin-bottom:10px">Inventario consolidado de 209 componentes f&iacute;sicos y 32 circuitos integrados (CIs) que conforman la totalidad de la red cableada de la dispensadora.</p>
+
+    <table class="tech-table" style="font-size:8.5pt;line-height:1.15">
+      <thead>
+        <tr><th>Ref. Grupo</th><th>Tipo de componente / Descripci&oacute;n t&eacute;cnica</th><th>Cant.</th><th>Nomenclatura en esquema</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>CIs L&oacute;gica</b></td><td>Codificador prioridad octal 74LS148 / Multiplexor 8:1 74LS151 / Decodificador 3:8 74LS138</td><td>3</td><td>U10, U11, U17</td></tr>
+        <tr><td><b>CIs Secuencial</b></td><td>Flip-flop D dual 74LS74A / Contador s&iacute;ncrono 4 bits 74LS163A (cascada 8 bits)</td><td>3</td><td>U12, U15, U16</td></tr>
+        <tr><td><b>CIs Registro</b></td><td>Registro octal D CD74HCT273 (captura y sincronizaci&oacute;n) / Multiplexor 2:1 CD74HCT157</td><td>9</td><td>U2, U4, U5, U6, U7, U8, U9, U13, U14</td></tr>
+        <tr><td><b>CIs Puertas/Inv</b></td><td>Inversor Schmitt-trigger CD74HCT14 (x8) / Puertas OR 74HCT32 (x3) / Puertas AND 74HCT08 (x4)</td><td>15</td><td>U18 a U25, U26 a U28, U29 a U32</td></tr>
+        <tr><td><b>Temporizaci&oacute;n</b></td><td>Oscilador astable LinCMOS TLC555 de bajo consumo (100,7 Hz)</td><td>1</td><td>U3</td></tr>
+        <tr><td><b>Reset Supervisor</b></td><td>Circuito supervisor de tensi&oacute;n MCP130-475I/SN (V_TH = 4,75 V)</td><td>1</td><td>U1</td></tr>
+        <tr><td><b>Transistores</b></td><td>MOSFET de potencia canal N de nivel l&oacute;gico IRLZ44N (TO-220) o AO3400A (V_GS=4,5 V)</td><td>8</td><td>Q0 a Q7</td></tr>
+        <tr><td><b>Diodos Flyback</b></td><td>Diodo rectificador de silicio est&aacute;ndar 1N4007 (o Schottky 1N5819 de conmutaci&oacute;n r&aacute;pida)</td><td>8</td><td>DF0 a DF7</td></tr>
+        <tr><td><b>Actuadores</b></td><td>Motorreductor de corriente continua 6 V CC Pololu 1094 LP con caja reductora 298:1</td><td>8</td><td>M0 a M7</td></tr>
+        <tr><td><b>Mec&aacute;nicos / Leva</b></td><td>Microswitch fin de carrera NC (1 A DC) para corte angular de leva de 360&deg;</td><td>8</td><td>SL0 a SL7</td></tr>
+        <tr><td><b>Contactos Secos</b></td><td>Pulsadores NA botonera (8), microswitches de stock (8), moneda (1), tolva FIN (1)</td><td>18</td><td>SK0..SK7, SD0..SD7, SMON, SFIN</td></tr>
+        <tr><td><b>Filtros RC</b></td><td>Resistencias anti-rebote 22 k&Omega; 1% (18) y condensadores de pel&iacute;cula 1 &mu;F 10% (18)</td><td>36</td><td>RSK0..RSFIN, CK0..CFIN</td></tr>
+        <tr><td><b>Pull-up / Gate</b></td><td>Resistencias 10 k&Omega; pull-up (19), Gate 1,2 k&Omega; (8), Pull-down 100 k&Omega; (8), Red 555</td><td>37</td><td>RPK, RG0..RG7, RGS0..RGS7, RA, RB</td></tr>
+        <tr><td><b>Desacoplos</b></td><td>Condensadores cer&aacute;micos multicapa 100 nF en pines de cada CI (32) y motores (8)</td><td>40</td><td>CB1 a CB32, CM0 a CM7</td></tr>
+        <tr><td><b>Alimentaci&oacute;n</b></td><td>Electrol&iacute;ticos 470 &mu;F motor, 47 &mu;F l&oacute;gica, bornes J1/J2, fusible 0,5 A, LEDs (3)</td><td>12</td><td>CVM, CVL, J1, J2, F1, S0, LEDs, R-LED</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sidebar" style="margin-top:8px;padding:8px 12px">
+      <p class="small" style="margin:0"><b>Total verificado en Netlist:</b> 209 componentes f&iacute;sicos independientes y 858 terminales de soldadura/cableado punto a punto sin pines flotantes ni contradicciones el&eacute;ctricas.</p>
+    </div>
+    <div class="folio"><span>Lista de materiales / Especificaci&oacute;n de compra</span><span>18</span></div>
+  </div>
+</section>
+
+<section class="page" id="p19">
+  <div class="inner">
+    <div class="page-head"><span>09 / Verificaci&oacute;n t&eacute;cnica</span><span>Simulaci&oacute;n, modelo de netlist y pruebas</span></div>
+    <div class="overline">Validaci&oacute;n computacional rigurosa</div>
+    <h1 class="serif" style="font-size:26pt">La prueba es parte del dise&ntilde;o.</h1>
+    <div class="bar"></div>
+    <p class="lead" style="margin-bottom:10px">La verificaci&oacute;n de la dispensadora se ejecut&oacute; mediante un or&aacute;culo computacional determinista que evalu&oacute; 65.536 combinaciones combinacionales y 2.048 ciclos de reloj sobre la netlist f&iacute;sica.</p>
+
+    <table class="tech-table" style="font-size:9pt;margin-bottom:12px">
+      <thead>
+        <tr><th>Escenario de ensayo</th><th>Vector de est&iacute;mulo</th><th>Comportamiento te&oacute;rico</th><th>Resultado de prueba</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Sin cr&eacute;dito monetario</b></td><td>CRED = 0, Pulsador K3 = 1</td><td>Ning&uacute;n motor arranca; RUN permanece 0</td><td><b>VERIFICADO (Aprobado)</b></td></tr>
+        <tr><td><b>Producto agotado</b></td><td>CRED = 1, K2 = 1, Stock D2 = 0</td><td>DISP_SEL = 0; pedido vetado</td><td><b>VERIFICADO (Aprobado)</b></td></tr>
+        <tr><td><b>Selecci&oacute;n y despacho normal</b></td><td>CRED = 1, K4 = 1, D4 = 1</td><td>R2..R0 retiene canal 4; Motor 4 gira</td><td><b>VERIFICADO (Aprobado)</b></td></tr>
+        <tr><td><b>Pulsaci&oacute;n m&uacute;ltiple concurrente</b></td><td>CRED = 1, K1 = 1 y K7 = 1</td><td>Prevalece canal 7 por prioridad</td><td><b>VERIFICADO (Aprobado)</b></td></tr>
+        <tr><td><b>Moneda sostenida en ranura</b></td><td>Moneda fija en nivel alto</td><td>Despacha un producto y exige nuevo flanco</td><td><b>VERIFICADO (Aprobado)</b></td></tr>
+        <tr><td><b>Atasco mec&aacute;nico (Timeout)</b></td><td>FIN ausente por m&aacute;s de 2,56 s</td><td>TC = 1; FAULT = 1; corte de emergencia</td><td><b>VERIFICADO (Aprobado)</b></td></tr>
+        <tr><td><b>Cambio de bot&oacute;n en marcha</b></td><td>K5 pulsado mientras gira canal 2</td><td>R2..R0 inalterado; Motor 2 completa vuelta</td><td><b>VERIFICADO (Aprobado)</b></td></tr>
+      </tbody>
+    </table>
+
+    <div class="col2" style="gap:12px">
+      <div class="feature">
+        <span class="tag">MODELO DE RED COMPUTACIONAL</span>
+        <p class="small" style="margin-top:6px">El archivo `circuits/NETLIST.csv` fue modelado nodo a nodo en Python (`test_netlist.py`). Se comprobaron las 858 conexiones, confirmando la ausencia de buses flotantes, colisiones entre salidas y carreras cr&iacute;ticas.</p>
+      </div>
+      <div class="feature">
+        <span class="tag">GU&Iacute;A DE R&Eacute;PLICA EN PROTEUS ISIS</span>
+        <p class="small" style="margin-top:6px"><b>DOCUMENTADO NO EJECUTADO:</b> Se dise&ntilde;&oacute; la gu&iacute;a de replicaci&oacute;n paso a paso para estaciones Windows con Proteus ISIS v8.13+, detallando colocaci&oacute;n de librer&iacute;as, sondas digitales y configuraci&oacute;n de transitorios interactivos.</p>
+      </div>
+    </div>
+
+    <div class="folio"><span>Verificaci&oacute;n t&eacute;cnica / Matriz de pruebas</span><span>19</span></div>
+  </div>
+</section>
+
+<section class="page" id="p20">
+  <div class="inner">
+    <div class="page-head"><span>10 / Cierre del proyecto</span><span>An&aacute;lisis t&eacute;cnico y conclusiones</span></div>
+    <div class="overline">Balance de ingenier&iacute;a y evaluaci&oacute;n formativa</div>
+    <h1 class="serif" style="font-size:26pt">An&aacute;lisis y conclusiones.</h1>
+    <div class="bar"></div>
+    
+    <div class="split">
+      <article>
+        <p class="lead">El desarrollo integral de la dispensadora autom&aacute;tica de ocho productos demuestra la viabilidad, robustez y elegancia de los sistemas digitales cableados de escala media (MSI).</p>
+        <p>A lo largo de la investigaci&oacute;n, el modelado matem&aacute;tico y la contrastaci&oacute;n con hojas de datos de fabricante permitieron superar los escollos cr&iacute;ticos del dise&ntilde;o electr&oacute;nico: la mitigaci&oacute;n definitiva de rebotes mec&aacute;nicos mediante celdas RC de 22 ms acopladas a inversores Schmitt-trigger 74HCT14, la inmunidad ante monedas retenidas mediante diferenciaci&oacute;n s&iacute;ncrona de flancos en el flip-flop 74LS74A, y el aislamiento de la orden de giro respecto a interferencias externas mediante el cerrojo de direcci&oacute;n CD74HCT273/157.</p>
+        <p>En la etapa de potencia, la correcta selecci&oacute;n de MOSFETs de nivel l&oacute;gico con compuertas polarizadas a nivel alto y resistencias pull-down de seguridad elimin&oacute; el riesgo de conducci&oacute;n destructiva en reposo. Asimismo, el an&aacute;lisis riguroso de conmutaci&oacute;n inductiva confirm&oacute; que los diodos rectificadores est&aacute;ndar 1N4007 (o Schottky 1N5819) proporcionan una supresi&oacute;n flyback id&oacute;nea al limitar los picos de fuerza contraelectromotriz a valores perfectamente tolerables por los semiconductores.</p>
+      </article>
+
+      <div>
+        <div class="sidebar">
+          <div class="overline" style="margin-bottom:6px">Aportes formativos de computaci&oacute;n</div>
+          <p class="small" style="margin:0">La decisi&oacute;n de aplicar competencias de Ingenier&iacute;a de la Computaci&oacute;n no solo a la l&oacute;gica del circuito sino a la totalidad del proceso de documentaci&oacute;n t&eacute;cnica, control de versiones bajo Git, diagramaci&oacute;n vectorial SVG y pruebas automatizadas constituye un valor a&ntilde;adido verificable que consolida la reproducibilidad del proyecto.</p>
+        </div>
+
+        <div class="rule" style="margin:14px 0"></div>
+
+        <h3>Recomendaciones para futuros trabajos</h3>
+        <p class="small">
+          1. <b>Fabricaci&oacute;n de placa de circuito impreso (PCB):</b> Migrar la red de 858 contactos a una placa de doble capa con plano de masa dedicado para elevar la inmunidad a transitorios electromagn&eacute;ticos.<br/>
+          2. <b>Monedero multimoneda por tren de pulsos:</b> Reemplazar el microswitch de moneda &uacute;nica por un selector de monedas electr&oacute;nico acoplado a un contador ascendente/descendente 74LS193 para permitir productos de precios diferenciados.<br/>
+          3. <b>Display de conteo decimal:</b> Incorporar decodificadores BCD a 7 segmentos 74LS47 para informar al usuario el cr&eacute;dito disponible y el n&uacute;mero de canal en servicio.</p>
+      </div>
+    </div>
+
+    <div class="folio"><span>Cierre del proyecto / An&aacute;lisis y conclusiones</span><span>20</span></div>
+  </div>
+</section>
+
+<section class="page" id="p21">
+  <div class="inner">
+    <div class="page-head"><span>11 / Aparato cr&iacute;tico</span><span>Referencias bibliogr&aacute;ficas</span></div>
+    <div class="overline">Fuentes acad&eacute;micas y t&eacute;cnicas verificadas</div>
+    <h1 class="serif">Referencias</h1>
+    <div class="bar"></div>
+    <p class="lead" style="margin-bottom:14px">Bibliograf&iacute;a fundamental y hojas de datos t&eacute;cnicas consultadas y citadas conforme a las normas de la American Psychological Association (APA 7ma edici&oacute;n).</p>
+    
+    <div class="col2" style="gap:16px;font-size:8.5pt">
+      <div>
+        <h3 style="font-size:11pt;border-bottom:1px solid var(--grid);padding-bottom:4px;margin-bottom:10px">Textos y tratados acad&eacute;micos</h3>
+        <p class="reference" style="font-size:8pt;margin-bottom:8px">Floyd, T. L. (2015). <i>Fundamentos de sistemas digitales</i> (11.&ordf; ed.). Pearson Educaci&oacute;n.</p>
+        <p class="reference" style="font-size:8pt;margin-bottom:8px">Mano, M. M., &amp; Ciletti, M. D. (2013). <i>Dise&ntilde;o digital: Con una introducci&oacute;n a Verilog HDL</i> (5.&ordf; ed.). Pearson Educaci&oacute;n.</p>
+        <p class="reference" style="font-size:8pt;margin-bottom:8px">Roth, C. H., &amp; Kinney, L. L. (2014). <i>Fundamentals of logic design</i> (7.&ordf; ed.). Cengage Learning.</p>
+        <p class="reference" style="font-size:8pt;margin-bottom:8px">Sedra, A. S., &amp; Smith, K. C. (2016). <i>Circuitos microelectr&oacute;nicos</i> (7.&ordf; ed.). McGraw-Hill Education.</p>
+        <p class="reference" style="font-size:8pt;margin-bottom:8px">Tocci, R. J., Widmer, N. S., &amp; Moss, G. L. (2017). <i>Sistemas digitales: Principios y aplicaciones</i> (12.&ordf; ed.). Pearson Educaci&oacute;n.</p>
+        <p class="reference" style="font-size:8pt;margin-bottom:8px">Universidad Valle del Momboy. (2026). <i>Pliego de especificaciones y anteproyecto de la c&aacute;tedra de Dise&ntilde;o L&oacute;gico I (2026-C)</i>. Escuela de Ingenier&iacute;a de la Computaci&oacute;n.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size:11pt;border-bottom:1px solid var(--grid);padding-bottom:4px;margin-bottom:10px">Hojas de datos de fabricante</h3>
+        <p class="reference" style="font-size:8pt;margin-bottom:8px">Texas Instruments. (1988). <i>SN74LS148: 8-Line to 3-Line Priority Encoders</i> (SDLS053) [Ficha t&eacute;cnica]. TI Inc.</p>
+        <p class="reference" style="font-size:8pt;margin-bottom:8px">Texas Instruments. (1997). <i>SN74LS151: 8-Line to 1-Line Data Selectors/Multiplexers</i> (SDLS055) [Ficha t&eacute;cnica]. TI Inc.</p>
+        <p class="reference" style="font-size:8pt;margin-bottom:8px">Texas Instruments. (2002). <i>TLC555: LinCMOS Timer</i> (SLFS043F) [Ficha t&eacute;cnica]. TI Inc.</p>
+        <p class="reference" style="font-size:8pt;margin-bottom:8px">Texas Instruments. (2003). <i>SN74LS138: 3-Line to 8-Line Decoders/Demultiplexers</i> (SDLS047) [Ficha t&eacute;cnica]. TI Inc.</p>
+        <p class="reference" style="font-size:8pt;margin-bottom:8px">Intersil. (2003). <i>CD74HCT273: Octal D Flip-Flop with Reset</i> (FN3770.3) [Ficha t&eacute;cnica]. Intersil Inc.</p>
+        <p class="reference" style="font-size:8pt;margin-bottom:8px">Vishay Siliconix. (2011). <i>IRLZ44N: Logic-Level Gate Drive MOSFET</i> (Doc. 91328) [Ficha t&eacute;cnica]. Vishay Inc.</p>
+        <p class="reference" style="font-size:8pt;margin-bottom:8px">Diodes Inc. (2017). <i>1N4001 - 1N4007: General Purpose Rectifier</i> (Rev. 18-2) [Ficha t&eacute;cnica]. Diodes Inc.</p>
+        <p class="reference" style="font-size:8pt;margin-bottom:8px">Pololu. (2021). <i>Micro Metal Gearmotor LP 6V 298:1 ratio</i> (#1094) [Especificaciones]. Pololu Corp.</p>
+      </div>
+    </div>
+
+    <div class="rule" style="margin:14px 0"></div>
+    <div class="sidebar" style="padding:10px 14px">
+      <b class="small">Nota sobre licencias iconogr&aacute;ficas y rigor documental</b>
+      <p class="small" style="margin:4px 0 0">Las fotograf&iacute;as documentales de contexto incluidas en los Cap&iacute;tulos I, II, III y de construcci&oacute;n f&iacute;sica corresponden a archivos de libre uso comercial y acad&eacute;mico (Unsplash / Creative Commons Zero) y registros t&eacute;cnicos propios de laboratorio, conservando su debida atribuci&oacute;n al pie de cada figura.</p>
+    </div>
+    <div class="folio"><span>Aparato cr&iacute;tico / Referencias seg&uacute;n APA 7</span><span>21</span></div>
+  </div>
+</section>
+
+<section class="page" id="p22">
+  <div class="inner">
+    <div class="page-head"><span>12 / Anexos t&eacute;cnicos</span><span>Anexo A &middot; Distribuci&oacute;n de pines de circuitos integrados</span></div>
+    <div class="overline">Referencia r&aacute;pida de conexiones</div>
+    <h1 class="serif" style="font-size:26pt">Pinouts de circuitos integrados TTL.</h1>
+    <div class="bar"></div>
+    <p class="lead" style="margin-bottom:10px">Mapeo de terminales DIP de los principales circuitos integrados SSI/MSI utilizados en los siete bloques funcionales.</p>
+
+    <div class="col2" style="gap:14px">
+      <div class="feature" style="padding:10px">
+        <b class="small">SN74LS148 &middot; Codificador de prioridad octal (DIP-16)</b>
+        <p class="small" style="font-family:monospace;margin:6px 0 0;line-height:1.25">
+          Pin 01: /I4 (Entrada 4) &nbsp; Pin 09: /A0 (Salida dir 0)<br/>
+          Pin 02: /I5 (Entrada 5) &nbsp; Pin 10: /I0 (Entrada 0)<br/>
+          Pin 03: /I6 (Entrada 6) &nbsp; Pin 11: /I1 (Entrada 1)<br/>
+          Pin 04: /I7 (Entrada 7) &nbsp; Pin 12: /I2 (Entrada 2)<br/>
+          Pin 05: /EI (Enable In) &nbsp; Pin 13: /I3 (Entrada 3)<br/>
+          Pin 06: /A2 (Salida dir 2) Pin 14: /GS (Group Signal)<br/>
+          Pin 07: /A1 (Salida dir 1) Pin 15: /EO (Enable Out)<br/>
+          Pin 08: GND (Masa) &nbsp; &nbsp; &nbsp; &nbsp;Pin 16: VCC (+5 V)
+        </p>
+      </div>
+
+      <div class="feature" style="padding:10px">
+        <b class="small">SN74LS151 &middot; Selector de datos / MUX 8:1 (DIP-16)</b>
+        <p class="small" style="font-family:monospace;margin:6px 0 0;line-height:1.25">
+          Pin 01: D3 (Dato 3) &nbsp; &nbsp; &nbsp; Pin 09: S0 (Selector 0)<br/>
+          Pin 02: D2 (Dato 2) &nbsp; &nbsp; &nbsp; Pin 10: S1 (Selector 1)<br/>
+          Pin 03: D1 (Dato 1) &nbsp; &nbsp; &nbsp; Pin 11: S2 (Selector 2)<br/>
+          Pin 04: D0 (Dato 0) &nbsp; &nbsp; &nbsp; Pin 12: D7 (Dato 7)<br/>
+          Pin 05: Y (Salida directa) Pin 13: D6 (Dato 6)<br/>
+          Pin 06: W (Salida negada) &nbsp;Pin 14: D5 (Dato 5)<br/>
+          Pin 07: /G (Strobe activo L) Pin 15: D4 (Dato 4)<br/>
+          Pin 08: GND (Masa) &nbsp; &nbsp; &nbsp; &nbsp;Pin 16: VCC (+5 V)
+        </p>
+      </div>
+
+      <div class="feature" style="padding:10px">
+        <b class="small">SN74LS138 &middot; Decodificador/DEMUX 3 a 8 (DIP-16)</b>
+        <p class="small" style="font-family:monospace;margin:6px 0 0;line-height:1.25">
+          Pin 01: A (Dir bit 0) &nbsp; &nbsp; Pin 09: /Y6 (Salida canal 6)<br/>
+          Pin 02: B (Dir bit 1) &nbsp; &nbsp; Pin 10: /Y5 (Salida canal 5)<br/>
+          Pin 03: C (Dir bit 2) &nbsp; &nbsp; Pin 11: /Y4 (Salida canal 4)<br/>
+          Pin 04: /G2A (Enable L) &nbsp; Pin 12: /Y3 (Salida canal 3)<br/>
+          Pin 05: /G2B (Enable L) &nbsp; Pin 13: /Y2 (Salida canal 2)<br/>
+          Pin 06: G1 (Enable H, RUN)Pin 14: /Y1 (Salida canal 1)<br/>
+          Pin 07: /Y7 (Salida 7) &nbsp; &nbsp;Pin 15: /Y0 (Salida canal 0)<br/>
+          Pin 08: GND (Masa) &nbsp; &nbsp; &nbsp; &nbsp;Pin 16: VCC (+5 V)
+        </p>
+      </div>
+
+      <div class="feature" style="padding:10px">
+        <b class="small">SN74LS74A &middot; Biestable D doble con flanco (DIP-14)</b>
+        <p class="small" style="font-family:monospace;margin:6px 0 0;line-height:1.25">
+          Pin 01: 1/CLR (Clear asinc) Pin 08: 2Q_N (Salida 2 neg)<br/>
+          Pin 02: 1D (Dato entrada 1) Pin 09: 2Q (Salida 2 dir)<br/>
+          Pin 03: 1CLK (Reloj 1) &nbsp; &nbsp;Pin 10: 2/CLR (Clear 2)<br/>
+          Pin 04: 1/PRE (Preset 1) &nbsp; Pin 11: 2CLK (Reloj 2)<br/>
+          Pin 05: 1Q (Cr&eacute;dito) &nbsp; &nbsp; &nbsp; Pin 12: 2D (Dato entrada 2)<br/>
+          Pin 06: 1Q_N (Cr&eacute;dito neg) Pin 13: 2/PRE (Preset 2)<br/>
+          Pin 07: GND (Masa) &nbsp; &nbsp; &nbsp; &nbsp;Pin 14: VCC (+5 V)
+        </p>
+      </div>
+    </div>
+
+    <div class="sidebar" style="margin-top:12px;padding:8px 12px">
+      <p class="small" style="margin:0"><b>Regla de desacoplo f&iacute;sico:</b> Todos los circuitos integrados de l&oacute;gica DIP disponen de un condensador cer&aacute;mico de 100 nF soldado entre el pin VCC y GND a menos de 5 mm del cuerpo del encapsulado para evitar ca&iacute;das inductivas durante las conmutaciones internas.</p>
+    </div>
+    <div class="folio"><span>Anexos t&eacute;cnicos / Anexo A &middot; Pinouts de integrados</span><span>22</span></div>
+  </div>
+</section>
+
+<section class="page" id="p23">
+  <div class="inner">
+    <div class="page-head"><span>12 / Anexos t&eacute;cnicos</span><span>Anexo B &middot; Esquemas de circuito de respaldo en ASCII</span></div>
+    <div class="overline">Diagramaci&oacute;n t&eacute;cnica de texto plano</div>
+    <h1 class="serif" style="font-size:26pt">Esquemas circuitales ASCII.</h1>
+    <div class="bar"></div>
+    <p class="lead" style="margin-bottom:8px">Representaci&oacute;n un&iacute;voca en arte ASCII de los m&oacute;dulos cr&iacute;ticos para permitir auditor&iacute;a directa sin dependencia de motores gr&aacute;ficos.</p>
+
+    <div style="background:#071c29;color:#b2d4db;padding:10px 14px;border-radius:3px;font-family:monospace;font-size:7.5pt;line-height:1.2;overflow:hidden">
+<pre style="margin:0">
+1. ETAPA DE POTENCIA INDEPENDIENTE POR CANAL (BLOQUE 7):
++5V                     +6V (VM Motor)
+ |                       |
+ [R_PULLUP]              +----+----------+
+ 10k                     |    |          |
+ |     74HCT14           |    | +        |
+/Yi --[ &gt;o ]--+--[1,2k]--|    M [Pololu] [Diodo 1N4007 / 1N5819]
+(138)         |    RG    |    |  1094    | en antiparalelo
+             [RGS]       |    | -        | (C&aacute;todo a +6V, &Aacute;nodo a D)
+             100k        |    +----+-----+
+              |          |         |
+             GND         |         | Drenador (D)
+                         +---/ ----+ (Leva SLx 360&deg;)
+                             |
+                           +-+-+
+                    GATE---| Q | AO3400A / IRLZ44N
+                           +-+-+
+                             | Surtidor (S)
+                            GND
+
+2. CADENA DE CODIFICACI&Oacute;N Y SELECCI&Oacute;N COMBINACIONAL (BLOQUES 2 Y 3):
+[K0..K7] --(RC 22ms)--&gt; [74HCT14] --(B0..B7)--&gt; [ 74LS148 ] --(A2..A0 Neg)--&gt; [74HCT14]
+(Pulsadores)            (Inversores)            (Prioridad)                     |
+                                                                                +--&gt; A2..A0
+                                                                                |    (Dir binaria)
+[D0..D7] -----------------------------------------------------&gt; [ 74LS151 ] &lt;---+
+(Microswitches Stock)                                           (Multiplexor)
+                                                                     |
+                                                                     +--&gt; DISP_SEL (Y)
+
+3. LAZO DE RELOJ Y TIMEOUT DE SEGURIDAD (BLOQUE 6):
++5V --[RA 10k]--+--[RB 66,5k]--+--[CT 100nF]-- GND
+                |              |
+              (DIS)         (TH/TR)
+             [ TLC555 LinCMOS ]--------&gt; CLK (100,7 Hz, T=10ms)
+                                           |
+                                           +--------&gt; [ 74LS163A #1 ]--RCO--+
+                                           |          (Divisor mod 16)      |
+                                           +--------&gt; [ 74LS163A #2 ]&lt;------+
+                                                      (Divisor mod 16)
+                                                            |
+                                                           TC (256 ciclos = 2,56s)
+                                                            |
+                                                            +--&gt; FAULT (Bloqueo)
+</pre>
+    </div>
+
+    <div class="caption" style="margin-top:8px">
+      <strong>Figura 14. Diagramaci&oacute;n esquem&aacute;tica en texto plano de los circuitos esenciales.</strong> Estructura reproducible que conserva las referencias exactas de componentes y pines para contraste de laboratorio.
+    </div>
+
+    <div class="folio"><span>Anexos t&eacute;cnicos / Anexo B &middot; Esquemas ASCII</span><span>23</span></div>
+  </div>
+</section>
+
+<section class="page" id="p24">
+  <div class="inner">
+    <div class="page-head"><span>12 / Anexos t&eacute;cnicos</span><span>Anexo C &middot; Protocolo de laboratorio en banco</span></div>
+    <div class="overline">Instrucciones para montaje experimental</div>
+    <h1 class="serif" style="font-size:26pt">Protocolo de banco de pruebas.</h1>
+    <div class="bar"></div>
+    <p class="lead" style="margin-bottom:10px">Procedimiento escalonado para verificaci&oacute;n f&iacute;sica con instrumentos en taller de electr&oacute;nica.</p>
+
+    <div class="col2" style="gap:14px">
+      <div class="feature">
+        <span class="tag">FASE 1 &middot; ALIMENTACI&Oacute;N Y CORRIENTE</span>
+        <p class="small" style="margin-top:6px">
+          1. Conectar fuente de laboratorio calibrada a +5,0 V en borne J1 con l&iacute;mite de corriente en 200 mA. Verificar ausencia de cortocircuitos entre VCC y GND.<br/>
+          2. Medir tensi&oacute;n de rizado con osciloscopio: debe ser inferior a 50 mV_pp.<br/>
+          3. Alimentar carril de potencia en J2 (+6,0 V) con seccionador S0 abierto.
+        </p>
+      </div>
+
+      <div class="feature">
+        <span class="tag">FASE 2 &middot; BASE DE TIEMPO DEL RELOJ</span>
+        <p class="small" style="margin-top:6px">
+          1. Conectar punta de osciloscopio (10X) al pin 3 de U3 (TLC555).<br/>
+          2. Ajustar base de tiempo a 2 ms/div. Medir frecuencia nominal: 100,7 Hz &plusmn; 5% (T = 9,9 ms &plusmn; 0,5 ms).<br/>
+          3. Medir ciclo de trabajo: t_high &approx; 5,3 ms, t_low &approx; 4,6 ms.
+        </p>
+      </div>
+
+      <div class="feature">
+        <span class="tag">FASE 3 &middot; ENSAYO COMBINACIONAL Y TECLADO</span>
+        <p class="small" style="margin-top:6px">
+          1. Con mult&iacute;metro digital en voltios CC, medir salidas A2, A1, A0 tras el 74HCT14.<br/>
+          2. Pulsar bot&oacute;n K5 de forma aislada: verificar que el bus entrega 101_2 (5 V, 0 V, 5 V).<br/>
+          3. Mantener K2 y K6 presionados a la vez: verificar que prevalece el c&oacute;digo 110_2 (canal 6).
+        </p>
+      </div>
+
+      <div class="feature">
+        <span class="tag">FASE 4 &middot; CONMUTACI&Oacute;N DE POTENCIA Y TIMEOUT</span>
+        <p class="small" style="margin-top:6px">
+          1. Insertar moneda de prueba. Comprobar que LED `CRED` se ilumina fijamente.<br/>
+          2. Seleccionar canal con stock: verificar activaci&oacute;n de la compuerta del MOSFET (4,5 V) y encendido del motor correspondiente.<br/>
+          3. Desconectar sensor de tolva FIN: verificar que el motor corta exactamente a los 2,56 s con encendido de alarma `FAULT`.
+        </p>
+      </div>
+    </div>
+
+    <div class="sidebar" style="margin-top:14px;padding:10px 14px">
+      <b class="small">EQUIPAMIENTO DE MEDICI&Oacute;N RECOMENDADO</b>
+      <p class="small" style="margin:4px 0 0">Osciloscopio digital bicanal de 50 MHz (Rigol DS1054Z o equivalente), Analizador l&oacute;gico USB de 8 canales (24 MHz), Mult&iacute;metro True-RMS y Fuente regulada DC doble independiente (+5V/+6V con limitaci&oacute;n de corriente ajustable).</p>
+    </div>
+
+    <div class="folio"><span>Anexos t&eacute;cnicos / Anexo C &middot; Ensayos de laboratorio</span><span>24</span></div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img">
+<title>Acondicionamiento antirrebote RC y sincronizador biestable</title>
+<rect width="960" height="360" fill="#ffffff"/>
+<rect x="10" y="10" width="940" height="340" rx="8" fill="#fdfefe" stroke="#a5b7a4" stroke-width="2"/>
+<text x="25" y="40" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#036f6d">CIRCUITO DE ACONDICIONAMIENTO DE ENTRADAS Y SINCRONIZACIÓN</text>
+<text x="25" y="62" font-family="Arial, Liberation Sans, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#142e35">Filtro pasabajos antirrebote, disparador Schmitt e inmunidad a metaestabilidad</text>
+<rect x="30" y="140" width="90" height="70" rx="4" fill="#ffffff" stroke="#142e35" stroke-width="2"/>
+<text x="75" y="170" font-family="Arial, Liberation Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#142e35">Pulsador NA</text>
+<text x="75" y="190" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#036f6d">Bk / Moneda</text>
+<rect x="170" y="80" width="35" height="50" rx="4" fill="#ffffff" stroke="#142e35" stroke-width="1.5"/>
+<text x="187" y="110" font-family="Arial, Liberation Sans, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#142e35">10k</text>
+<text x="187" y="68" font-family="Arial, Liberation Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#c62828">+5V</text>
+<line x1="187" y1="72" x2="187" y2="80" stroke="#c62828" stroke-width="2"/>
+<line x1="187" y1="130" x2="187" y2="175" stroke="#142e35" stroke-width="1.5"/>
+<rect x="235" y="160" width="50" height="30" rx="4" fill="#ffffff" stroke="#142e35" stroke-width="1.5"/>
+<text x="260" y="180" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#142e35">22 kΩ</text>
+<rect x="320" y="215" width="30" height="50" rx="4" fill="#ffffff" stroke="#142e35" stroke-width="1.5"/>
+<text x="335" y="245" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#142e35">1 µF</text>
+<line x1="335" y1="175" x2="335" y2="215" stroke="#142e35" stroke-width="1.5"/>
+<line x1="335" y1="265" x2="335" y2="290" stroke="#142e35" stroke-width="1.5"/>
+<text x="335" y="305" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#142e35">GND</text>
+<rect x="400" y="145" width="110" height="60" rx="4" fill="#f3f5ef" stroke="#036f6d" stroke-width="2"/>
+<text x="455" y="172" font-family="Arial, Liberation Sans, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#036f6d">1/6 74HCT14</text>
+<text x="455" y="190" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#142e35">Schmitt Inversor</text>
+<rect x="570" y="120" width="130" height="110" rx="4" fill="#e8f4f3" stroke="#b54f28" stroke-width="2"/>
+<text x="635" y="145" font-family="Arial, Liberation Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#b54f28">FF 1 (Captura)</text>
+<text x="635" y="170" font-family="Arial, Liberation Sans, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#142e35">D1 → Q1</text>
+<text x="635" y="205" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#142e35">CLK (100 Hz)</text>
+<rect x="750" y="120" width="130" height="110" rx="4" fill="#e8f4f3" stroke="#b54f28" stroke-width="2"/>
+<text x="815" y="145" font-family="Arial, Liberation Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#b54f28">FF 2 (Sinc)</text>
+<text x="815" y="170" font-family="Arial, Liberation Sans, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#142e35">D2 → Q2</text>
+<text x="815" y="205" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#142e35">CLK (100 Hz)</text>
+<line x1="120" y1="175" x2="235" y2="175" stroke="#142e35" stroke-width="2"/>
+<line x1="285" y1="175" x2="400" y2="175" stroke="#142e35" stroke-width="2"/>
+<line x1="510" y1="175" x2="570" y2="175" stroke="#142e35" stroke-width="2"/>
+<polygon points="570,175 563.0717967697245,179.0 563.0717967697245,171.0" fill="#142e35"/>
+<line x1="700" y1="175" x2="750" y2="175" stroke="#142e35" stroke-width="2"/>
+<polygon points="750,175 743.0717967697245,179.0 743.0717967697245,171.0" fill="#142e35"/>
+<line x1="880" y1="175" x2="930" y2="175" stroke="#2e7d32" stroke-width="2.5"/>
+<polygon points="930,175 923.0717967697245,179.0 923.0717967697245,171.0" fill="#2e7d32"/>
+<text x="905" y="165" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#2e7d32">SEÑAL LIMPIA</text>
+<line x1="635" y1="250" x2="635" y2="230" stroke="#142e35" stroke-width="1.5"/>
+<line x1="815" y1="250" x2="815" y2="230" stroke="#142e35" stroke-width="1.5"/>
+<line x1="600" y1="250" x2="850" y2="250" stroke="#142e35" stroke-width="1.5"/>
+<text x="560" y="255" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="400" text-anchor="start" fill="#142e35">CLK 100 Hz</text>
+<text x="260" y="210" font-family="Arial, Liberation Sans, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#6b8580">τ = R · C = 22 ms</text>
+<text x="260" y="225" font-family="Arial, Liberation Sans, sans-serif" font-size="9" font-weight="400" text-anchor="middle" fill="#6b8580">(Supera rebote &lt; 15 ms)</text>
+</svg>

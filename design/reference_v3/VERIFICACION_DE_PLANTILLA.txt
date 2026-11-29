@@ -1,0 +1,9 @@
+UVM — KIT EDITORIAL V3 · REFUERZO ACADÉMICO Y AUDITORÍA
+Fecha: 28/11/2026
+HTML y PDF: 9 páginas A4 verticales de muestra.
+Nueva muestra metodológica: página 05, perspectiva de Ingeniería de la Computación.
+Plantilla HTML/CSS, SVG conceptual, espacios editoriales de imágenes auténticas.
+Documentos adicionales: METODOLOGIA_APORTE_INGENIERIA.md y PROTOCOLO_AUDITORIA_FONDO.md.
+Importante: la muestra NO acredita el diseño electrónico, Proteus, prototipo físico, video o defensa.
+La auditoría de fondo DEBE EJECUTARLA Antigravity sobre las fuentes canónicas y entregar pruebas.
+Revisiones efectuadas en el kit: paginación a PDF, texto de página 5 y vista de las 9 páginas.

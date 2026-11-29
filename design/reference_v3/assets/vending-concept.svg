@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="850" viewBox="0 0 800 850">
+ <defs><linearGradient id="cab" x2="1" y2="1"><stop stop-color="#244756"/><stop offset="1" stop-color="#071d2b"/></linearGradient><linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#d8edf2"/><stop offset="1" stop-color="#85afbd"/></linearGradient></defs>
+ <rect x="180" y="36" width="438" height="750" rx="26" fill="url(#cab)" stroke="#c2d8d9" stroke-width="7" />
+ <rect x="208" y="66" width="287" height="534" rx="8" fill="url(#glass)" stroke="#dae9e9" stroke-width="7"/>
+ <rect x="227" y="86" width="249" height="489" rx="6" fill="#0b2934"/>
+ <g fill="#173f4d" stroke="#5c8b97" stroke-width="2"><rect x="235" y="98" width="110" height="210" rx="5"/><rect x="358" y="98" width="110" height="210" rx="5"/><rect x="235" y="319" width="110" height="210" rx="5"/><rect x="358" y="319" width="110" height="210" rx="5"/></g>
+ <g fill="none" stroke="#b6d4d4" stroke-width="4"><path d="M244 210h92M367 210h92M244 432h92M367 432h92"/></g>
+ <g fill="#cf9648" stroke="#f5d3a5" stroke-width="3"><rect x="256" y="137" width="62" height="60" rx="8"/><rect x="379" y="137" width="62" height="60" rx="8"/><rect x="256" y="359" width="62" height="60" rx="8"/><rect x="379" y="359" width="62" height="60" rx="8"/></g>
+ <g fill="#72a8af" stroke="#c8e3e5" stroke-width="3"><rect x="256" y="234" width="62" height="57" rx="8"/><rect x="379" y="234" width="62" height="57" rx="8"/><rect x="256" y="456" width="62" height="57" rx="8"/><rect x="379" y="456" width="62" height="57" rx="8"/></g>
+ <g font-family="Arial,sans-serif" font-weight="700" fill="#e8f5f4" font-size="17" text-anchor="middle"><text x="287" y="173">P0</text><text x="410" y="173">P1</text><text x="287" y="269">P2</text><text x="410" y="269">P3</text><text x="287" y="395">P4</text><text x="410" y="395">P5</text><text x="287" y="490">P6</text><text x="410" y="490">P7</text></g>
+ <rect x="515" y="90" width="82" height="68" rx="8" fill="#89c0c1"/><rect x="525" y="99" width="62" height="48" rx="3" fill="#082736"/>
+ <g fill="#94d1d2"><circle cx="527" cy="219" r="12"/><circle cx="561" cy="219" r="12"/><circle cx="527" cy="258" r="12"/><circle cx="561" cy="258" r="12"/><circle cx="527" cy="297" r="12"/><circle cx="561" cy="297" r="12"/><circle cx="527" cy="336" r="12"/><circle cx="561" cy="336" r="12"/></g>
+ <g font-family="Arial" font-size="13" font-weight="700" text-anchor="middle" fill="#07303a"><text x="527" y="224">0</text><text x="561" y="224">1</text><text x="527" y="263">2</text><text x="561" y="263">3</text><text x="527" y="302">4</text><text x="561" y="302">5</text><text x="527" y="341">6</text><text x="561" y="341">7</text></g>
+ <rect x="523" y="383" width="60" height="9" rx="3" fill="#eef6f2"/><rect x="520" y="418" width="67" height="64" rx="4" fill="#142e38" stroke="#67999a" stroke-width="3"/><circle cx="552" cy="452" r="12" fill="#c7934b"/>
+ <rect x="253" y="625" width="307" height="95" rx="6" fill="#010f19" stroke="#89aeb5" stroke-width="4"/><path d="M281 678h249" stroke="#456b74" stroke-width="3"/>
+ <g fill="none" stroke="#54a9b7" stroke-width="3"><path d="M180 730h-62v-92h-64"/><path d="M619 483h68v-162h59"/><circle cx="54" cy="638" r="5" fill="#54a9b7"/><circle cx="746" cy="321" r="5" fill="#54a9b7"/></g>
+ <g font-family="Arial" fill="#c6e7e9" font-size="18" font-weight="700"><text x="24" y="619">FIN</text><text x="665" y="299">B0-B7</text><text x="229" y="809">MÁQUINA CONCEPTUAL · 8 CANALES</text></g>
+</svg>

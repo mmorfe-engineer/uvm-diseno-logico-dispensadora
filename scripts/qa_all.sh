@@ -43,14 +43,18 @@ python3 scripts/genera_libro_html.py
 python3 scripts/render_libro.py --edicion privada --fuentes assets/fuentes
 python3 scripts/render_libro.py --edicion publica --fuentes assets/fuentes
 python3 scripts/imprimir_html.py site/triptico.html dist/triptico.pdf
+python3 scripts/genera_libro_v3.py
+python3 scripts/imprimir_html.py site/libro_v3/index.html dist/libro_tecnico_v3.pdf --fuentes assets/fuentes
+python3 scripts/imprimir_html.py site/libro_v3/libro_publico.html dist/libro_publico_v3.pdf --fuentes assets/fuentes
 
 echo "=============================================================================="
 echo " [QA 7/8] Auditoría de fuentes tipográficas y protección de datos personales"
 echo "=============================================================================="
-# 1. Comprobar Arial en el libro técnico
+# 1. Comprobar Arial en los libros técnicos V2 y V3
 pdffonts dist/libro_tecnico.pdf | grep -E "Arial" > /dev/null && echo "OK: Arial embebido correctamente en libro_tecnico.pdf"
+pdffonts dist/libro_tecnico_v3.pdf | grep -E "Arial" > /dev/null && echo "OK: Arial embebido correctamente en libro_tecnico_v3.pdf"
 
-# 2. Comprobar anonimización en el libro público
+# 2. Comprobar anonimización en los libros públicos V2 y V3
 if pdftotext dist/libro_publico.pdf - | grep -E "\bC\.I\.|\bMorfe\b|\bCarballo\b"; then
     echo "ERROR: Se detectaron datos personales en dist/libro_publico.pdf"
     exit 1
@@ -58,8 +62,17 @@ else
     echo "OK: dist/libro_publico.pdf está rigurosamente anonimizado."
 fi
 
-# 3. Comprobar dimensiones A4 de los entregables
+if pdftotext dist/libro_publico_v3.pdf - | grep -E "\bC\.I\.|\bMorfe\b|\bCarballo\b"; then
+    echo "ERROR: Se detectaron datos personales en dist/libro_publico_v3.pdf"
+    exit 1
+else
+    echo "OK: dist/libro_publico_v3.pdf está rigurosamente anonimizado."
+fi
+
+# 3. Comprobar dimensiones A4 y páginas de los entregables
 pdfinfo dist/libro_tecnico.pdf | grep -E "594\.96 x 841\.92" > /dev/null && echo "OK: Formato A4 vertical verificado en libro_tecnico.pdf"
+pdfinfo dist/libro_tecnico_v3.pdf | grep -E "594\.96 x 841\.92" > /dev/null && echo "OK: Formato A4 vertical verificado en libro_tecnico_v3.pdf"
+pdfinfo dist/libro_tecnico_v3.pdf | grep -E "Pages:\s+24" > /dev/null && echo "OK: 24 páginas exactas verificadas en libro_tecnico_v3.pdf"
 pdfinfo dist/triptico.pdf | grep -E "841\.92 x 594\.96" > /dev/null && echo "OK: Formato A4 apaisado verificado en triptico.pdf"
 
 echo "=============================================================================="
