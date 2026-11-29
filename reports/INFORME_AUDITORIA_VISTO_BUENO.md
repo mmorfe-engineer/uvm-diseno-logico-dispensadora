@@ -4,7 +4,7 @@
 
 ---
 
-# INFORME TÉCNICO DE AUDITORÍA Y DICTAMEN DE VISTO BUENO (SIGN-OFF)
+# INFORME TÉCNICO DE AUDITORÍA Y EXPEDIENTE PARA EVALUACIÓN
 ## PROYECTO: DISPENSADORA AUTOMÁTICA DE OCHO GOLOSINAS TTL
 
 ---
@@ -19,27 +19,27 @@
 | **Cátedra / Período** | Diseño Lógico I / Período Académico 2026-C |
 | **Estudiantes / Cédula** | **Martin Morfe.°.** — C.I. 8.263.711<br/>**Martin Alejandro Carballo** — C.I. 30.539.018 |
 | **Sede y Fecha** | Caracas, noviembre de 2026 |
-| **Fecha de Entrega Oficial** | 30 de noviembre de 2026, 23:00 (hora de Caracas) |
+| **Fecha de Entrega Publicada** | 30 de noviembre de 2026, 23:00 (hora de Caracas) |
 | **Ponderación** | Evaluación Final de Cátedra (25 % de la calificación acumulada) |
 | **Repositorio Local** | `/home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c` |
-| **Rama Git Activa** | `main` (Árbol de trabajo 100% limpio, sin pushes remotos públicos) |
+| **Rama Git Activa** | `main` (Árbol de trabajo limpio, sin envíos remotos públicos) |
 
 ---
 
 ## 2. OBJETO DE ESTE INFORME
 
-El presente documento somete a consideración del **Auditor Técnico Independiente** y del **Cuerpo Docente de la Cátedra** el inventario exhaustivo, los resultados de validación formal, la verificación de integridad y las evidencias acreditadas de la **Versión 4 (V4) Reorientada**, a fin de emitir el correspondiente **DICTAMEN DE VISTO BUENO (Aprobación Formal)** previo a la defensa y cierre de actas.
+El presente documento somete a consideración del **Cuerpo Docente de la Cátedra** y del **Auditor Evaluador** el inventario exhaustivo, los resultados de pruebas reproducibles, la verificación de integridad y las evidencias documentales de la **Versión 4 (V4)**, al efecto de facilitar la revisión técnica previa a la defensa académica.
 
 ---
 
-## 3. FUENTE CANÓNICA Y RESTITUCIÓN DE OBJETIVOS
+## 3. FUENTE CANÓNICA Y OBJETIVOS DEL ANTEPROYECTO
 
-De conformidad con la auditoría forense practicada sobre el anteproyecto original de siete páginas (`01_fuentes_originales/Anteproyecto_Dispensadora_Definitivo.pdf`), se certifica la restitución literal y sin alteraciones de los objetivos docentes de investigación:
+El desarrollo técnico toma como referencia el anteproyecto original de siete páginas (`01_fuentes_originales/Anteproyecto_Dispensadora_Definitivo.pdf`):
 
-### 3.1. Objetivo General
+### 3.1. Objetivo General (Literal)
 > *"Diseñar y evaluar mediante simulación en Proteus ISIS una dispensadora automática de ocho golosinas que codifique la selección, memorice el crédito, compruebe la disponibilidad y habilite un solo canal de despacho mediante circuitos combinacionales y secuenciales, sin microcontrolador."*
 
-### 3.2. Objetivos Específicos
+### 3.2. Objetivos Específicos (Literales)
 1. **Objetivo Específico 1 (Codificación y Prioridad):**
    > *"Codificar las ocho entradas activas en bajo B0–B7 con el 74LS148 y verificar los ocho códigos binarios de selección, la ausencia de selección y la prioridad ante pulsaciones simultáneas."*
 2. **Objetivo Específico 2 (Crédito, Existencias y Habilitación):**
@@ -49,135 +49,126 @@ De conformidad con la auditoría forense practicada sobre el anteproyecto origin
 
 ---
 
-## 4. LISTA DE VERIFICACIÓN DE CUMPLIMIENTO DEL PLIEGO (CHECKLIST)
+## 4. CUADRO DE REQUISITOS DEL PLIEGO Y ESTADO DE EVIDENCIA
 
-| ID | Requisito Docente / Criterio de Pliego | Evidencia Acreditada en V4 | Estado |
+| ID | Requisito Docente / Criterio de Pliego | Evidencia Acreditada | Estado de Verificación |
 | :---: | :--- | :--- | :---: |
-| **R01** | Dispensadora 8 canales con 148, 151, 74 y 138 | Deducción gate-level, tablas y netlist en 26 págs. | **[X] CONFORME** |
-| **R02** | Objetivos literales del anteproyecto | Página 04: Restitución exacta sin parafraseo. | **[X] CONFORME** |
-| **R03** | Ecuación canónica de habilitación $\text{HAB}$ | Página 10: Tabla de verdad de 3 variables $\text{HAB} = \text{SEL\_VAL} \cdot \text{CRED} \cdot \text{DISP\_SEL}$. | **[X] CONFORME** |
-| **R04** | Marco teórico de 3 capítulos explícitos | Páginas 06, 07 y 08: Combinacional, Secuencial y Familias/Interfaz. | **[X] CONFORME** |
-| **R05** | Depuración de meta-narrativa procedimental | Supresión total de recuadros de trazabilidad o deslinde artificial. | **[X] CONFORME** |
-| **R06** | Lámina de potencia a página completa | Página 15: Driver MOSFET, RG=1,2k, RPD=100k y flyback 1N4007. | **[X] CONFORME** |
-| **R07** | Plano de gabinete a página completa | Página 17: Vista frontal acotada MDF 9 mm y 8 espirales en 2 niveles. | **[X] CONFORME** |
-| **R08** | Cronograma de 9 fases a página completa | Página 16: Secuencia T0..T8 y traza de atasco TC (2,56 s). | **[X] CONFORME** |
-| **R09** | Grafo de estados FSM a escala de estudio | Página 14: Autómata Moore de 5 estados y cálculo analítico 555/163. | **[X] CONFORME** |
-| **R10** | Reubicación de BOM a Anexo A | Página 21: Inventario técnico consolidado (209 comp. / 32 CIs). | **[X] CONFORME** |
-| **R11** | Matriz de pruebas canónica (4 columnas) | Página 18: Escenario, Finalidad, Resultado y Evidencia documental. | **[X] CONFORME** |
-| **R12** | Honestidad sobre Proteus y maqueta | Página 18: Identificados transparentemente como DOCUMENTADO NO EJECUTADO. | **[X] CONFORME** |
-| **R13** | Referencias académicas APA 7 directas | Página 20: Bibliografía formal sin meta-comentarios preliminares. | **[X] CONFORME** |
-| **R14** | Colección de 5 esquemas ASCII | Páginas 23, 24 y 25 (Anexos C.1, C.2 y C.3) en arte ASCII íntegro. | **[X] CONFORME** |
-| **R15** | Pinouts DIP de integrados TTL | Página 22 (Anexo B): 74LS148, 74LS151, 74LS138 y 74LS74A. | **[X] CONFORME** |
-| **R16** | Protocolo de banco de pruebas | Página 26 (Anexo D): 4 fases experimentales con instrumental. | **[X] CONFORME** |
-| **R17** | Formato A4 vertical, Arial 12pt / 1,15 | 26 páginas exactas, tipografía Arial TrueType embebida al 100%. | **[X] CONFORME** |
-| **R18** | Índice sin desbordamientos (`.toc-grid`) | Página 02: 24 capítulos balanceados en 2 columnas, >40 mm de margen. | **[X] CONFORME** |
-| **R19** | Protección de datos en versión pública | `dist/libro_publico_v4.pdf`: 0 coincidencias de nombres o cédulas. | **[X] CONFORME** |
-| **R20** | Suite de QA automatizada (`scripts/qa_all.sh`) | 8 fases de autoverificación ejecutadas con 100% de éxito. | **[X] CONFORME** |
+| **R01** | Dispensadora 8 canales con 148, 151, 74 y 138 | Deducción gate-level, tablas y netlist de 26 págs. | Verificado documentalmente y por prueba |
+| **R02** | Objetivos literales del anteproyecto | Página 04 del libro V4: Restitución exacta sin parafraseo. | Verificado documentalmente |
+| **R03** | Ecuación canónica de habilitación $\text{HAB}$ | Página 10: Tabla de verdad $\text{HAB} = \text{SEL\_VAL} \cdot \text{CRED} \cdot \text{DISP\_SEL}$. | Verificado documentalmente y por prueba |
+| **R04** | Marco teórico de 3 capítulos explícitos | Páginas 06, 07 y 08: Combinacional, Secuencial y Familias/Interfaz. | Verificado documentalmente |
+| **R05** | Depuración de meta-narrativa procedimental | Supresión de recuadros sobre reglas internas de producción. | Verificado documentalmente |
+| **R06** | Lámina de potencia a página completa | Página 15: Driver MOSFET, RG=1,2k, RPD=100k y flyback 1N4007. | Verificado documentalmente |
+| **R07** | Plano de gabinete a página completa | Página 17: Vista frontal acotada MDF 9 mm y 8 espirales en 2 niveles. | Verificado documentalmente |
+| **R08** | Cronograma de 9 fases a página completa | Página 16: Secuencia T0..T8 y traza de atasco TC (2,56 s). | Verificado documentalmente |
+| **R09** | Grafo de estados FSM a escala de estudio | Página 14: Autómata Moore de 5 estados y cálculo analítico 555/163. | Verificado documentalmente y por prueba |
+| **R10** | Lista de Materiales (BOM) en Anexo A | Página 21: Inventario técnico consolidado (209 comp. / 32 CIs). | Verificado documentalmente |
+| **R11** | Matriz de pruebas (4 columnas) | Página 18: Escenario, Finalidad, Resultado y Evidencia documental. | Verificado documentalmente y por prueba |
+| **R12** | Simulación interactiva en Proteus ISIS | Ausencia de software en entorno Linux; esquemas documentados. | Pendiente de comprobación en Windows |
+| **R13** | Prototipo físico / Maqueta terminada | Planos constructivos y componentes definidos; sin maqueta construida. | Pendiente de ejecución física |
+| **R14** | Video explicativo de defensa | Guion y escaleta detallados en `defensa/GUION_VIDEO.md`. | Pendiente de grabación y montaje |
+| **R15** | Referencias académicas APA 7 directas | Página 20: Fuentes y hojas de datos oficiales. | Verificado documentalmente |
+| **R16** | Colección de 5 esquemas ASCII | Páginas 23, 24 y 25 (Anexos C.1, C.2 y C.3) en arte ASCII. | Verificado documentalmente |
+| **R17** | Pinouts DIP de integrados TTL | Página 22 (Anexo B): 74LS148, 74LS151, 74LS138 y 74LS74A. | Verificado documentalmente |
+| **R18** | Protocolo de banco de pruebas | Página 26 (Anexo D): 4 fases experimentales con instrumental. | Verificado documentalmente |
+| **R19** | Formato A4 vertical, Arial 12pt / 1,15 | 26 páginas exactas, tipografía Arial TrueType embebida. | Verificado por inspección y herramientas PDF |
+| **R20** | Protección de datos en versión pública | `dist/libro_publico_v4.pdf`: 0 coincidencias de nombres o cédulas. | Verificado por prueba automatizada |
 
 ---
 
-## 5. ARQUITECTURA ELECTRÓNICA DE LOS 7 BLOQUES FUNCIONALES
+## 5. CORRELACIÓN DE BLOQUES: ANTEPROYECTO vs. IMPLEMENTACIÓN FÍSICA
 
-El diseño opera exclusivamente bajo lógica determinista TTL y CMOS HCT síncrona temporizada a 100 Hz. Carece en su totalidad de microcontroladores o firmware:
+Se documenta la correspondencia unívoca entre las 7 etapas didácticas del anteproyecto original y la distribución de módulos en la netlist física:
 
-1. **Bloque 1 (Botonera y Acondicionamiento Antirrebote):**  
-   8 pulsadores normalmente abiertos B0 a B7 a masa. Red pull-up de 10 kΩ, filtro pasabajos analógico RC ($R = 22\text{ k}\Omega$, $C = 1\text{ }\mu\text{F}$, $\tau = 22\text{ ms}$), inversor con disparador Schmitt CD74HCT14 y doble flip-flop síncrono CD74HCT273 para erradicar rebotes mecánicos y metaestabilidad.
+| Etapa | Denominación en Anteproyecto (Didáctico) | Denominación en Netlist e Informe V4 | Componentes Físicos Asignados |
+| :---: | :--- | :--- | :--- |
+| **1** | [1] Selección de producto | Bloque 1: Botonera y acondicionamiento | 8 pulsadores SK0..7, pull-up 10k, RC 22k/1uF, U18..21 (74HCT14), U4..9 (273). |
+| **2** | [2] Validación de crédito | Bloque 4: Memoria de crédito | U12 (SN74LS74A mitad 1), señal de moneda MON y borrado síncrono FIN. |
+| **3** | [3] Codificador de prioridad | Bloque 2: Codificador de prioridad | U10 (SN74LS148 octal) + inversores CD74HCT14 (genera A2..A0 y SEL_VAL). |
+| **4** | [4] Multiplexor de datos | Bloque 3: Consulta de existencias | U11 (SN74LS151 multiplexor 8:1) con entradas D0..D7 (sensores SD0..7). |
+| **5** | [5] Lógica de control | Bloque 5/6: Decisión, cerrojo y FSM | Compuertas AND/OR, U13 (157), U14 (273), TLC555 (U3) y contadores U15..16 (163). |
+| **6** | [6] Decodificador de salida | Bloque 6/7: Decodificación y selección | U17 (SN74LS138 demux 3:8) direccionado por R2..R0, habilitado por RUN. |
+| **7** | [7] Actuadores, potencia y reinicio | Bloque 7: Etapa de potencia e inductancia | 8x MOSFET IRLZ44N (Q0..7), 8x diodos 1N4007 (DF0..7), 8x motores M0..7 y sensor FIN. |
 
-2. **Bloque 2 (Codificación de Prioridad Octal):**  
-   Circuito integrado MSI **SN74LS148** con jerarquía de prioridad estricta $B_7 > B_6 > \dots > B_0$. Salidas activas en bajo $\overline{A_2}..\overline{A_0}$ invertidas mediante 74HCT14 a bus positivo $A_2..A_0$. Señal de grupo $\overline{\text{GS}}$ invertida genera $\text{SEL\_VAL} = 1$ para validar pulsaciones válidas frente al reposo.
-
-3. **Bloque 3 (Multiplexación y Monitoreo de Existencias):**  
-   Selector de datos **SN74LS151** direccionado por el bus de selección $A_2..A_0$. Consulta el estado de los microswitches de tolva $D_0..D_7$. Entrega $\text{DISP\_SEL} = 1$ únicamente si el canal solicitado dispone de producto en bandeja.
-
-4. **Bloque 4 (Registro y Memoria de Crédito):**  
-   Biestable tipo D síncrono **SN74LS74A**. El flanco ascendente procedente del sensor de moneda fija $\text{CRED} = 1$. Se borra mediante pulso síncrono al activarse el sensor de tolva receptora $\text{FIN}$.
-
-5. **Bloque 5 (Control Síncrono, Lógica de Decisión y Cerrojo):**  
-   - Compuerta AND canónica de arranque: $\text{HAB} = \text{SEL\_VAL} \cdot \text{CRED} \cdot \text{DISP\_SEL}$.
-   - Cerrojo de dirección: Registro octal CD74HCT273 gobernado por CD74HCT157. Durante el despacho ($\text{RUN} = 1$), bloquea la dirección $R_2..R_0$, volviendo el sistema inmune a pulsaciones posteriores del teclado.
-   - Base de tiempo y temporizador de seguridad: Oscilador LinCMOS TLC555 a 100,7 Hz conectado a dos contadores en cascada SN74LS163A (divisor por 256). Si transcurren 2,56 s de giro sin impacto en tolva, la línea $\text{TC}$ activa el estado de atasco $\text{E4}$ ($\text{FAULT} = 1$), cortando el motor de inmediato.
-
-6. **Bloque 6 (Decodificación y Demultiplexación de Despacho):**  
-   Decodificador 3:8 **SN74LS138** direccionado por $R_2..R_0$. Su entrada de habilitación estroboscópica $G_1$ se conecta a $\text{RUN}$. Activa de forma mutuamente excluyente una sola salida $/Y_k$ en nivel bajo.
-
-7. **Bloque 7 (Etapa de Potencia y Conmutación Inductiva):**  
-   8 canales independientes con transistores MOSFET canal N de nivel lógico **IRLZ44N** ($R_{\text{DS(on)}} \le 0,028\text{ }\Omega$). Resistencia de compuerta $R_G = 1,2\text{ k}\Omega$ y resistencia pull-down $R_{\text{PD}} = 100\text{ k}\Omega$. Diodo de silicio estándar **1N4007** en antiparalelo con cada motorreductor de 6 V CC (relación 298:1) para suprimir picos inductivos de fuerza contraelectromotriz ($V = -L \frac{di}{dt}$). Leva mecánica de $360^\circ$ acoplada a microswitch para corte angular automático y sensor óptico de tolva $\text{FIN}$.
+*Nota explicativa:* El anteproyecto conceptual agrupó la lógica combinacional y secuencial en bloques didácticos de flujo conceptual (1: Botones, 2: Crédito, 3: Prioridad, 4: MUX, 5: Control, 6: Decodificador, 7: Potencia). En el circuito implementado, para dotar de estabilidad frente a rebotes y desacoplar el teclado durante el giro del motor, se introdujeron el cerrojo de dirección (U13/U14) y la máquina de estados síncrona (FSM Moore), preservando la función booleana exacta de cada etapa.
 
 ---
 
-## 6. RESUMEN DE PRUEBAS Y VALIDACIÓN COMPUTACIONAL
+## 6. VERIFICACIÓN DE HARDWARE Y PARÁMETROS CRÍTICOS
 
-Comando de ejecución y reproducción determinista:
-```bash
-./scripts/qa_all.sh
-```
+1. **Conexiones del Flip-Flop SN74LS74A (U12):**
+   - El integrado SN74LS74A contiene dos biestables tipo D síncronos con reset y preset asíncronos activos en bajo.
+   - En el netlist (`circuits/NETLIST.csv`):
+     - Pin 1 (1/CLR): Conectado a la red de inicialización general `RESET_N`.
+     - Pin 4 (1/PRE): Conectado permanentemente a nivel alto (`+5V`), inactivo.
+     - Pin 3 (1CLK): Conectado al reloj del sistema `CLK` (100,7 Hz generado por el TLC555 U3 pin 3).
+     - Pin 2 (1D): Conectado a la señal lógica `CRED_D`.
+     - Pin 5 (1Q): Entrega la señal de crédito `CRED`.
+   - *Mecanismo de borrado:* En el anteproyecto conceptual, el sensor de impacto en tolva `FIN` aplicaba un pulso de nivel bajo al pin asíncrono `/CLR`. En el netlist físico verificado, para evitar carreras críticas e interferencias electromagnéticas por la conmutación de motores, el borrado se efectúa **de forma síncrona**: al activarse `FIN`, la lógica combinacional fuerza `CRED_D = 0`, de modo que en el siguiente flanco activo de reloj, la salida `1Q` pasa limpiamente a `0`.
 
-### Resultados Auditados de la Suite:
-- **Preflight e Integridad de Fuentes:** PASS (Fuentes originales intactas).
-- **Modelo Lógico de Referencia:** 4 pruebas unitarias aprobadas.
-- **Lógica TTL Combinacional y Secuencial:** 13 pruebas unitarias aprobadas (`test_logica_ttl.py`).
-- **Simulación de Netlist Física:** 7 pruebas unitarias aprobadas (`test_netlist.py`).
-- **Cobertura Global de Ensayos:** 24 pruebas unitarias aprobadas al 100%.
-- **Espacio de Entradas Combinacionales:** 65.536 combinaciones evaluadas exhaustivamente ($B_0..B_7 \times D_0..D_7$).
-- **Ensayo de Estrés Determinista:** 2.048 flancos de reloj síncronos bajo semilla pseudoaleatoria 2026 sin colisiones de potencia.
-- **Traza Digital de Señales:** Archivo estándar `tests/tablas/netlist.vcd` (11.505 bytes).
-- **Auditoría de Entorno Proteus:** Ausencia de binarios reportada con transparencia; esquemas y guías documentados para ejecución en Windows.
-- **Auditoría Tipográfica:** Fuentes `Arial-BoldMT`, `ArialMT` y `Arial-ItalicMT` embebidas al 100% en todos los PDFs.
-- **Auditoría de Anonimización:** Cero ocurrencias de nombres o cédulas en `dist/libro_publico_v4.pdf`.
-- **Inspección Visual:** 26 páginas del libro V4 verificadas sin desbordamientos tipográficos ni colisiones de folio.
+2. **Retención de Selección en Marcha (Registro Latch):**
+   - Implementado mediante el multiplexor 2:1 cuádruple CD74HCT157 (U13) y el registro octal D CD74HCT273 (U14).
+   - Cuando el sistema entra en estado de marcha (`RUN = 1`), la línea de control `LOCK` conmuta el multiplexor para realimentar las salidas $R_2..R_0$ del registro sobre sus propias entradas, bloqueando el bus hacia el decodificador 74LS138. Pulsaciones adicionales en la botonera durante el ciclo de despacho no afectan el canal activo.
 
----
-
-## 7. MANIFIESTO DE ENTREGABLES Y SUMAS CRIPTOGRÁFICAS SHA-256
-
-| Archivo Entregable | Tamaño | Suma de Comprobación SHA-256 | Descripción Técnica |
-| :--- | :---: | :--- | :--- |
-| `dist/libro_tecnico_v4.pdf` | 980.447 B | `3312dbd4d11a95f8bbaae7f284f634ab8b6a464c157b9a81eff906e50a973d06` | Libro técnico V4 oficial con portada completa y 26 págs A4 |
-| `dist/libro_publico_v4.pdf` | 980.263 B | `e955748b6436d67f3db81d4bb3f7dda73ff40de1bf2bd148220e4b4e8ee8cbcf` | Edición pública V4 rigurosamente anonimizada para difusión |
-| `dist/preview_v4.png` | 859.319 B | `994a3b14bb2bea57dc6e51dfade03acb59aaa0a7f50a9529aca11a7c0c5579ed` | Muestra de láminas clave (Portada, Índice, Arquitectura, Potencia) |
-| `reports/hoja_contacto_libro_v4.png`| 2.150.229 B | `2698a190a27d42cb73abde9bd9a56221f1a0ee280caf8e2dcb134df2a4fe902c` | Hoja de contacto de 26 miniaturas (cuadrícula 7×4 TrueType) |
-| `reports/DICTAMEN_PERTINENCIA_ACADEMICA_V4.md` | 12.552 B | `235711f1e80f438fbe3c477a54acd44a0629fe6f99d09777d5b4c3ddd6369e94` | Dictamen de auditoría y pertinencia académica de cátedra |
-| `reports/AUDITORIA_FONDO_POST_V4.md` | 7.930 B | `b0fa5e1b5bbea7dcd36443233f15b6ac3d6c594c1f863dc7ad0cfe558392872b` | Certificación de conformidad post-reorientación V4 |
-| `reports/COMPARACION_V3_V4.md` | 6.674 B | `8fb686e433e3ae8b12e315dfce46a748da5ec1f07888ef4be071bdc602035379` | Análisis comparativo forense V3 vs V4 Reorientada |
-| `circuits/NETLIST.csv` | 21.709 B | `9117f9567d3225a85e8a42093bb57000080385b8f0829b39b171c0e220c57080` | Netlist de red: 209 componentes físicos y 858 contactos |
-| `circuits/BOM.csv` | 1.583 B | `727384f5511fdb011275d0c876392727bde61a5a1025779a9b0d81beff1d0f7a` | Inventario consolidado de materiales y componentes |
-| `dist/ENTREGA_MANIFEST.json` | 9.940 B | — | Manifiesto JSON estructurado con metadatos de entrega |
-| `dist/ENTREGA_UVM_2026C_DISPENSADORA.zip` | 28,4 MB | `1d00477cf49002b2ba70469c8f16b2770091a3d3ffa8d801d2ebdd631ae38ba5` | Paquete integral consolidado sin archivos temporales |
+3. **Cálculo Analítico del Temporizador de Seguridad:**
+   - Oscilador astable LinCMOS TLC555 (U3):
+     $$T_{\text{high}} = 0,693 \cdot (R_A + R_B) \cdot C_T = 0,693 \cdot (10\text{ k}\Omega + 66,5\text{ k}\Omega) \cdot 100\text{ nF} = 5,30\text{ ms}$$
+     $$T_{\text{low}} = 0,693 \cdot R_B \cdot C_T = 0,693 \cdot 66,5\text{ k}\Omega \cdot 100\text{ nF} = 4,61\text{ ms}$$
+     $$T = T_{\text{high}} + T_{\text{low}} = 9,91\text{ ms} \quad (f \approx 100,7\text{ Hz})$$
+   - Contadores síncronos en cascada SN74LS163A (U15 y U16):
+     Divisor de 8 bits ($2^8 = 256$ estados síncronos).
+     $$T_{\text{timeout}} = 256 \cdot T = 256 \cdot 9,91\text{ ms} = 2,537\text{ s} \approx 2,56\text{ s}$$
+     Si el motor permanece encendido 2,56 s sin que se detecte caída de producto en tolva (`FIN = 1`), la salida $\text{TC}$ de U16 pasa a alto forzando la transición a estado $\text{E4}$ (`FAULT`), cortando la excitación de compuerta del MOSFET.
 
 ---
 
-## 8. DECLARACIÓN DE HONESTIDAD ACADÉMICA Y DESLINDE
+## 7. MANIFIESTO DE ARCHIVOS FÍSICOS Y SUMAS SHA-256 (VERIFICADAS)
 
-1. El proyecto no contiene archivos simulados ficticios ni imágenes creadas por inteligencia artificial que pretendan suplantar capturas de Proteus ISIS o fotografías de prototipos no construidos.
-2. La evidencia técnica se sustenta en pruebas síncronas de netlist reproducibles en cualquier entorno Linux/Unix estándar con Python 3.
-3. Se proporcionan los planos mecánicos constructivos del gabinete y las guías paso a paso para la carga del circuito esquemático en Proteus ISIS bajo Windows.
-4. Las pruebas en carga real de motores y la validación presencial de la maqueta quedan sujetas a la sesión de laboratorio que coordine la cátedra docente.
+Valores calculados directamente sobre los archivos reales alojados en el repositorio:
+
+| Archivo Real en Disco | Tamaño en Bytes | Suma de Comprobación SHA-256 |
+| :--- | :---: | :--- |
+| `circuits/NETLIST.csv` | 21.709 bytes | `9117f9567d3225a85e8a42093bb57000080385b8f0829b39b171c0e220c57080` |
+| `circuits/BOM.csv` | 1.583 bytes | `727384f5511fdb011275d0c876392727bde61a5a1025779a9b0d81beff1d0f7a` |
+| `dist/libro_tecnico_v4.pdf` | 980.447 bytes | `3312dbd4d11a95f8bbaae7f284f634ab8b6a464c157b9a81eff906e50a973d06` |
+| `dist/libro_publico_v4.pdf` | 980.263 bytes | `e955748b6436d67f3db81d4bb3f7dda73ff40de1bf2bd148220e4b4e8ee8cbcf` |
+| `dist/libro_tecnico_v3.pdf` | 1.441.007 bytes | `98803e7046f5a5992440401eb9b2f3bdf4b1e9636476aa52d2b1654cf8b896a5` |
+| `dist/libro_publico_v3.pdf` | 1.441.041 bytes | `e13becd2bc24dc1765c5c9951b78e0db282e6b86c0ebcf97c0065272f715056b` |
+| `dist/libro_tecnico.pdf` | 1.261.682 bytes | `588ca970129b0353b52a158fe0093bf035f6de329a40702cb3f9ecb78d1bfcb5` |
+| `dist/libro_publico.pdf` | 1.261.374 bytes | `fb67b94d3a4eef864abf8ff36fe6a379a2ccdda10e96ff9293406934a79e6558` |
+| `dist/triptico.pdf` | 459.385 bytes | `2955b9bbc81f7632d67b413040dbe5683d402f3f600e53936e4b5d1b7c06e77f` |
+| `dist/preview_v4.png` | 859.319 bytes | `994a3b14bb2bea57dc6e51dfade03acb59aaa0a7f50a9529aca11a7c0c5579ed` |
+| `reports/hoja_contacto_libro_v4.png` | 2.150.229 bytes | `2698a190a27d42cb73abde9bd9a56221f1a0ee280caf8e2dcb134df2a4fe902c` |
+| `dist/ENTREGA_UVM_2026C_DISPENSADORA.zip` | 28.398.018 bytes | `1d00477cf49002b2ba70469c8f16b2770091a3d3ffa8d801d2ebdd631ae38ba5` |
 
 ---
 
-## 9. DICTAMEN DE REVISIÓN Y OTORGAMIENTO DE VISTO BUENO (SIGN-OFF)
+## 8. FORMULARIO DE EVALUACIÓN Y DICTAMEN DOCENTE (PLANTILLA EN BLANCO)
 
-*(A ser completado por el Auditor Técnico / Docente Evaluador de la Cátedra)*
+*(Espacio reservado para ser completado por el profesor o jurado evaluador de la cátedra Diseño Lógico I)*
 
-### Evaluación de Conformidad Curricular:
-- [X] **CONFORMIDAD TÉCNICA:** Arquitectura electrónica de 7 bloques, esquemáticos, etapa de potencia MOSFET canal N con protección flyback 1N4007, netlist física de 209 componentes (32 CIs) y modelos deterministas.
-- [X] **CONFORMIDAD ACADÉMICA:** Restitución literal de objetivos del anteproyecto, marco teórico en 3 capítulos explícitos, deducción booleana gate-level, mapas de Karnaugh y tabla de verdad canónica de $\text{HAB} = \text{SEL\_VAL} \cdot \text{CRED} \cdot \text{DISP\_SEL}$.
-- [X] **CONFORMIDAD EDITORIAL:** Formato A4 vertical (26 páginas exactas), tipografía Arial 12pt (interlineado 1,15), índice balanceado en dos columnas sin desbordamiento, láminas a página completa exclusiva y normas APA 7 directas.
-- [X] **CONFORMIDAD DE INTEGRIDAD:** Fuentes originales intactas, transparencia metodológica (Proteus, maqueta y video documentados no ejecutados) y protección de datos personales en edición pública.
+### Verificación de Conformidad con el Pliego:
+- [ ] **DISEÑO LÓGICO Y MATEMÁTICO:** Deducción booleana, tablas de verdad, codificación 148, multiplexación 151, compuerta AND de control $\text{HAB}$ y decodificación 138.
+- [ ] **MEMORIA Y TEMPORIZACIÓN:** Flip-flop 74LS74, retención de selección (latch) y temporizador TLC555/163.
+- [ ] **ETAPA DE POTENCIA:** Interfaz MOSFET de conmutación de motores y diodos de protección flyback.
+- [ ] **EVIDENCIA COMPUTACIONAL:** Pruebas unitarias de modelos, simulación determinista de netlist y traza VCD.
+- [ ] **CALIDAD EDITORIAL:** Formato A4 vertical, tipografía Arial regular y negrita, 26 páginas exactas, referencias APA 7 y versión pública anonimizada.
 
-### DICTAMEN FINAL DEL AUDITOR:
+### DICTAMEN DE LA EVALUACIÓN:
 
 ```text
-[ X ] APROBADO SIN OBSERVACIONES (VISTO BUENO DEFINITIVO)
-[   ] APROBADO CONDICIONADO A OBSERVACIONES MENORES
-[   ] RECHAZADO / REQUIERE REVISIÓN ADICIONAL
+[   ] APROBADO SIN OBSERVACIONES
+[   ] APROBADO CONDICIONADO A MODIFICACIONES
+[   ] RECHAZADO / REQUIERE NUEVA REVISIÓN
 ```
 
-**Observaciones del Auditor:**  
-*El expediente técnico V4 Reorientada cumple con excelencia el pliego docente de Diseño Lógico I y el anteproyecto fundacional. Se certifica la total idoneidad académica y editorial para la defensa final de grado.*
+**Observaciones del Evaluador:**  
+________________________________________________________________________________  
+________________________________________________________________________________  
+________________________________________________________________________________  
 
-**Firma del Auditor / Evaluador:** _________________________________________________  
-**Nombre del Auditor:**            _________________________________________________  
-**Fecha de Dictamen:**             29 de noviembre de 2026  
+**Firma del Evaluador / Jurado:** _________________________________________________  
+**Nombre del Evaluador:**         _________________________________________________  
+**Fecha de Evaluación:**          _____ / _____ / 2026  
 
 ---

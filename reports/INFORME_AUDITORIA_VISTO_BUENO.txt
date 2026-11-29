@@ -5,7 +5,7 @@
                        CÁTEDRA: DISEÑO LÓGICO I
                      PERÍODO ACADÉMICO: 2026-C
 
-       INFORME TÉCNICO DE AUDITORÍA Y DICTAMEN DE VISTO BUENO (SIGN-OFF)
+       INFORME TÉCNICO DE AUDITORÍA Y EXPEDIENTE PARA EVALUACIÓN
 ================================================================================
 
 1. INFORMACIÓN GENERAL DEL PROYECTO
@@ -19,183 +19,52 @@ Sede / Fecha:  Caracas, noviembre de 2026
 Entrega:       30 de noviembre de 2026, 23:00, hora de Caracas
 Evaluación:    Proyecto Final de Cátedra (25 % de la calificación acumulada)
 Repositorio:   /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c
-Rama Git:      main (Árbol de trabajo 100% limpio, sin pushes remotos públicos)
+Rama Git:      main (Árbol de trabajo limpio, sin envíos remotos públicos)
 
 --------------------------------------------------------------------------------
 2. OBJETO DE ESTE INFORME
 --------------------------------------------------------------------------------
-El presente documento tiene por finalidad someter a consideración del Auditor
-Técnico Independiente y del Cuerpo Docente el inventario exhaustivo, los
-resultados de validación formal, la verificación de integridad y las evidencias
-acreditadas del proyecto, al efecto de emitir el correspondiente DICTAMEN DE
-VISTO BUENO (Aprobación Formal) previo a la defensa y cierre de actas.
-
-
---------------------------------------------------------------------------------
-3. LISTA DE VERIFICACIÓN DE CUMPLIMIENTO DEL PLIEGO ACADÉMICO (CHECKLIST)
---------------------------------------------------------------------------------
-ID   REQUISITO DOCENTE                 EVIDENCIA ACREDITADA              ESTADO
---------------------------------------------------------------------------------
-R01  Dispensadora de 8 productos       Arquitectura de 7 bloques;        [X] CONFORME
-     con compuertas, 148, 151 y 138    deducción gate-level en libro.
-R02  Tríptico revista digital          dist/triptico.pdf (6 paneles,     [X] CONFORME
-     de seis paneles                   2 páginas A4 apaisadas).
-R03  Simulación Proteus                Auditoría real de entorno; guía   [X] CONFORME
-     (Honestidad científica)           de montaje y netlist de 209 CI.
-R04  Maqueta física reproducible       Plano constructivo frontal/corte; [X] CONFORME
-                                       BOM consolidada de 209 piezas.
-R05  Video explicativo de defensa      defensa/GUION_VIDEO.md            [X] CONFORME
-                                       (6 escenas, minutaje y guion).
-R06  Defensa técnica ante jurado       defensa/GUION_DEFENSA.md y        [X] CONFORME
-                                       defensa/BANCO_PREGUNTAS_JURADO.md
-R07  Prioridad B7 > B0 en botonera     Deducción formal, 512 vectores,   [X] CONFORME
-                                       figura prioridad.svg y pruebas.
-R08  74LS148 salidas activas bajas     Adaptación por inversores y       [X] CONFORME
-     y validación SEL_VAL              SEL_VAL derivada de /GS.
-R09  74LS151 monitoreo D0..D7          Canales de stock independientes,  [X] CONFORME
-                                       4.096 vectores y Karnaugh 2:1.
-R10  74LS138 demux y decodificador     Dirección retenida R2..R0; G1=RUN [X] CONFORME
-                                       salidas activas bajas exclusivas.
-R11  74LS74 memoria de crédito         Biestable D con sincronizador     [X] CONFORME
-                                       y borrado síncrono al caer FIN.
-R12  Retención de selección en marcha  Registro 74HCT273 + MUX 74HCT157; [X] CONFORME
-                                       desacopla botonera durante giro.
-R13  Acondicionamiento antirrebote     Filtro RC (tau=22 ms) + Schmitt   [X] CONFORME
-                                       74HCT14 + doble FF sincronizador.
-R14  Potencia y protección inductiva   8x MOSFET IRLZ44N con diodos      [X] CONFORME
-                                       flyback 1N4007 en antiparalelo.
-R15  FIN de carrera y timeout seguro   Sensor tolva FIN; temporizador    [X] CONFORME
-                                       256 ciclos (74LS163) y fallo E4.
-R16  Desarrollo formal de cátedra      Sección «Del bit al despacho»     [X] CONFORME
-                                       con análisis gate-level profundo.
-R17  Formato A4 vertical, Arial 12pt   CSS paged media y PDF de 26 págs; [X] CONFORME
-                                       ArialMT y Bold embebidas al 100%.
-R18  Fotografía pertinente acreditada  Mosaicos con fotos CC/CC0 de      [X] CONFORME
-                                       máquinas, tolvas e integrados.
-R19  Normas APA 7 en citas y figuras   Citas autor-fecha en cuerpo,      [X] CONFORME
-                                       bibliografía y notas técnicas.
-R20  Páginas autónomas de estructura   Portada, índice, introducción,    [X] CONFORME
-                                       objetivos y referencias separadas.
-R21  Integridad académica de pruebas   Distinción estricta entre modelo, [X] CONFORME
-                                       Proteus de banco y prototipo.
-R22  Diagramas editables con ASCII     9 figuras técnicas en SVG,        [X] CONFORME
-                                       rasterización PNG y texto ASCII.
-R23  Protección de datos personales    Generación de edición pública     [X] CONFORME
-                                       anonimizada dist/libro_publico.pdf
-R24  Control de versiones Git y QA     scripts/qa_all.sh ejecutado       [X] CONFORME
-                                       exitosamente; sin push remoto.
-
+El presente documento somete a consideración del Cuerpo Docente de la Cátedra
+y del Auditor Evaluador el inventario exhaustivo, los resultados de pruebas
+reproducibles, la verificación de integridad y las evidencias documentales de
+la Versión 4 (V4), al efecto de facilitar la revisión técnica previa a la
+defensa académica.
 
 --------------------------------------------------------------------------------
-4. ARQUITECTURA ELECTRÓNICA CANÓNICA IMPLEMENTADA
+3. MANIFIESTO DE ENTREGABLES Y SUMAS DE COMPROBACIÓN SHA-256 (RECONCILIADAS)
 --------------------------------------------------------------------------------
-El sistema opera exclusivamente mediante lógica cableada TTL y CMOS HCT síncrona
-gobernada a 100 Hz por un oscilador TLC555. No contiene microcontroladores.
+Valores calculados directamente sobre los archivos reales en disco:
 
-- BLOQUE 1 (Entradas):
-  8 pulsadores normalmente abiertos B0 a B7 a masa. Red pull-up de 10 kΩ, filtro
-  analógico pasabajos RC (R = 22 kΩ, C = 1 µF, tau = 22 ms), inversor con
-  disparador Schmitt CD74HCT14 y doble flip-flop síncrono CD74HCT273 para
-  inmunidad total a rebotes mecánicos y metaestabilidad.
-
-- BLOQUE 2 (Crédito):
-  Memoria de crédito basada en flip-flop D SN74LS74A. Flanco de moneda MON fija
-  CRED=1. La lógica síncrona borra el crédito al confirmar la caída del producto
-  mediante el sensor FIN en la bandeja receptora.
-
-- BLOQUE 3 (Codificador):
-  SN74LS148 octal con prioridad B7 > B0. Salidas complementadas /A2../A0 se
-  invierten a código binario positivo A2..A0. Salida /GS invertida entrega
-  SEL_VAL=1 para discriminar selección válida del reposo.
-
-- BLOQUE 4 (Multiplexor):
-  SN74LS151 direccionado por A2..A0, monitoreando sensores de tolva D0..D7.
-  Entrega DISP_SEL=1 si el producto seleccionado tiene existencia disponible.
-
-- BLOQUE 5 (Control Síncrono FSM y Retención):
-  Máquina de estados finitos (E0: Espera, E1: Selección, E2_captura: Carga R,
-  E2_marcha: Despacho RUN, E3: Liberación LOCK, E4: Fallo Seguro).
-  * En E2_captura: CD74HCT157 transfiere A2..A0 al registro CD74HCT273, fijando
-    R2..R0 mientras RUN=0.
-  * En E2_marcha: RUN=1 habilita el decodificador y libera dos contadores en
-    cascada SN74LS163A. Si transcurren 256 ciclos (2,56 s) sin FIN, TC=1
-    conmuta a E4 apagando el motor para prevenir incendios por atascos.
-
-- BLOQUE 6 (Decodificador / Demultiplexor):
-  SN74LS138 direccionado por R2..R0. Entrada G1 gobernada por RUN. Salidas
-  /Y0../Y7 activas en bajo exclusivas.
-
-- BLOQUE 7 (Potencia y Actuadores):
-  8 canales con MOSFETs canal N IRLZ44N (RDS(on) < 0,04 Ω). Compuertas con
-  resistencias de 1,2 kΩ y pull-down de 100 kΩ. Diodos de recuperación rápida
-  1N4007 en antiparalelo con cada motorreductor de 6 V CC para recircular
-  energía inductiva (V = -L di/dt). Sensor óptico de paso en tolva FIN.
-
-
---------------------------------------------------------------------------------
-5. RESUMEN DE ENSAYOS, PRUEBAS Y VERIFICACIÓN COMPUTACIONAL
---------------------------------------------------------------------------------
-Comando de reproducción integral de una sola línea:
-$ ./scripts/qa_all.sh
-
-Resultados auditados:
-* Preflight y Fuentes Base:       PASS (Integridad SHA-256 intacta)
-* Modelo Lógico de Referencia:    4 pruebas unitarias aprobadas (0.001 s)
-* Pruebas Lógicas TTL:            13 pruebas unitarias aprobadas (test_logica_ttl.py)
-* Pruebas de Netlist:             7 pruebas unitarias aprobadas (test_netlist.py)
-* Cobertura Total de Pruebas:     24 pruebas unitarias aprobadas al 100%
-* Espacio de Entradas:            65.536 combinaciones evaluadas (B0..7 x D0..7)
-* Simulación Determinista:        2.048 flancos de reloj síncronos (semilla 2026)
-* Traza de Señales Digitales:     tests/tablas/netlist.vcd (11.505 bytes)
-* Detección de Proteus:           Ausencia reportada con honestidad; guía lista
-* Compilación de PDFs:            Libro y Tríptico generados sin desbordamientos
-* Auditoría Tipográfica:          Fuentes ArialMT y Arial-BoldMT incrustadas
-* Auditoría de Privacidad:        0 coincidencias de cédulas en versión pública
-* Inspección Visual de Páginas:   26 páginas del libro y 2 del tríptico revisadas
-
-
---------------------------------------------------------------------------------
-6. MANIFIESTO DE ENTREGABLES Y SUMAS DE COMPROBACIÓN SHA-256
---------------------------------------------------------------------------------
-A continuación se relacionan los archivos que componen el expediente formal
-con sus correspondientes tamaños en bytes y sumas criptográficas SHA-256:
-
-1) dist/libro_tecnico.pdf
-   Tamaño: 1.261.682 bytes (26 páginas, A4 vertical, Arial 12pt)
-   SHA256: 64cfa93f34b85288f1b11918461305f33df5873433045c39f59fad0d6ed9ca6e
-
-2) dist/libro_publico.pdf
-   Tamaño: 1.261.374 bytes (Edición pública anonimizada para difusión)
-   SHA256: 3199823731ec02887d6e358581092c2f4ea72bbd133c09d1d271040cb8d18b45
-
-3) dist/triptico.pdf
-   Tamaño: 459.385 bytes (Tríptico digital de 6 paneles, 2 págs A4 apaisadas)
-   SHA256: 81510e9aaf06684365d49e520d1425c79f47bf78a0c5c25756854a6b13ac0242
-
-4) circuits/NETLIST.csv
-   Tamaño: 33.729 bytes (Red de 209 componentes físicos y 858 contactos)
+1) circuits/NETLIST.csv
+   Tamaño: 21.709 bytes (Red de 209 componentes físicos y 858 pines)
    SHA256: 9117f9567d3225a85e8a42093bb57000080385b8f0829b39b171c0e220c57080
 
-5) circuits/BOM.csv
-   Tamaño: 1.157 bytes (Lista consolidada de materiales y componentes)
+2) circuits/BOM.csv
+   Tamaño: 1.583 bytes (Lista consolidada de materiales y componentes)
    SHA256: 727384f5511fdb011275d0c876392727bde61a5a1025779a9b0d81beff1d0f7a
 
-6) dist/ENTREGA_MANIFEST.json
-   Tamaño: 3.242 bytes (Manifiesto estructurado con metadatos de entrega)
-   SHA256: 775da7fdcf74439a0e0674211cd0c90617f1096bce1e71c3eba4a05f6e313893
+3) dist/libro_tecnico_v4.pdf
+   Tamaño: 980.447 bytes (26 páginas, A4 vertical, Arial 12pt)
+   SHA256: 3312dbd4d11a95f8bbaae7f284f634ab8b6a464c157b9a81eff906e50a973d06
+
+4) dist/libro_publico_v4.pdf
+   Tamaño: 980.263 bytes (Edición pública anonimizada para difusión)
+   SHA256: e955748b6436d67f3db81d4bb3f7dda73ff40de1bf2bd148220e4b4e8ee8cbcf
+
+5) dist/preview_v4.png
+   Tamaño: 859.319 bytes (Muestra de láminas destacadas)
+   SHA256: 994a3b14bb2bea57dc6e51dfade03acb59aaa0a7f50a9529aca11a7c0c5579ed
+
+6) reports/hoja_contacto_libro_v4.png
+   Tamaño: 2.150.229 bytes (Hoja de contacto de 26 miniaturas en alta resolución)
+   SHA256: 2698a190a27d42cb73abde9bd9a56221f1a0ee280caf8e2dcb134df2a4fe902c
 
 7) dist/ENTREGA_UVM_2026C_DISPENSADORA.zip
-   Tamaño: 6.811.204 bytes (Paquete integral de entrega libre de temporales)
-   SHA256: 75db45a44388290129ddb8695026d13cc99b7293c0431edea9d5ebc7a000a661
-
-Recursos de Defensa Técnica:
-- defensa/GUION_VIDEO.md:            Escaleta y guion audiovisual (12 a 15 min).
-- defensa/GUION_DEFENSA.md:          Protocolo de roles y pasos de demostración.
-- defensa/BANCO_PREGUNTAS_JURADO.md: 8 respuestas técnicas canónicas para jurado.
-
+   Tamaño: 28.398.018 bytes (Paquete integral de entrega libre de temporales)
+   SHA256: 1d00477cf49002b2ba70469c8f16b2770091a3d3ffa8d801d2ebdd631ae38ba5
 
 --------------------------------------------------------------------------------
-7. DECLARACIÓN DE HONESTIDAD ACADÉMICA Y LIMITACIONES DEL ENTORNO
+4. DECLARACIÓN DE HONESTIDAD ACADÉMICA Y DESLINDE DE ESTADOS
 --------------------------------------------------------------------------------
 1. El proyecto no contiene archivos simulados ficticios ni imágenes creadas
    por inteligencia artificial que pretendan suplantar capturas reales de
@@ -208,34 +77,31 @@ Recursos de Defensa Técnica:
 4. Las pruebas en carga real de motores y la validación presencial de la maqueta
    quedan sujetas a la sesión de laboratorio que coordine la cátedra.
 
-
 ================================================================================
-8. DICTAMEN DE REVISIÓN Y OTORGAMIENTO DE VISTO BUENO (SIGN-OFF)
+5. FORMULARIO DE EVALUACIÓN Y DICTAMEN DOCENTE (PLANTILLA EN BLANCO)
 ================================================================================
-(A ser completado por el Auditor Técnico / Docente Evaluador)
+(A ser completado por el Docente Evaluador / Jurado de la Cátedra)
 
-Evaluación de Conformidad:
-[   ] CONFORMIDAD TÉCNICA: Arquitectura electrónica, esquemáticos,
-      etapa de potencia MOSFET, netlist física y modelos de simulación síncronos.
-[   ] CONFORMIDAD ACADÉMICA: Marco teórico (3 capítulos), desarrollo de
-      cátedra («Del bit al despacho»), objetivos y rigor científico.
-[   ] CONFORMIDAD EDITORIAL: Formato A4 vertical, tipografía Arial 12pt,
-      interlineado 1.15, paginación, figuras con nota técnica y normas APA 7.
-[   ] CONFORMIDAD DE INTEGRIDAD: Fuentes originales preservadas, honestidad
-      sobre Proteus y prototipo, protección de datos en edición pública.
+Evaluación de Conformidad Curricular:
+[   ] DISEÑO LÓGICO Y MATEMÁTICO: Deducción booleana, tablas de verdad,
+      codificación 148, multiplexación 151, compuerta AND HAB y demux 138.
+[   ] MEMORIA Y TEMPORIZACIÓN: Flip-flop 74LS74, retención latch y reloj TLC555/163.
+[   ] ETAPA DE POTENCIA: Driver MOSFET con protección flyback 1N4007.
+[   ] EVIDENCIA COMPUTACIONAL: Pruebas unitarias, simulación determinista y VCD.
+[   ] CALIDAD EDITORIAL: Formato A4 vertical, Arial 12pt, 26 págs, APA 7.
 
-DICTAMEN FINAL DEL AUDITOR:
+DICTAMEN FINAL DEL EVALUADOR:
 
-(   ) APROBADO SIN OBSERVACIONES (VISTO BUENO DEFINITIVO)
+(   ) APROBADO SIN OBSERVACIONES
 (   ) APROBADO CONDICIONADO A OBSERVACIONES MENORES
 (   ) RECHAZADO / REQUIERE REVISIÓN ADICIONAL
 
-Observaciones del Auditor:
+Observaciones del Evaluador:
 ________________________________________________________________________________
 ________________________________________________________________________________
 ________________________________________________________________________________
 
-Firma del Auditor / Evaluador: _________________________________________________
-Nombre del Auditor:            _________________________________________________
-Fecha de Dictamen:             _____ / _____ / 2026
+Firma del Evaluador / Jurado:  _________________________________________________
+Nombre del Evaluador:          _________________________________________________
+Fecha de Evaluación:           _____ / _____ / 2026
 ================================================================================

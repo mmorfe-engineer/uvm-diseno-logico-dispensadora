@@ -10,19 +10,19 @@
       "archivo": "dist/libro_tecnico.pdf",
       "descripcion": "Libro técnico académico completo con portada oficial (26 págs, A4 portrait, Arial 12pt)",
       "tamano_bytes": 1261682,
-      "sha256": "588ca970129b0353b52a158fe0093bf035f6de329a40702cb3f9ecb78d1bfcb5"
+      "sha256": "e186919ec3ea1144347160b0a84f3b74361fc629bdae4ee4afda9efd444c2fb4"
     },
     {
       "archivo": "dist/libro_publico.pdf",
       "descripcion": "Edición pública institucional anonimizada para difusión libre",
       "tamano_bytes": 1261374,
-      "sha256": "fb67b94d3a4eef864abf8ff36fe6a379a2ccdda10e96ff9293406934a79e6558"
+      "sha256": "b938d21c25f09abcbef7823f52c3d0daa3e21e00d569731c9dd98d2f74ae17dc"
     },
     {
       "archivo": "dist/triptico.pdf",
       "descripcion": "Tríptico digital en formato revista tecnológica (2 págs A4 landscape, 6 paneles)",
       "tamano_bytes": 459385,
-      "sha256": "2955b9bbc81f7632d67b413040dbe5683d402f3f600e53936e4b5d1b7c06e77f"
+      "sha256": "d8f5223ebee2fd35f7a677def917b7743f33a149ccbb56af316ab82ae928d1f8"
     },
     {
       "archivo": "site/index.html",
@@ -112,13 +112,13 @@
       "archivo": "dist/libro_tecnico_v3.pdf",
       "descripcion": "Libro técnico académico definitivo V3 Reforzado (24 págs, A4 portrait, Arial 12pt)",
       "tamano_bytes": 1441007,
-      "sha256": "98803e7046f5a5992440401eb9b2f3bdf4b1e9636476aa52d2b1654cf8b896a5"
+      "sha256": "84590b07c1429621cffd0e0beadb23c30010d0b3763391bc1948347006f39037"
     },
     {
       "archivo": "dist/libro_publico_v3.pdf",
       "descripcion": "Edición pública institucional anonimizada V3 Reforzada (24 págs, A4 portrait)",
       "tamano_bytes": 1441041,
-      "sha256": "e13becd2bc24dc1765c5c9951b78e0db282e6b86c0ebcf97c0065272f715056b"
+      "sha256": "2dfb40d651433752a485eafbc8346f6d1b555de38290e66c467717667d5b26f8"
     },
     {
       "archivo": "dist/preview_v3.png",
@@ -166,13 +166,13 @@
       "archivo": "dist/libro_tecnico_v4.pdf",
       "descripcion": "Libro técnico académico definitivo V4 Reconstruido (26 págs, A4 portrait, Arial 12pt)",
       "tamano_bytes": 980447,
-      "sha256": "3312dbd4d11a95f8bbaae7f284f634ab8b6a464c157b9a81eff906e50a973d06"
+      "sha256": "6a21d85cddcbe06867bde5f7edebd97def7a5e556854f65507c7adf2736ab7de"
     },
     {
       "archivo": "dist/libro_publico_v4.pdf",
       "descripcion": "Edición pública institucional anonimizada V4 Reconstruida (26 págs, A4 portrait)",
       "tamano_bytes": 980263,
-      "sha256": "e955748b6436d67f3db81d4bb3f7dda73ff40de1bf2bd148220e4b4e8ee8cbcf"
+      "sha256": "c4cc1afcb794c53aa7f97e5a4febfd92f9d6277a49bf32b4e305c508d6fc9916"
     },
     {
       "archivo": "dist/preview_v4.png",
@@ -221,6 +221,24 @@
       "descripcion": "Dictamen de auditoría de pertinencia académica y reorientación de V4",
       "tamano_bytes": 12552,
       "sha256": "235711f1e80f438fbe3c477a54acd44a0629fe6f99d09777d5b4c3ddd6369e94"
+    },
+    {
+      "archivo": "reports/INFORME_AUDITORIA_VISTO_BUENO.md",
+      "descripcion": "Informe técnico de auditoría y expediente para evaluación",
+      "tamano_bytes": 14278,
+      "sha256": "9b2512b657c499a0a0ff470af7dec9fb99f110572c26a7447273b0f893036672"
+    },
+    {
+      "archivo": "reports/INFORME_CIERRE_DOCUMENTAL.md",
+      "descripcion": "Informe breve de cierre documental y verificación técnica",
+      "tamano_bytes": 9986,
+      "sha256": "2037bb1529069391472f859a9aaa12fd3cdab135da3b9a76ed7407b429466b45"
+    },
+    {
+      "archivo": "dist/ENTREGA_UVM_2026C_DISPENSADORA.zip",
+      "descripcion": "Paquete integral consolidado sin archivos temporales ni .git",
+      "tamano_bytes": 28406968,
+      "sha256": "34f4037cf7d21656baaf7cd731e22ddaeb25f0c6c41c4a6c5660b592b9d23418"
     }
   ]
 }
