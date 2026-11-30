@@ -1,0 +1,15 @@
+S7,S6,S5,S4,S3,S2,S1,S0,GS,A2,A1,A0,Canal_Ganador,Observacion
+0,0,0,0,0,0,0,0,0,0,0,0,-1,Reposo / Sin seleccion
+0,0,0,0,0,0,0,1,1,0,0,0,0,Seleccion unica canal 0
+0,0,0,0,0,0,1,0,1,0,0,1,1,Seleccion unica canal 1
+0,0,0,0,0,1,0,0,1,0,1,0,2,Seleccion unica canal 2
+0,0,0,0,1,0,0,0,1,0,1,1,3,Seleccion unica canal 3
+0,0,0,1,0,0,0,0,1,1,0,0,4,Seleccion unica canal 4
+0,0,1,0,0,0,0,0,1,1,0,1,5,Seleccion unica canal 5
+0,1,0,0,0,0,0,0,1,1,1,0,6,Seleccion unica canal 6
+1,0,0,0,0,0,0,0,1,1,1,1,7,Seleccion unica canal 7
+0,0,0,0,0,0,1,1,1,0,0,1,1,Pulsados S0 y S1 -> Prioridad S1
+0,0,0,0,0,1,0,1,1,0,1,0,2,Pulsados S0 y S2 -> Prioridad S2
+0,0,1,0,0,0,1,0,1,1,0,1,5,Pulsados S1 y S5 -> Prioridad S5
+0,1,0,0,1,0,0,0,1,1,1,0,6,Pulsados S3 y S6 -> Prioridad S6
+1,1,1,1,1,1,1,1,1,1,1,1,7,Pulsados todos S0..S7 -> Prioridad S7
