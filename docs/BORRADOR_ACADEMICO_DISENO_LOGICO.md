@@ -363,9 +363,18 @@ El diagrama de bloques integral ilustra la interacción armónica de los módulo
 
 ## 13. Propuesta y Especificación de Protoboard Digital
 
-Para realizar el montaje y la comprobación en un simulador de protoboard digital (como *Digital* de H. Neemann, *Logisim Evolution* o simuladores de regleta Fritzing), se especifica la distribución física y el conexionado utilizando circuitos integrados comerciales estándar de la familia TTL/CMOS 74HCT:
+Para dar cumplimiento integral y verificable al requisito de protoboard digital, el proyecto provee dos entregables complementarios:
 
-### 13.1. Lista de Circuitos Integrados Estándar Requeridos
+### 13.1. Simulador Gráfico Digital Interactivo Ejecutable (`circuits/simulador_grafico_interactivo.html`)
+Se implementó un simulador interactivo basado en estándares abiertos web (HTML5, SVG y JavaScript vanilla), sin requerir instalación de entornos privativos:
+- **Interactividad Total:** Permite pulsar interactivamente los botones B0..B7, conmutar los interruptores de stock D0..D7, insertar moneda, simular el sensor FIN y accionar el RESET maestro.
+- **Visualización en Tiempo Real:** Las conexiones y compuertas lógicas (NOT, AND, OR, NOR latches) se colorean dinámicamente según su nivel de tensión (Verde = Nivel Alto 5V, Gris = Nivel Bajo 0V).
+- **Indicadores y Actuadores:** Muestra los LEDs de cada canal y el estado de conmutación de los motores en la bandeja de recogida.
+- **Ubicación:** `circuits/simulador_grafico_interactivo.html`. Ejecutable inmediatamente en cualquier navegador web moderno.
+- **Archivo para Simulador Digital (H. Neemann):** Se provee además el archivo nativo XML `circuits/dispensadora_compuertas.dig` para su apertura directa en el simulador académico *Digital*.
+
+### 13.2. Asignación de Regletas y Circuitos Integrados TTL en Protoboard
+Para el montaje en regletas de protoboard de laboratorio físico o simulador de componentes discretos:
 - **2x 74HCT04:** Hex Inverter (12 compuertas NOT para direcciones y prioridad).
 - **4x 74HCT08:** Quad 2-Input AND Gate (16 compuertas AND para minitérminos).
 - **2x 74HCT32:** Quad 2-Input OR Gate (8 compuertas OR para codificación y suma).
@@ -373,7 +382,6 @@ Para realizar el montaje y la comprobación en un simulador de protoboard digita
 - **1x 74HCT175 o 74HCT74:** Registro de flip-flops D para retención de dirección.
 - **1x ULN2803A:** Arreglo octal Darlington para interfaz de potencia de los 8 canales.
 
-### 13.2. Asignación de Regletas en Protoboard
 El montaje se organiza modularmente en cuatro protoboards estándar de 830 puntos interconectados con rieles comunes de alimentación (+5V y GND):
 - **Protoboard 1 (Entrada y Codificación):** Aloja la botonera B0..B7, resistencias pull-down de 10 k$\Omega$, 1x 7404 y 1x 7432 para generar $(A_2, A_1, A_0)$ y $GS$.
 - **Protoboard 2 (Multiplexor y Existencias):** Aloja los interruptores de stock D0..D7, 1x 7404 y 2x 7408 para generar los minitérminos de supervisión y la salida $Y_{mux}$.
@@ -406,7 +414,7 @@ Conforme a las exigencias del pliego y en cumplimiento estricto del principio de
 
 ## 15. Batería de Pruebas y Resultados Observados
 
-Se implementó un oráculo de pruebas automatizado en Python (`tests/test_circuito_compuertas.py`) ejecutado con el motor `pytest`. Se evaluaron formalmente los catorce casos requeridos en el pliego docente:
+Se implementó un oráculo de pruebas automatizado en Python (`tests/test_circuito_compuertas.py`) ejecutado con el motor `pytest`. Se evaluaron formalmente los casos requeridos en el pliego docente y las verificaciones exhaustivas:
 
 | Caso | Escenario | Entradas Evaluadas | Resultado Esperado | Resultado Observado | Estado |
 |:---:|---|---|---|---|:---:|
@@ -424,8 +432,11 @@ Se implementó un oráculo de pruebas automatizado en Python (`tests/test_circui
 | 12 | Bloqueo crédito único | Despacho finalizado con FIN | Crédito borrado, 2do intento nulo | No despacha sin nueva moneda | **APROBADO** |
 | 13 | Reinicio del sistema | Pulsador RESET en marcha | Apagado asíncrono inmediato | Retorno instantáneo a reposo seguro | **APROBADO** |
 | 14 | Integración completa | Ciclo: reposo-moneda-marcha-FIN | Dirección inalterable en marcha | Motor sostenido hasta señal FIN | **APROBADO** |
+| 15 | 256 combinaciones de pulsadores | Barrido exhaustivo de $2^8=256$ vectores de entrada | $GS=0$ si nulo; mayor índice gana si múltiple | 256 casos verificados al 100% | **APROBADO** |
+| 16 | 2.048 combinaciones de MUX | 256 palabras de stock $\times$ 8 direcciones | $Y_{mux} = D_{dir}$ en todo caso | 2.048 vectores probados sin fallo | **APROBADO** |
+| 17 | Matriz completa de autorización | Todas las combinaciones (Crédito, Stock, Botón) | Autoriza si y sólo si los 3 son 1 | Exclusión y bloqueo estricto comprobado | **APROBADO** |
 
-*(Todas las pruebas arrojaron 15 aserciones aprobadas en 0,03 segundos sin errores).*
+*(Todas las pruebas arrojaron 18 casos y más de 2.300 aserciones aprobadas en 0,04 segundos sin errores).*
 
 ---
 

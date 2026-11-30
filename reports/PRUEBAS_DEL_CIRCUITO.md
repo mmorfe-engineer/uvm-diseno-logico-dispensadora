@@ -37,6 +37,9 @@ Se ejecutó la batería formal de pruebas sobre la arquitectura digital basada e
 | **12** | Bloqueo de despachos adicionales | Finalizar ciclo con sensor $FIN=1$ e intentar segunda compra | $Q_{credito}$ borrado, segundo intento bloqueado | Crédito consumido; pulsar otro botón no arranca sin nueva moneda | pytest (`test_12`) | **APROBADO** |
 | **13** | Reinicio del sistema (RESET) | Activar señal $RESET=1$ durante cualquier estado | Borrado asíncrono a estado seguro ($Q_{credito}=0, Q_{despacho}=0$) | Todas las variables y salidas vuelven a reposo instantáneamente | pytest (`test_13`) | **APROBADO** |
 | **14** | Integración funcional completa | Secuencia global: reposo $\to$ moneda $\to$ selección $\to$ cambio botón en marcha $\to$ FIN | Dirección retenida inalterable durante marcha, ciclo cerrado sin fallos | El motor sigue en canal inicial aunque cambie el botón; FIN apaga y rearma | pytest (`test_14`) | **APROBADO** |
+| **15** | 256 combinaciones de pulsadores | Barrido exhaustivo de todos los patrones de entrada $S_0..S_7$ ($0$ a $255$) | $GS=0$ si no hay pulsador; código igual al índice mayor activo si múltiple | 256 casos evaluados; prioridad determinista y validez $GS$ 100% correctas | pytest (`test_15`) | **APROBADO** |
+| **16** | 2.048 combinaciones de MUX | 256 palabras de stock $D_0..D_7 \times 8$ canales de dirección | $Y_{mux} = D_{dir}$ en todo escenario | 2.048 vectores evaluados sin ninguna discrepancia | pytest (`test_16`) | **APROBADO** |
+| **17** | Matriz exhaustiva de autorización | Combinatoria de Crédito $\times$ Stock $\times$ Selección | Autoriza estrictamente si y sólo si hay crédito, stock y botón | Exclusión estricta y bloqueo verificado en todas las combinaciones | pytest (`test_17`) | **APROBADO** |
 
 ---
 
@@ -49,25 +52,28 @@ platform linux -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
 cachedir: .pytest_cache
 rootdir: /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c
 plugins: anyio-4.14.2, langsmith-0.10.15, typeguard-4.4.4
-collected 15 items                                                             
+collected 18 items                                                             
 
-tests/test_circuito_compuertas.py::TestCompuertasElementales::test_primitivas PASSED [  6%]
-tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_01_ocho_selecciones_independientes PASSED [ 13%]
-tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_02_ausencia_de_seleccion PASSED [ 20%]
-tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_03_seleccion_simultanea_de_botones PASSED [ 26%]
-tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_04_correspondencia_codigo_binario PASSED [ 33%]
-tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_05_multiplexacion_correcta PASSED [ 40%]
-tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_06_demultiplexacion_correcta PASSED [ 46%]
-tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_07_decodificacion_ocho_canales PASSED [ 53%]
-tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_08_ausencia_de_credito PASSED [ 60%]
-tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_09_credito_autorizado PASSED [ 66%]
-tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_10_producto_disponible_y_agotado PASSED [ 73%]
-tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_11_activacion_exclusiva_de_salida PASSED [ 80%]
-tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_12_bloqueo_despachos_adicionales_credito_unico PASSED [ 86%]
-tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_13_reinicio_del_sistema PASSED [ 93%]
-tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_14_integracion_funcional_completa PASSED [100%]
+tests/test_circuito_compuertas.py::TestCompuertasElementales::test_primitivas PASSED [  5%]
+tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_01_ocho_selecciones_independientes PASSED [ 11%]
+tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_02_ausencia_de_seleccion PASSED [ 16%]
+tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_03_seleccion_simultanea_de_botones PASSED [ 22%]
+tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_04_correspondencia_codigo_binario PASSED [ 27%]
+tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_05_multiplexacion_correcta PASSED [ 33%]
+tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_06_demultiplexacion_correcta PASSED [ 38%]
+tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_07_decodificacion_ocho_canales PASSED [ 44%]
+tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_08_ausencia_de_credito PASSED [ 50%]
+tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_09_credito_autorizado PASSED [ 55%]
+tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_10_producto_disponible_y_agotado PASSED [ 61%]
+tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_11_activacion_exclusiva_de_salida PASSED [ 66%]
+tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_12_bloqueo_despachos_adicionales_credito_unico PASSED [ 72%]
+tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_13_reinicio_del_sistema PASSED [ 77%]
+tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_14_integracion_funcional_completa PASSED [ 83%]
+tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_15_exhaustivo_256_combinaciones_pulsadores PASSED [ 88%]
+tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_16_multiplexor_2048_vectores PASSED [ 94%]
+tests/test_circuito_compuertas.py::TestCircuitoCompuertasPliego::test_17_autorizacion_y_bloqueos PASSED [100%]
 
-============================== 15 passed in 0.03s ==============================
+============================== 18 passed in 0.04s ==============================
 ```
 
 ---

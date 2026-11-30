@@ -308,6 +308,61 @@ class TestCircuitoCompuertasPliego(unittest.TestCase):
         self.assertEqual((e_rearme.q_credito, e_rearme.q_despacho), (0, 0))
         self.assertEqual(e_rearme.salidas_demux, (0, 0, 0, 0, 0, 0, 0, 0))
 
+    def test_15_exhaustivo_256_combinaciones_pulsadores(self):
+        """Caso 15: Verificación exhaustiva de las 256 combinaciones de los ocho pulsadores (S0..S7).
+        Comprueba que para cada valor de 0 a 255:
+        - Si no hay ningún pulsador (valor 0): GS=0, canal=-1.
+        - Si hay uno o varios pulsadores: GS=1, y el código (A2,A1,A0) corresponde exactamente al índice mayor activo.
+        """
+        for val in range(256):
+            s = [(val >> i) & 1 for i in range(8)]
+            salida = codificador_8_a_3_compuertas(s)
+            activos = [i for i in range(8) if s[i] == 1]
+            if not activos:
+                self.assertEqual(salida.gs, 0, f"Error en val={val}: GS debe ser 0")
+                self.assertEqual(salida.prioridad_activa, -1)
+            else:
+                esperado = max(activos)
+                self.assertEqual(salida.gs, 1, f"Error en val={val}: GS debe ser 1")
+                self.assertEqual(salida.prioridad_activa, esperado, f"Error en val={val}: prioridad esperada {esperado}")
+                self.assertEqual(salida.codigo, esperado, f"Error en val={val}: código esperado {esperado}")
+                self.assertEqual(salida.a2, (esperado >> 2) & 1)
+                self.assertEqual(salida.a1, (esperado >> 1) & 1)
+                self.assertEqual(salida.a0, esperado & 1)
+
+    def test_16_exhaustivo_multiplexor_2048_vectores(self):
+        """Caso 16: Verificación exhaustiva del multiplexor para las 256 palabras de stock D7..D0
+        a través de las 8 direcciones posibles (256 * 8 = 2.048 combinaciones).
+        """
+        for stock_val in range(256):
+            stock = [(stock_val >> i) & 1 for i in range(8)]
+            for dir_val in range(8):
+                a2 = (dir_val >> 2) & 1
+                a1 = (dir_val >> 1) & 1
+                a0 = dir_val & 1
+                y = multiplexor_8_a_1_compuertas(stock, a2, a1, a0, en=1)
+                esperado = stock[dir_val]
+                self.assertEqual(y, esperado, f"Fallo MUX stock={stock_val:08b}, dir={dir_val}")
+
+    def test_17_exhaustivo_autorizacion_y_bloqueos(self):
+        """Caso 17: Verificación exhaustiva de la condición booleana de autorización y bloqueos."""
+        disp = DispensadoraCompuertas()
+        # Probar todas las combinaciones de (credito, stock_disponible, boton_pulsado)
+        for tiene_credito in (0, 1):
+            for stock_ok in (0, 1):
+                for boton_ok in (0, 1):
+                    disp.reset_general()
+                    stock = [stock_ok] * 8
+                    if tiene_credito:
+                        disp.ciclo(botones=[0]*8, stock=stock, moneda=1, fin=0)
+                    botones = [0]*8
+                    if boton_ok:
+                        botones[3] = 1  # Canal 3
+                    estado = disp.ciclo(botones=botones, stock=stock, moneda=0, fin=0)
+                    esperado_auto = int(tiene_credito and stock_ok and boton_ok)
+                    self.assertEqual(estado.autorizacion, esperado_auto,
+                                     f"Fallo en cred={tiene_credito}, stock={stock_ok}, boton={boton_ok}")
+
 
 if __name__ == "__main__":
     unittest.main()

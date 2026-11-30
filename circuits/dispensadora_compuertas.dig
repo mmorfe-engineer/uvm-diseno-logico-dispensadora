@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<circuit>
+  <version>2</version>
+  <attributes>
+    <entry>
+      <string>Description</string>
+      <string>Dispensadora Automática de Ocho Golosinas por Compuertas - UVM Diseño Lógico I 2026-C</string>
+    </entry>
+  </attributes>
+  <visualElements>
+    <!-- Entradas de Botonera S0..S7 -->
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>S0</string></entry>
+      </elementAttributes>
+      <pos x="100" y="100"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>S1</string></entry>
+      </elementAttributes>
+      <pos x="100" y="140"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>S2</string></entry>
+      </elementAttributes>
+      <pos x="100" y="180"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>S3</string></entry>
+      </elementAttributes>
+      <pos x="100" y="220"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>S4</string></entry>
+      </elementAttributes>
+      <pos x="100" y="260"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>S5</string></entry>
+      </elementAttributes>
+      <pos x="100" y="300"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>S6</string></entry>
+      </elementAttributes>
+      <pos x="100" y="340"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>S7</string></entry>
+      </elementAttributes>
+      <pos x="100" y="380"/>
+    </visualElement>
+
+    <!-- Sensores de Existencia D0..D7 -->
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>D0</string></entry>
+      </elementAttributes>
+      <pos x="100" y="440"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>D1</string></entry>
+      </elementAttributes>
+      <pos x="100" y="480"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>D2</string></entry>
+      </elementAttributes>
+      <pos x="100" y="520"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>D3</string></entry>
+      </elementAttributes>
+      <pos x="100" y="560"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>D4</string></entry>
+      </elementAttributes>
+      <pos x="100" y="600"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>D5</string></entry>
+      </elementAttributes>
+      <pos x="100" y="640"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>D6</string></entry>
+      </elementAttributes>
+      <pos x="100" y="680"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>D7</string></entry>
+      </elementAttributes>
+      <pos x="100" y="720"/>
+    </visualElement>
+
+    <!-- Entradas de Control: MONEDA, FIN, RESET -->
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>MONEDA</string></entry>
+      </elementAttributes>
+      <pos x="100" y="780"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>FIN</string></entry>
+      </elementAttributes>
+      <pos x="100" y="820"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>RESET</string></entry>
+      </elementAttributes>
+      <pos x="100" y="860"/>
+    </visualElement>
+
+    <!-- Salidas OUT0..OUT7 con LEDs de Indicador -->
+    <visualElement>
+      <elementName>LED</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>LED_OUT0</string></entry>
+        <entry><string>Color</string><awt-color>255,0,0,255</awt-color></entry>
+      </elementAttributes>
+      <pos x="800" y="100"/>
+    </visualElement>
+    <visualElement>
+      <elementName>LED</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>LED_OUT1</string></entry>
+        <entry><string>Color</string><awt-color>255,0,0,255</awt-color></entry>
+      </elementAttributes>
+      <pos x="800" y="140"/>
+    </visualElement>
+    <visualElement>
+      <elementName>LED</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>LED_OUT2</string></entry>
+        <entry><string>Color</string><awt-color>255,0,0,255</awt-color></entry>
+      </elementAttributes>
+      <pos x="800" y="180"/>
+    </visualElement>
+    <visualElement>
+      <elementName>LED</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>LED_OUT3</string></entry>
+        <entry><string>Color</string><awt-color>255,0,0,255</awt-color></entry>
+      </elementAttributes>
+      <pos x="800" y="220"/>
+    </visualElement>
+    <visualElement>
+      <elementName>LED</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>LED_OUT4</string></entry>
+        <entry><string>Color</string><awt-color>255,0,0,255</awt-color></entry>
+      </elementAttributes>
+      <pos x="800" y="260"/>
+    </visualElement>
+    <visualElement>
+      <elementName>LED</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>LED_OUT5</string></entry>
+        <entry><string>Color</string><awt-color>255,0,0,255</awt-color></entry>
+      </elementAttributes>
+      <pos x="800" y="300"/>
+    </visualElement>
+    <visualElement>
+      <elementName>LED</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>LED_OUT6</string></entry>
+        <entry><string>Color</string><awt-color>255,0,0,255</awt-color></entry>
+      </elementAttributes>
+      <pos x="800" y="340"/>
+    </visualElement>
+    <visualElement>
+      <elementName>LED</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>LED_OUT7</string></entry>
+        <entry><string>Color</string><awt-color>255,0,0,255</awt-color></entry>
+      </elementAttributes>
+      <pos x="800" y="380"/>
+    </visualElement>
+
+    <!-- Indicadores de Estado -->
+    <visualElement>
+      <elementName>LED</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>CREDITO</string></entry>
+        <entry><string>Color</string><awt-color>0,255,0,255</awt-color></entry>
+      </elementAttributes>
+      <pos x="800" y="440"/>
+    </visualElement>
+    <visualElement>
+      <elementName>LED</elementName>
+      <elementAttributes>
+        <entry><string>Label</string><string>DESPACHO</string></entry>
+        <entry><string>Color</string><awt-color>0,200,255,255</awt-color></entry>
+      </elementAttributes>
+      <pos x="800" y="480"/>
+    </visualElement>
+  </visualElements>
+  <wires/>
+  <measurementOrdering/>
+</circuit>

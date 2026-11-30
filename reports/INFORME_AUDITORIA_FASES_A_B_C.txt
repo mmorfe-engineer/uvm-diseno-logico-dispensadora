@@ -230,6 +230,57 @@ CASO 14: Integracion funcional completa
              suelte el boton o presione otro; FIN apaga y rearma el sistema.
 - Estado: APROBADO.
 
+CASO 15: Verificacion exhaustiva de 256 combinaciones de pulsadores (S0..S7)
+- Entradas: Barrido completo de 0 a 255 (todas las combinaciones de 8 pulsadores).
+- Esperado: Si valor=0, GS=0 y canal=-1; si valor>0, GS=1 y codigo igual al mayor indice activo.
+- Observado: 256 de 256 casos correctos. Prioridad determinista verificada sin ambiguedades.
+- Estado: APROBADO.
+
+CASO 16: Verificacion exhaustiva del multiplexor (2.048 vectores)
+- Entradas: 256 palabras de stock D7..D0 x 8 canales de direccion (A2,A1,A0).
+- Esperado: Salida Y_mux coincide con el bit de stock del canal seleccionado (D_dir).
+- Observado: 2.048 combinaciones evaluadas con 100% de coincidencia exacta.
+- Estado: APROBADO.
+
+CASO 17: Matriz exhaustiva de autorizacion y bloqueos
+- Entradas: Combinaciones de (Credito, Stock disponible, Boton presionado).
+- Esperado: Autoriza si y solo si los tres factores son 1 simultaneamente.
+- Observado: Comportamiento booleano riguroso sin activaciones espurias o bloqueos indebidos.
+- Estado: APROBADO.
+
+================================================================================
+4. CLASIFICACION DEL ESTADO REAL DEL PROYECTO (AUDITORIA RIGUROSA)
+================================================================================
+
+1. FUNCIONAMIENTO VERIFICADO MEDIANTE EJECUCION:
+   - Codificador de 8 a 3 con prioridad y validez GS (scripts/circuito_compuertas.py).
+   - Multiplexor 8:1 por miniterminos y suma de productos (2.048 vectores evaluados).
+   - Decodificador 3:8 por compuertas ortogonales.
+   - Demultiplexor 1:8 con encaminamiento exclusivo de la senal de autorizacion.
+   - Latches SR de credito y despacho con compuertas NOR realimentadas.
+   - Registro inmutable de retencion de direccion de 3 bits.
+   - Simulador grafico interactivo ejecutable en navegador (circuits/simulador_grafico_interactivo.html).
+   - 18 pruebas automatizadas aprobadas con pytest (tests/test_circuito_compuertas.py).
+
+2. CIRCUITOS DISENADOS, PERO TODAVIA NO SIMULADOS ELECTRICAMENTE:
+   - Esquema nativo de Proteus (.DSN / .pdsprj) interactivo en Windows (en Linux no existe Proteus).
+   - Redes analógicas RC de antirrebote y respuesta transitoria analógica de transistores.
+   - Comportamiento de caida de tension bajo carga inductiva real.
+
+3. REQUISITOS DOCUMENTADOS, PERO NO IMPLEMENTADOS:
+   - Archivo nativo de simulacion Proteus (.DSN) y sus capturas de oscilograma reales.
+   - Triptico informativo definitivo tipo revista digital (Fase D congelada por directriz).
+   - Video explicativo audiovisual (Fase E reservada).
+   - Defensa en foro-chat ante el jurado (esperando fijacion de fecha docente).
+
+4. ACTIVIDADES PENDIENTES DE INTERVENCION FISICA:
+   - Construccion fisica efectiva de la maqueta y compartimentos de carton.
+   - Montaje fisico de compuertas en protoboards reales de laboratorio.
+   - Ensayos mecanicos reales de caida libre de golosinas y mediciones de corriente.
+
+*(POR MANDATO DE HONESTIDAD ACADEMICA: NO SE DECLARA 100% DE CUMPLIMIENTO DEL PLIEGO)*
+*(Se declara cumplimiento de las Fases A, B y C teoricas, logicas y de diseno).*
+
 ================================================================================
 4. INVENTARIO COMPLETO Y RUTAS DE ARCHIVOS ENTREGADOS
 ================================================================================
