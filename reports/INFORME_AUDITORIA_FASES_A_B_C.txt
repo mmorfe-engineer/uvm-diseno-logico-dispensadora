@@ -1,0 +1,353 @@
+================================================================================
+UNIVERSIDAD VALLE DEL MOMBOY
+FACULTAD DE INGENIERIA — ESCUELA DE INGENIERIA DE LA COMPUTACION
+CATEDRA: DISENO LOGICO I — PERIODO ACADEMICO 2026-C
+================================================================================
+INFORME CONSOLIDADO DE AUDITORIA Y EXPEDIENTE DE ENTREGA — FASES A, B Y C
+================================================================================
+
+PROYECTO:
+Dispensadora automatica de ocho golosinas mediante funciones logicas
+construidas con compuertas.
+
+ESTUDIANTES:
+- Martin Morfe.°.          — C.I. V-8.263.711
+- Martin Alejandro Carballo — C.I. V-30.539.018
+
+FECHA DE AUDITORIA:
+30 de noviembre de 2026
+
+ESTADO DE FASES:
+- FASE A (Investigacion y Construccion del Contenido): COMPLETADA.
+- FASE B (Auditoria Academica y Tecnica):             COMPLETADA.
+- FASE C (Expediente de Validacion y Pruebas):       COMPLETADA.
+- FASE D (Publicacion Editorial, Triptico y Video):  CONGELADA (Espera Visto Bueno).
+- FASE E (Construccion Fisica de Maqueta):           CONGELADA (Evaluacion Final).
+
+================================================================================
+1. DECLARACION DE INTEGRIDAD Y RIGOR ACADEMICO
+================================================================================
+Por mandato del pliego docente actualizado y la adenda rectora:
+"PRIMERO LA VERDAD TECNICA. DESPUES LA PERTINENCIA ACADEMICA.
+FINALMENTE, LA EXCELENCIA EDITORIAL."
+
+1. No se falsificaron archivos nativos de Proteus (.DSN) ni se inventaron
+   capturas graficas. En este entorno Linux x86_64 Proteus e ISIS no estan
+   instalados; se documenta con total transparencia y se entrega la guia
+   completa para su reproduccion en Windows.
+2. No se declaran maquetas terminadas ni ensayos mecanicos ficticios. Se entrega
+   el anteproyecto constructivo domestico completo de 8 canales por gravedad.
+3. Se reemplazo la dependencia de circuitos integrados MSI (74LS148, 74LS151,
+   74LS138) por la implementacion canonica construida 100% mediante compuertas
+   logicas elementales (AND, OR, NOT, NAND, NOR) y biestables, cumpliendo
+   literalmente la exigencia de la profesora.
+4. Se congelo la maquetacion de revista (Fase D) para que el estudiante y usuario
+   auditen primero el fondo tecnico y conceptual.
+
+================================================================================
+2. RESPUESTAS OBLIGATORIAS A LOS 16 CRITERIOS DE ACEPTACION
+================================================================================
+
+1. ¿Se construyo un codificador mediante compuertas?
+   SI. Se implemento en scripts/circuito_compuertas.py mediante una red de
+   compuertas AND y NOT para resolver la prioridad determinista (S7 sobre S0),
+   compuertas OR para los tres bits binarios (A2, A1, A0) y una compuerta OR
+   de 8 entradas para la senal de validez (GS - Group Select) que evita
+   indeterminacion cuando no hay botones presionados.
+
+2. ¿Se construyo un multiplexor mediante compuertas?
+   SI. Se implemento en scripts/circuito_compuertas.py mediante la suma canonica
+   de productos (SOP): generador de los 8 miniterminos m0..m7 con compuertas
+   AND e inversores, compuertas AND con cada linea de stock D0..D7 y una
+   compuerta OR colectora de salida (Y_mux) para evaluar disponibilidad.
+
+3. ¿Se construyo un decodificador mediante compuertas?
+   SI. Se implemento en scripts/circuito_compuertas.py utilizando inversores
+   para el bus de direccion y compuertas AND que generan de forma univoca y
+   mutuamente excluyente los 8 miniterminos m0..m7 bajo una senal comun de
+   habilitacion (EN).
+
+4. ¿Se construyo un demultiplexor mediante compuertas?
+   SI. Se implemento en scripts/circuito_compuertas.py con compuertas AND
+   excitadas por la linea de datos (DATA_IN = senal de autorizacion Q_despacho)
+   y el bus de direccion inmutable (R2, R1, R0). Se demostro y verifico la
+   dualidad estructural con el decodificador con Enable.
+
+5. ¿Funcionan los ocho canales?
+   SI. Verificado en tests/test_circuito_compuertas.py. Los 8 canales (0 a 7)
+   operan de forma independiente, respetan la exclusion mutua estricta,
+   consultan su stock individual y activan su respectivo actuador.
+
+6. ¿Existe una propuesta funcional de protoboard digital?
+   SI. Se documento en la Seccion 14 del borrador academico, especificando la
+   distribucion física de circuitos integrados TTL de compuertas (74HCT04,
+   74HCT08, 74HCT32, 74HCT02, 74HCT74/175 y ULN2803) sobre cuatro regletas
+   de protoboard de 830 puntos interconectadas con mapa de cableado.
+
+7. ¿Existe simulacion real en Proteus?
+   NO EN ESTE ENTORNO LOCAL. El sistema operativo es Linux x86_64 sin Proteus
+   ni Wine instalados (auditado con scripts/detectar_proteus.py). Se entrega la
+   guia paso a paso para abrir y simular el circuito en una estacion Windows.
+
+8. ¿Cuales pruebas se ejecutaron y cuales faltan?
+   - Ejecutadas y aprobadas (39 pruebas en total, 100% exito en 1,30 s):
+     * 15 pruebas de la arquitectura de compuertas puras (1 de primitivas +
+       14 del pliego docente de la Seccion 8 en tests/test_circuito_compuertas.py).
+     * 4 pruebas del modelo abstracto de referencia.
+     * 13 pruebas de logica combinacional y secuencial MSI previa.
+     * 7 pruebas del simulador de netlist con estres determinista de 2.048 flancos.
+   - Faltan en entorno real:
+     * Simulacion grafica interactiva en Proteus ISIS bajo Windows.
+     * Mediciones con instrumentos reales en maqueta fisica armada.
+
+9. ¿Esta terminado el triptico?
+   CONGELADO EN FASE D. No se realizo todavia la version editorial definitiva
+   por mandato expreso de la adenda rectora hasta recibir la aprobacion del
+   contenido academico.
+
+10. ¿Esta documentada la maqueta?
+    SI. Documentada exhaustivamente en reports/VIABILIDAD_PROTOTIPO_DOMESTICO.md
+    con plano frontal acotado (60x50x25 cm), vista lateral de tolva por
+    gravedad de 35 grados, despiece de carton corrugado, lista de materiales
+    domesticos y evaluacion honesta de viabilidad de actuadores.
+
+11. ¿Existe un prototipo fisico realmente operativo?
+    NO. Postergado expresamente por el usuario para la evaluacion final tras
+    aprobar las fases teoricas y digitales.
+
+12. ¿Esta producido el video?
+    NO. Reservado para despues de aprobar el contenido. Se preparo la escaleta
+    tecnica y el guion pedagogico de 5 minutos en reports/MANIFIESTO_DE_ENTREGA.md.
+
+13. ¿Estan preparados los materiales para la defensa?
+    SI. Se preparo un banco de 20 preguntas y respuestas criticas de Diseno
+    Logico I para el foro-chat en reports/MANIFIESTO_DE_ENTREGA.md.
+
+14. ¿El documento academico demuestra efectivamente los contenidos de Diseno Logico?
+    SI. El borrador en docs/BORRADOR_ACADEMICO_DISENO_LOGICO.md contiene 20
+    capitulos con deduccion matematica de compuertas, tablas de verdad, mapas K,
+    diagramas y normas APA 7, sin contenido comercial ni menciones de IA.
+
+15. ¿El expediente contiene todos los archivos reproducibles?
+    SI. Todos los scripts de simulacion, generadores de tablas CSV y suites de
+    pruebas se ejecutan de forma automatica y reproducible en la terminal.
+
+16. ¿Que requisitos permanecen pendientes?
+    - REQ-03: Archivo nativo .DSN y capturas interactivas de Proteus.
+    - REQ-05: Construccion fisica efectiva del prototipo (evaluacion final).
+    - REQ-06: Triptico definitivo en PDF/HTML (Fase D).
+    - REQ-07: Grabacion y edicion del video explicativo (Fase E).
+
+================================================================================
+3. RESULTADOS DE LA BATERIA DE PRUEBAS FUNCIONALES (14 CASOS OBLIGATORIOS)
+================================================================================
+
+Se ejecuto la suite formal con pytest sobre scripts/circuito_compuertas.py:
+
+CASO 01: Ocho selecciones independientes
+- Entradas: Pulsar B0..B7 de forma individual (S_i = 1, resto 0).
+- Esperado: Codigo binario exacto (A2,A1,A0) = i; GS = 1.
+- Observado: Canales 0 al 7 generan 000 a 111 de forma unívoca; GS = 1.
+- Estado: APROBADO.
+
+CASO 02: Ausencia de seleccion
+- Entradas: Ningun boton pulsado (S0..S7 = 0).
+- Esperado: GS = 0; ninguna salida activa.
+- Observado: GS = 0; canal ganador -1; salidas DEMUX en 0.
+- Estado: APROBADO.
+
+CASO 03: Seleccion simultanea de botones
+- Entradas: Pulsar B1 y B5 a la vez; pulsar todos los botones B0..B7.
+- Esperado: Prevalece deterministamente el canal de mayor indice.
+- Observado: B1+B5 produce canal 5; todos pulsados produce canal 7.
+- Estado: APROBADO.
+
+CASO 04: Correspondencia del codigo binario
+- Entradas: Barrido de canales 0 al 7.
+- Esperado: Bits (A2,A1,A0) coinciden con la tabla binaria natural.
+- Observado: 000, 001, 010, 011, 100, 101, 110, 111 verificados bit a bit.
+- Estado: APROBADO.
+
+CASO 05: Multiplexacion correcta de existencia
+- Entradas: Direccion (A2,A1,A0) con patron de stock arbitrario en D0..D7.
+- Esperado: Salida Y_mux refleja exactamente el bit de stock D_i.
+- Observado: Y_mux = D_i para los 8 canales; Y_mux = 0 si Enable = 0.
+- Estado: APROBADO.
+
+CASO 06: Demultiplexacion correcta
+- Entradas: DATA_IN = 1 direccionado a canal i mediante (A2,A1,A0).
+- Esperado: Salida OUT_i = 1; las restantes 7 salidas en 0.
+- Observado: Conmutacion exclusiva hacia la linea direccionada.
+- Estado: APROBADO.
+
+CASO 07: Decodificacion de los ocho canales
+- Entradas: Direccion (A2,A1,A0) con Enable = 1.
+- Esperado: Minitermino m_i = 1; ortogonalidad estricta (suma de salidas = 1).
+- Observado: Exactamente 1 salida activa para cada combinacion de entrada.
+- Estado: APROBADO.
+
+CASO 08: Ausencia de credito
+- Entradas: Boton presionado con stock disponible pero sin moneda (MON = 0).
+- Esperado: AUTORIZACION = 0; Q_despacho = 0; salidas de motor en 0.
+- Observado: Transaccion bloqueada; ningun actuador activado.
+- Estado: APROBADO.
+
+CASO 09: Credito autorizado
+- Entradas: Moneda introducida (MON = 1) y seleccion con stock disponible.
+- Esperado: AUTORIZACION = 1; Q_despacho = 1; salida de canal activa.
+- Observado: Se activa despacho y enciende la salida del canal elegido.
+- Estado: APROBADO.
+
+CASO 10: Producto disponible y producto agotado
+- Entradas: Con credito activo, seleccionar canal con D_i=0 y luego con D_j=1.
+- Esperado: D_i=0 bloquea despacho y retiene credito; D_j=1 autoriza despacho.
+- Observado: Canal agotado no arranca motor; canal disponible si arranca.
+- Estado: APROBADO.
+
+CASO 11: Activacion exclusiva de salida
+- Entradas: Evaluacion de los 8 canales en fase de despacho.
+- Esperado: Exactamente una unica salida activa a la vez (sum(OUT) == 1).
+- Observado: Exclusion mutua estricta verificada en los 8 canales.
+- Estado: APROBADO.
+
+CASO 12: Bloqueo de despachos adicionales (Credito unico)
+- Entradas: Despacho concluido con sensor FIN = 1; pulsar otro boton.
+- Esperado: Credito consumido a 0; segundo intento bloqueado sin nueva moneda.
+- Observado: No permite segunda entrega sin introducir otra moneda.
+- Estado: APROBADO.
+
+CASO 13: Reinicio del sistema (RESET maestro)
+- Entradas: Senal RESET = 1 activada durante cualquier fase de operacion.
+- Esperado: Borrado asincrono inmediato de credito, despacho y direccion.
+- Observado: Todas las variables y salidas vuelven a reposo instantaneamente.
+- Estado: APROBADO.
+
+CASO 14: Integracion funcional completa
+- Entradas: Reposo -> Moneda sostenida -> Seleccion -> Cambio de boton
+            durante la marcha del motor -> Sensor FIN -> Rearme.
+- Esperado: Direccion capturada inmutable durante la marcha; ciclo cerrado.
+- Observado: El motor del canal seleccionado permanece activo aunque el usuario
+             suelte el boton o presione otro; FIN apaga y rearma el sistema.
+- Estado: APROBADO.
+
+================================================================================
+4. INVENTARIO COMPLETO Y RUTAS DE ARCHIVOS ENTREGADOS
+================================================================================
+
+Directorio raiz del proyecto:
+/home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c
+
+A. DOCUMENTO ACADEMICO PRINCIPAL (BORRADOR DE VALIDACION):
+--------------------------------------------------------------------------------
+1. docs/BORRADOR_ACADEMICO_DISENO_LOGICO.md
+   Ruta absoluta:
+   /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/docs/BORRADOR_ACADEMICO_DISENO_LOGICO.md
+   Descripcion:
+   Memoria academica completa de 20 capitulos para la catedra Diseno Logico I,
+   con deducciones booleanas, compuertas primitivas, tablas de verdad, mapas K,
+   especificacion de protoboard digital, guia Proteus y normas APA 7.
+
+B. NUCLEO DE SIMULACION Y PRUEBAS LOGICAS:
+--------------------------------------------------------------------------------
+2. scripts/circuito_compuertas.py
+   Ruta absoluta:
+   /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/scripts/circuito_compuertas.py
+   Descripcion:
+   Modelo digital funcional a nivel de compuertas logicas (AND, OR, NOT, NAND, NOR)
+   que implementa el Codificador 8:3, Multiplexor 8:1, Decodificador 3:8,
+   Demultiplexor 1:8, Latches SR de credito y despacho, y registro de retencion.
+
+3. scripts/generar_tablas_compuertas.py
+   Ruta absoluta:
+   /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/scripts/generar_tablas_compuertas.py
+   Descripcion:
+   Generador automatico que exporta las tablas de verdad verificadas a archivos CSV.
+
+4. tests/test_circuito_compuertas.py
+   Ruta absoluta:
+   /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/tests/test_circuito_compuertas.py
+   Descripcion:
+   Suite de pruebas automatizadas con pytest que valida los 14 casos del pliego
+   docente con 100% de aserciones aprobadas.
+
+C. TABLAS DE VERDAD EXHAUSTIVAS (FORMATO CSV):
+--------------------------------------------------------------------------------
+5. tests/tablas/tabla_codificador_compuertas.csv
+   Ruta: /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/tests/tablas/tabla_codificador_compuertas.csv
+6. tests/tablas/tabla_multiplexor_compuertas.csv
+   Ruta: /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/tests/tablas/tabla_multiplexor_compuertas.csv
+7. tests/tablas/tabla_decodificador_compuertas.csv
+   Ruta: /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/tests/tablas/tabla_decodificador_compuertas.csv
+8. tests/tablas/tabla_demultiplexor_compuertas.csv
+   Ruta: /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/tests/tablas/tabla_demultiplexor_compuertas.csv
+9. tests/tablas/tabla_integracion_compuertas.csv
+   Ruta: /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/tests/tablas/tabla_integracion_compuertas.csv
+
+D. INFORMES Y MATRICES DE AUDITORIA (CARPETA reports/):
+--------------------------------------------------------------------------------
+10. reports/PLIEGO_ACTUALIZADO_MATRIZ.csv
+    Ruta: /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/reports/PLIEGO_ACTUALIZADO_MATRIZ.csv
+    Descripcion: Matriz de auditoria de los 12 requisitos del pliego docente.
+
+11. reports/MATRIZ_PLIEGO_CONTENIDO_EVIDENCIA.csv
+    Ruta: /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/reports/MATRIZ_PLIEGO_CONTENIDO_EVIDENCIA.csv
+    Descripcion: Mapeo de correspondencia: Que explica -> Que requisito satisface
+    -> Que aprendizaje demuestra -> Que evidencia la respalda.
+
+12. reports/VALIDACION_ACADEMICA_DEL_CONTENIDO.md
+    Ruta: /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/reports/VALIDACION_ACADEMICA_DEL_CONTENIDO.md
+    Descripcion: Dictamen capitulo por capitulo para el visto bueno del usuario.
+
+13. reports/PRUEBAS_DEL_CIRCUITO.md
+    Ruta: /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/reports/PRUEBAS_DEL_CIRCUITO.md
+    Descripcion: Reporte de las 14 pruebas obligatorias del pliego y logs pytest.
+
+14. reports/PRUEBAS_FUNCIONALES.md
+    Ruta: /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/reports/PRUEBAS_FUNCIONALES.md
+    Descripcion: Comparacion tecnica entre la arquitectura canonica de compuertas
+    y la arquitectura MSI comercial previa.
+
+15. reports/VIABILIDAD_PROTOTIPO_DOMESTICO.md
+    Ruta: /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/reports/VIABILIDAD_PROTOTIPO_DOMESTICO.md
+    Descripcion: Anteproyecto constructivo domestico con planos, tolva de gravedad
+    y evaluacion honesta de materiales reciclables y actuadores.
+
+16. reports/OBSERVACIONES_PENDIENTES.md
+    Ruta: /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/reports/OBSERVACIONES_PENDIENTES.md
+    Descripcion: Declaracion de limitaciones del entorno (Proteus) y tareas
+    pendientes para la fase de cierre.
+
+17. reports/ESTADO_RESCATE_FINAL.md
+    Ruta: /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/reports/ESTADO_RESCATE_FINAL.md
+    Descripcion: Respuestas tecnicas expresas a los 16 criterios de aceptacion.
+
+18. reports/MANIFIESTO_DE_ENTREGA.md
+    Ruta: /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/reports/MANIFIESTO_DE_ENTREGA.md
+    Descripcion: Inventario, escaleta de video y banco de 20 preguntas y respuestas
+    para la defensa en foro-chat.
+
+19. reports/INFORME_AUDITORIA_FASES_A_B_C.txt (EL PRESENTE ARCHIVO)
+    Ruta: /home/bitcoinpapa/projects/uvm-diseno-logico-dispensadora-2026c/reports/INFORME_AUDITORIA_FASES_A_B_C.txt
+    Descripcion: Version en texto plano para auditoria rapida de la entrega.
+
+================================================================================
+5. COMANDOS PARA AUDITORIA DIRECTA EN TERMINAL
+================================================================================
+
+Para verificar de forma autonoma que todo el codigo y las pruebas funcionan:
+
+1. Ejecutar las 15 pruebas de compuertas:
+   pytest -v tests/test_circuito_compuertas.py
+
+2. Ejecutar la totalidad de pruebas del repositorio (39 pruebas):
+   pytest -v
+
+3. Regenerar las tablas de verdad en CSV:
+   python3 scripts/generar_tablas_compuertas.py
+
+4. Verificar la ausencia de Proteus en el sistema:
+   python3 scripts/detectar_proteus.py
+
+================================================================================
+FIN DEL INFORME DE AUDITORIA — FASES A, B Y C
+================================================================================
