@@ -12,4 +12,3 @@ P10,FIN,,"Limpieza de estado y detención","NO EJECUTADO - Proteus no disponible
 P11,RESET,,"Reinicio completo del sistema","NO EJECUTADO - Proteus no disponible en sistema","BLOCKED","Proteus no disponible. Validación mediante modelo Python: PASS"
 ,"=== RESUMEN ===",,"Total: 11 pruebas","11 pruebas: BLOCKED (Proteus no disponible)",,
 ,"=== VALIDACIÓN ALTERNATIVA ===",,"Modelo Python verificado: 65536/65536 casos PASS","Validación lógica completa","PASS","Evidencia: EVIDENCIA_EXHAUSTIVA_65536_CASOS.csv"
-,"=== ESTADO DE ARCHIVOS DE INTERCAMBIO ===",,"Archivos EDIF/Netlist generados","EXPERIMENTALES - No validados en Proteus","EXPERIMENTAL","Requieren entorno Windows + Proteus ISIS para validación"

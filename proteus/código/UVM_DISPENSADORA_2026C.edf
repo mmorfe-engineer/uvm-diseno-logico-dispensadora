@@ -4,14 +4,11 @@
   (keywordMap (keywordLevel 0))
   (status
     (written
-      (timeStamp 2026-12-02 01:24:08)
-      (program "UVM-EDIF-Converter-Corregido" (version "2.0"))
+      (timeStamp 2026-12-02 05:03:37)
+      (program "UVM-EDIF-Converter" (version "1.0"))
     )
   )
-  (comment "Dispensadora UVM - 155 Compuertas - 41 CI - 6 Biestables")
-  (comment "Distribucion canonica: 27x74HCT08, 7x74HCT32, 4x74HCT04, 3x74HCT74")
-  (comment "Modelo logico validado: 65536/65536 casos PASS")
-
+  (comment "Netlist de compuertas elementales con entradas, conexiones, salidas y estado síncrono ideal - UVM-ABC-CORREGIDO-2026C")
   (library WORK
     (cell UVM_DISPENSADORA
       (cellType PCB)
@@ -99,774 +96,923 @@
           (port DEMUX7 (direction OUT))
           (port SALIDA7 (direction OUT))
           (port DATA_EN (direction OUT))
-          (port CLK (direction IN))
-          (port VCC (direction IN))
-          (port GND (direction IN))
         )
         (contents
-          (instance U001
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U002
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U003
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U004
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U005
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U006
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U007
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U008
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U009
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U010
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U011
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U012
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U013
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U014
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U015
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U016
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U017
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U018
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U019
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U020
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U021
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U022
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U023
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U024
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U025
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U026
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U027
-            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
-            (property partNumber (string "74HCT08"))
-            (property value (string "74HCT08"))
-          )
-          (instance U028
+          (instance g001
             (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
-            (property partNumber (string "74HCT32"))
-            (property value (string "74HCT32"))
+            (portRef A1 (instanceRef S6))
+            (portRef A2 (instanceRef S7))
+            (portRef Y (instanceRef g001))
           )
-          (instance U029
+          (instance g002
             (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
-            (property partNumber (string "74HCT32"))
-            (property value (string "74HCT32"))
+            (portRef A1 (instanceRef S5))
+            (portRef A2 (instanceRef g001))
+            (portRef Y (instanceRef g002))
           )
-          (instance U030
+          (instance g003
             (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
-            (property partNumber (string "74HCT32"))
-            (property value (string "74HCT32"))
+            (portRef A1 (instanceRef S4))
+            (portRef A2 (instanceRef g002))
+            (portRef Y (instanceRef g003))
           )
-          (instance U031
+          (instance g004
             (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
-            (property partNumber (string "74HCT32"))
-            (property value (string "74HCT32"))
+            (portRef A1 (instanceRef S3))
+            (portRef A2 (instanceRef g003))
+            (portRef Y (instanceRef g004))
           )
-          (instance U032
+          (instance g005
             (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
-            (property partNumber (string "74HCT32"))
-            (property value (string "74HCT32"))
+            (portRef A1 (instanceRef S2))
+            (portRef A2 (instanceRef g004))
+            (portRef Y (instanceRef g005))
           )
-          (instance U033
+          (instance g006
             (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
-            (property partNumber (string "74HCT32"))
-            (property value (string "74HCT32"))
+            (portRef A1 (instanceRef S1))
+            (portRef A2 (instanceRef g005))
+            (portRef Y (instanceRef g006))
           )
-          (instance U034
-            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
-            (property partNumber (string "74HCT32"))
-            (property value (string "74HCT32"))
-          )
-          (instance U035
+          (instance g007
             (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
-            (property partNumber (string "74HCT04"))
-            (property value (string "74HCT04"))
+            (portRef A1 (instanceRef g006))
+            (portRef Y (instanceRef g007))
           )
-          (instance U036
+          (instance g008
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef S0))
+            (portRef A2 (instanceRef g007))
+            (portRef Y (instanceRef g008))
+          )
+          (instance g009
             (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
-            (property partNumber (string "74HCT04"))
-            (property value (string "74HCT04"))
+            (portRef A1 (instanceRef g005))
+            (portRef Y (instanceRef g009))
           )
-          (instance U037
+          (instance g010
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef S1))
+            (portRef A2 (instanceRef g009))
+            (portRef Y (instanceRef g010))
+          )
+          (instance g011
             (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
-            (property partNumber (string "74HCT04"))
-            (property value (string "74HCT04"))
+            (portRef A1 (instanceRef g004))
+            (portRef Y (instanceRef g011))
           )
-          (instance U038
+          (instance g012
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef S2))
+            (portRef A2 (instanceRef g011))
+            (portRef Y (instanceRef g012))
+          )
+          (instance g013
             (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
-            (property partNumber (string "74HCT04"))
-            (property value (string "74HCT04"))
-          )
-          (instance U039
-            (viewRef SYMBOL (cellRef 74HCT74 (libraryRef TTL)))
-            (property partNumber (string "74HCT74"))
-            (property value (string "74HCT74"))
-          )
-          (instance U040
-            (viewRef SYMBOL (cellRef 74HCT74 (libraryRef TTL)))
-            (property partNumber (string "74HCT74"))
-            (property value (string "74HCT74"))
-          )
-          (instance U041
-            (viewRef SYMBOL (cellRef 74HCT74 (libraryRef TTL)))
-            (property partNumber (string "74HCT74"))
-            (property value (string "74HCT74"))
-          )
-
-          ;; ============================================
-          ;; DECLARACIÓN DE REDES
-          ;; ============================================
-
-          (net CLK_NET
-            (joined
-              (portRef CLK (direction IN))
-              (portRef CLK (instanceRef U039))
-              (portRef CLK (instanceRef U039))
-              (portRef CLK (instanceRef U040))
-              (portRef CLK (instanceRef U040))
-              (portRef CLK (instanceRef U041))
-              (portRef CLK (instanceRef U041))
-            )
-          )
-          (net VCC_NET
-            (joined
-              (portRef VCC (direction IN))
-              (portRef VCC (instanceRef U001))
-              (portRef VCC (instanceRef U002))
-              (portRef VCC (instanceRef U003))
-              (portRef VCC (instanceRef U004))
-              (portRef VCC (instanceRef U005))
-              (portRef VCC (instanceRef U006))
-              (portRef VCC (instanceRef U007))
-              (portRef VCC (instanceRef U008))
-              (portRef VCC (instanceRef U009))
-              (portRef VCC (instanceRef U010))
-              (portRef VCC (instanceRef U011))
-              (portRef VCC (instanceRef U012))
-              (portRef VCC (instanceRef U013))
-              (portRef VCC (instanceRef U014))
-              (portRef VCC (instanceRef U015))
-              (portRef VCC (instanceRef U016))
-              (portRef VCC (instanceRef U017))
-              (portRef VCC (instanceRef U018))
-              (portRef VCC (instanceRef U019))
-              (portRef VCC (instanceRef U020))
-              (portRef VCC (instanceRef U021))
-              (portRef VCC (instanceRef U022))
-              (portRef VCC (instanceRef U023))
-              (portRef VCC (instanceRef U024))
-              (portRef VCC (instanceRef U025))
-              (portRef VCC (instanceRef U026))
-              (portRef VCC (instanceRef U027))
-              (portRef VCC (instanceRef U028))
-              (portRef VCC (instanceRef U029))
-              (portRef VCC (instanceRef U030))
-              (portRef VCC (instanceRef U031))
-              (portRef VCC (instanceRef U032))
-              (portRef VCC (instanceRef U033))
-              (portRef VCC (instanceRef U034))
-              (portRef VCC (instanceRef U035))
-              (portRef VCC (instanceRef U036))
-              (portRef VCC (instanceRef U037))
-              (portRef VCC (instanceRef U038))
-              (portRef VCC (instanceRef U039))
-              (portRef VCC (instanceRef U040))
-              (portRef VCC (instanceRef U041))
-            )
-          )
-          (net GND_NET
-            (joined
-              (portRef GND (direction IN))
-              (portRef GND (instanceRef U001))
-              (portRef GND (instanceRef U002))
-              (portRef GND (instanceRef U003))
-              (portRef GND (instanceRef U004))
-              (portRef GND (instanceRef U005))
-              (portRef GND (instanceRef U006))
-              (portRef GND (instanceRef U007))
-              (portRef GND (instanceRef U008))
-              (portRef GND (instanceRef U009))
-              (portRef GND (instanceRef U010))
-              (portRef GND (instanceRef U011))
-              (portRef GND (instanceRef U012))
-              (portRef GND (instanceRef U013))
-              (portRef GND (instanceRef U014))
-              (portRef GND (instanceRef U015))
-              (portRef GND (instanceRef U016))
-              (portRef GND (instanceRef U017))
-              (portRef GND (instanceRef U018))
-              (portRef GND (instanceRef U019))
-              (portRef GND (instanceRef U020))
-              (portRef GND (instanceRef U021))
-              (portRef GND (instanceRef U022))
-              (portRef GND (instanceRef U023))
-              (portRef GND (instanceRef U024))
-              (portRef GND (instanceRef U025))
-              (portRef GND (instanceRef U026))
-              (portRef GND (instanceRef U027))
-              (portRef GND (instanceRef U028))
-              (portRef GND (instanceRef U029))
-              (portRef GND (instanceRef U030))
-              (portRef GND (instanceRef U031))
-              (portRef GND (instanceRef U032))
-              (portRef GND (instanceRef U033))
-              (portRef GND (instanceRef U034))
-              (portRef GND (instanceRef U035))
-              (portRef GND (instanceRef U036))
-              (portRef GND (instanceRef U037))
-              (portRef GND (instanceRef U038))
-              (portRef GND (instanceRef U039))
-              (portRef GND (instanceRef U040))
-              (portRef GND (instanceRef U041))
-            )
-          )
-          (net NET_S0
-            (joined
-              (portRef S0 (direction IN))
-            )
-          )
-          (net NET_S1
-            (joined
-              (portRef S1 (direction IN))
-            )
-          )
-          (net NET_S2
-            (joined
-              (portRef S2 (direction IN))
-            )
-          )
-          (net NET_S3
-            (joined
-              (portRef S3 (direction IN))
-            )
-          )
-          (net NET_S4
-            (joined
-              (portRef S4 (direction IN))
-            )
-          )
-          (net NET_S5
-            (joined
-              (portRef S5 (direction IN))
-            )
-          )
-          (net NET_S6
-            (joined
-              (portRef S6 (direction IN))
-            )
-          )
-          (net NET_S7
-            (joined
-              (portRef S7 (direction IN))
-            )
-          )
-          (net NET_D0
-            (joined
-              (portRef D0 (direction IN))
-            )
-          )
-          (net NET_D1
-            (joined
-              (portRef D1 (direction IN))
-            )
-          )
-          (net NET_D2
-            (joined
-              (portRef D2 (direction IN))
-            )
-          )
-          (net NET_D3
-            (joined
-              (portRef D3 (direction IN))
-            )
-          )
-          (net NET_D4
-            (joined
-              (portRef D4 (direction IN))
-            )
-          )
-          (net NET_D5
-            (joined
-              (portRef D5 (direction IN))
-            )
-          )
-          (net NET_D6
-            (joined
-              (portRef D6 (direction IN))
-            )
-          )
-          (net NET_D7
-            (joined
-              (portRef D7 (direction IN))
-            )
-          )
-          (net NET_CRED
-            (joined
-              (portRef CRED (direction IN))
-            )
-          )
-          (net NET_RUN
-            (joined
-              (portRef RUN (direction IN))
-            )
-          )
-          (net NET_FIN
-            (joined
-              (portRef FIN (direction IN))
-            )
-          )
-          (net NET_RESET
-            (joined
-              (portRef RESET (direction IN))
-            )
-          )
-          (net NET_MON
-            (joined
-              (portRef MON (direction IN))
-            )
-          )
-          (net NET_MON_ANT
-            (joined
-              (portRef MON_ANT (direction IN))
-            )
-          )
-          (net NET_R0
-            (joined
-              (portRef R0 (direction IN))
-            )
-          )
-          (net NET_R1
-            (joined
-              (portRef R1 (direction IN))
-            )
-          )
-          (net NET_R2
-            (joined
-              (portRef R2 (direction IN))
-            )
-          )
-          (net NET_DATA
-            (joined
-              (portRef DATA (direction IN))
-            )
-          )
-          (net NET_GS
-            (joined
-              (portRef GS (direction OUT))
-            )
-          )
-          (net NET_A2
-            (joined
-              (portRef A2 (direction OUT))
-            )
-          )
-          (net NET_A1
-            (joined
-              (portRef A1 (direction OUT))
-            )
-          )
-          (net NET_A0
-            (joined
-              (portRef A0 (direction OUT))
-            )
-          )
-          (net NET_P0
-            (joined
-              (portRef P0 (direction OUT))
-            )
-          )
-          (net NET_P1
-            (joined
-              (portRef P1 (direction OUT))
-            )
-          )
-          (net NET_P2
-            (joined
-              (portRef P2 (direction OUT))
-            )
-          )
-          (net NET_P3
-            (joined
-              (portRef P3 (direction OUT))
-            )
-          )
-          (net NET_P4
-            (joined
-              (portRef P4 (direction OUT))
-            )
-          )
-          (net NET_P5
-            (joined
-              (portRef P5 (direction OUT))
-            )
-          )
-          (net NET_P6
-            (joined
-              (portRef P6 (direction OUT))
-            )
-          )
-          (net NET_P7
-            (joined
-              (portRef P7 (direction OUT))
-            )
-          )
-          (net NET_M0
-            (joined
-              (portRef M0 (direction OUT))
-            )
-          )
-          (net NET_M1
-            (joined
-              (portRef M1 (direction OUT))
-            )
-          )
-          (net NET_M2
-            (joined
-              (portRef M2 (direction OUT))
-            )
-          )
-          (net NET_M3
-            (joined
-              (portRef M3 (direction OUT))
-            )
-          )
-          (net NET_M4
-            (joined
-              (portRef M4 (direction OUT))
-            )
-          )
-          (net NET_M5
-            (joined
-              (portRef M5 (direction OUT))
-            )
-          )
-          (net NET_M6
-            (joined
-              (portRef M6 (direction OUT))
-            )
-          )
-          (net NET_M7
-            (joined
-              (portRef M7 (direction OUT))
-            )
-          )
-          (net NET_DISP_SEL
-            (joined
-              (portRef DISP_SEL (direction OUT))
-            )
-          )
-          (net NET_DEC0
-            (joined
-              (portRef DEC0 (direction OUT))
-            )
-          )
-          (net NET_DEC1
-            (joined
-              (portRef DEC1 (direction OUT))
-            )
-          )
-          (net NET_DEC2
-            (joined
-              (portRef DEC2 (direction OUT))
-            )
-          )
-          (net NET_DEC3
-            (joined
-              (portRef DEC3 (direction OUT))
-            )
-          )
-          (net NET_DEC4
-            (joined
-              (portRef DEC4 (direction OUT))
-            )
-          )
-          (net NET_DEC5
-            (joined
-              (portRef DEC5 (direction OUT))
-            )
-          )
-          (net NET_DEC6
-            (joined
-              (portRef DEC6 (direction OUT))
-            )
-          )
-          (net NET_DEC7
-            (joined
-              (portRef DEC7 (direction OUT))
-            )
-          )
-          (net NET_AUTORIZACION
-            (joined
-              (portRef AUTORIZACION (direction OUT))
-            )
-          )
-          (net NET_MONEDA_FLANCO
-            (joined
-              (portRef MONEDA_FLANCO (direction OUT))
-            )
-          )
-          (net NET_SET_CRED_SEGURO
-            (joined
-              (portRef SET_CRED_SEGURO (direction OUT))
-            )
-          )
-          (net NET_CRED_SIG
-            (joined
-              (portRef CRED_SIG (direction OUT))
-            )
-          )
-          (net NET_RUN_SIG
-            (joined
-              (portRef RUN_SIG (direction OUT))
-            )
-          )
-          (net NET_MON_ANT_SIG
-            (joined
-              (portRef MON_ANT_SIG (direction OUT))
-            )
-          )
-          (net NET_R0_SIG
-            (joined
-              (portRef R0_SIG (direction OUT))
-            )
-          )
-          (net NET_R1_SIG
-            (joined
-              (portRef R1_SIG (direction OUT))
-            )
-          )
-          (net NET_R2_SIG
-            (joined
-              (portRef R2_SIG (direction OUT))
-            )
-          )
-          (net NET_DEMUX0
-            (joined
-              (portRef DEMUX0 (direction OUT))
-            )
-          )
-          (net NET_SALIDA0
-            (joined
-              (portRef SALIDA0 (direction OUT))
-            )
-          )
-          (net NET_DEMUX1
-            (joined
-              (portRef DEMUX1 (direction OUT))
-            )
-          )
-          (net NET_SALIDA1
-            (joined
-              (portRef SALIDA1 (direction OUT))
-            )
-          )
-          (net NET_DEMUX2
-            (joined
-              (portRef DEMUX2 (direction OUT))
-            )
-          )
-          (net NET_SALIDA2
-            (joined
-              (portRef SALIDA2 (direction OUT))
-            )
-          )
-          (net NET_DEMUX3
-            (joined
-              (portRef DEMUX3 (direction OUT))
-            )
-          )
-          (net NET_SALIDA3
-            (joined
-              (portRef SALIDA3 (direction OUT))
-            )
-          )
-          (net NET_DEMUX4
-            (joined
-              (portRef DEMUX4 (direction OUT))
-            )
-          )
-          (net NET_SALIDA4
-            (joined
-              (portRef SALIDA4 (direction OUT))
-            )
-          )
-          (net NET_DEMUX5
-            (joined
-              (portRef DEMUX5 (direction OUT))
-            )
-          )
-          (net NET_SALIDA5
-            (joined
-              (portRef SALIDA5 (direction OUT))
-            )
-          )
-          (net NET_DEMUX6
-            (joined
-              (portRef DEMUX6 (direction OUT))
-            )
-          )
-          (net NET_SALIDA6
-            (joined
-              (portRef SALIDA6 (direction OUT))
-            )
-          )
-          (net NET_DEMUX7
-            (joined
-              (portRef DEMUX7 (direction OUT))
-            )
-          )
-          (net NET_SALIDA7
-            (joined
-              (portRef SALIDA7 (direction OUT))
-            )
-          )
-          (net NET_DATA_EN
-            (joined
-              (portRef DATA_EN (direction OUT))
-            )
-          )
-
-          ;; Redes de estado (biestables)
-
-          (net NET_CRED_SIG
-            (joined
-              (portRef CRED_SIG (direction OUT))
-            )
-          )
-          (net NET_RUN_SIG
-            (joined
-              (portRef RUN_SIG (direction OUT))
-            )
-          )
-          (net NET_R0_SIG
-            (joined
-              (portRef R0_SIG (direction OUT))
-            )
-          )
-          (net NET_R1_SIG
-            (joined
-              (portRef R1_SIG (direction OUT))
-            )
-          )
-          (net NET_R2_SIG
-            (joined
-              (portRef R2_SIG (direction OUT))
-            )
-          )
-          (net NET_MON_ANT_SIG
-            (joined
-              (portRef MON_ANT_SIG (direction OUT))
-            )
-          )
-
+            (portRef A1 (instanceRef g003))
+            (portRef Y (instanceRef g013))
+          )
+          (instance g014
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef S3))
+            (portRef A2 (instanceRef g013))
+            (portRef Y (instanceRef g014))
+          )
+          (instance g015
+            (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
+            (portRef A1 (instanceRef g002))
+            (portRef Y (instanceRef g015))
+          )
+          (instance g016
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef S4))
+            (portRef A2 (instanceRef g015))
+            (portRef Y (instanceRef g016))
+          )
+          (instance g017
+            (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
+            (portRef A1 (instanceRef g001))
+            (portRef Y (instanceRef g017))
+          )
+          (instance g018
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef S5))
+            (portRef A2 (instanceRef g017))
+            (portRef Y (instanceRef g018))
+          )
+          (instance g019
+            (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
+            (portRef A1 (instanceRef S7))
+            (portRef Y (instanceRef g019))
+          )
+          (instance g020
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef S6))
+            (portRef A2 (instanceRef g019))
+            (portRef Y (instanceRef g020))
+          )
+          (instance g021
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef S0))
+            (portRef A2 (instanceRef g006))
+            (portRef Y (instanceRef g021))
+          )
+          (instance g022
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g016))
+            (portRef A2 (instanceRef g018))
+            (portRef Y (instanceRef g022))
+          )
+          (instance g023
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g020))
+            (portRef A2 (instanceRef S7))
+            (portRef Y (instanceRef g023))
+          )
+          (instance g024
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g022))
+            (portRef A2 (instanceRef g023))
+            (portRef Y (instanceRef g024))
+          )
+          (instance g025
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g012))
+            (portRef A2 (instanceRef g014))
+            (portRef Y (instanceRef g025))
+          )
+          (instance g026
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g020))
+            (portRef A2 (instanceRef S7))
+            (portRef Y (instanceRef g026))
+          )
+          (instance g027
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g025))
+            (portRef A2 (instanceRef g026))
+            (portRef Y (instanceRef g027))
+          )
+          (instance g028
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g010))
+            (portRef A2 (instanceRef g014))
+            (portRef Y (instanceRef g028))
+          )
+          (instance g029
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g018))
+            (portRef A2 (instanceRef S7))
+            (portRef Y (instanceRef g029))
+          )
+          (instance g030
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g028))
+            (portRef A2 (instanceRef g029))
+            (portRef Y (instanceRef g030))
+          )
+          (instance g031
+            (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
+            (portRef A1 (instanceRef g030))
+            (portRef Y (instanceRef g031))
+          )
+          (instance g032
+            (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
+            (portRef A1 (instanceRef g027))
+            (portRef Y (instanceRef g032))
+          )
+          (instance g033
+            (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
+            (portRef A1 (instanceRef g024))
+            (portRef Y (instanceRef g033))
+          )
+          (instance g034
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g031))
+            (portRef A2 (instanceRef g032))
+            (portRef Y (instanceRef g034))
+          )
+          (instance g035
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g034))
+            (portRef A2 (instanceRef g033))
+            (portRef Y (instanceRef g035))
+          )
+          (instance g036
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g030))
+            (portRef A2 (instanceRef g032))
+            (portRef Y (instanceRef g036))
+          )
+          (instance g037
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g036))
+            (portRef A2 (instanceRef g033))
+            (portRef Y (instanceRef g037))
+          )
+          (instance g038
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g031))
+            (portRef A2 (instanceRef g027))
+            (portRef Y (instanceRef g038))
+          )
+          (instance g039
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g038))
+            (portRef A2 (instanceRef g033))
+            (portRef Y (instanceRef g039))
+          )
+          (instance g040
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g030))
+            (portRef A2 (instanceRef g027))
+            (portRef Y (instanceRef g040))
+          )
+          (instance g041
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g040))
+            (portRef A2 (instanceRef g033))
+            (portRef Y (instanceRef g041))
+          )
+          (instance g042
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g031))
+            (portRef A2 (instanceRef g032))
+            (portRef Y (instanceRef g042))
+          )
+          (instance g043
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g042))
+            (portRef A2 (instanceRef g024))
+            (portRef Y (instanceRef g043))
+          )
+          (instance g044
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g030))
+            (portRef A2 (instanceRef g032))
+            (portRef Y (instanceRef g044))
+          )
+          (instance g045
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g044))
+            (portRef A2 (instanceRef g024))
+            (portRef Y (instanceRef g045))
+          )
+          (instance g046
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g031))
+            (portRef A2 (instanceRef g027))
+            (portRef Y (instanceRef g046))
+          )
+          (instance g047
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g046))
+            (portRef A2 (instanceRef g024))
+            (portRef Y (instanceRef g047))
+          )
+          (instance g048
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g030))
+            (portRef A2 (instanceRef g027))
+            (portRef Y (instanceRef g048))
+          )
+          (instance g049
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g048))
+            (portRef A2 (instanceRef g024))
+            (portRef Y (instanceRef g049))
+          )
+          (instance g050
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef D0))
+            (portRef A2 (instanceRef g035))
+            (portRef Y (instanceRef g050))
+          )
+          (instance g051
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef D1))
+            (portRef A2 (instanceRef g037))
+            (portRef Y (instanceRef g051))
+          )
+          (instance g052
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef D2))
+            (portRef A2 (instanceRef g039))
+            (portRef Y (instanceRef g052))
+          )
+          (instance g053
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef D3))
+            (portRef A2 (instanceRef g041))
+            (portRef Y (instanceRef g053))
+          )
+          (instance g054
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef D4))
+            (portRef A2 (instanceRef g043))
+            (portRef Y (instanceRef g054))
+          )
+          (instance g055
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef D5))
+            (portRef A2 (instanceRef g045))
+            (portRef Y (instanceRef g055))
+          )
+          (instance g056
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef D6))
+            (portRef A2 (instanceRef g047))
+            (portRef Y (instanceRef g056))
+          )
+          (instance g057
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef D7))
+            (portRef A2 (instanceRef g049))
+            (portRef Y (instanceRef g057))
+          )
+          (instance g058
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g050))
+            (portRef A2 (instanceRef g051))
+            (portRef Y (instanceRef g058))
+          )
+          (instance g059
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g052))
+            (portRef A2 (instanceRef g053))
+            (portRef Y (instanceRef g059))
+          )
+          (instance g060
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g054))
+            (portRef A2 (instanceRef g055))
+            (portRef Y (instanceRef g060))
+          )
+          (instance g061
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g056))
+            (portRef A2 (instanceRef g057))
+            (portRef Y (instanceRef g061))
+          )
+          (instance g062
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g058))
+            (portRef A2 (instanceRef g059))
+            (portRef Y (instanceRef g062))
+          )
+          (instance g063
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g060))
+            (portRef A2 (instanceRef g061))
+            (portRef Y (instanceRef g063))
+          )
+          (instance g064
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g062))
+            (portRef A2 (instanceRef g063))
+            (portRef Y (instanceRef g064))
+          )
+          (instance g065
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g064))
+            (portRef A2 (instanceRef g021))
+            (portRef Y (instanceRef g065))
+          )
+          (instance g066
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g021))
+            (portRef A2 (instanceRef g035))
+            (portRef Y (instanceRef g066))
+          )
+          (instance g067
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g021))
+            (portRef A2 (instanceRef g037))
+            (portRef Y (instanceRef g067))
+          )
+          (instance g068
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g021))
+            (portRef A2 (instanceRef g039))
+            (portRef Y (instanceRef g068))
+          )
+          (instance g069
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g021))
+            (portRef A2 (instanceRef g041))
+            (portRef Y (instanceRef g069))
+          )
+          (instance g070
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g021))
+            (portRef A2 (instanceRef g043))
+            (portRef Y (instanceRef g070))
+          )
+          (instance g071
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g021))
+            (portRef A2 (instanceRef g045))
+            (portRef Y (instanceRef g071))
+          )
+          (instance g072
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g021))
+            (portRef A2 (instanceRef g047))
+            (portRef Y (instanceRef g072))
+          )
+          (instance g073
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g021))
+            (portRef A2 (instanceRef g049))
+            (portRef Y (instanceRef g073))
+          )
+          (instance g074
+            (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
+            (portRef A1 (instanceRef RUN))
+            (portRef Y (instanceRef g074))
+          )
+          (instance g075
+            (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
+            (portRef A1 (instanceRef FIN))
+            (portRef Y (instanceRef g075))
+          )
+          (instance g076
+            (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
+            (portRef A1 (instanceRef RESET))
+            (portRef Y (instanceRef g076))
+          )
+          (instance g077
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g075))
+            (portRef A2 (instanceRef g076))
+            (portRef Y (instanceRef g077))
+          )
+          (instance g078
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g074))
+            (portRef A2 (instanceRef g077))
+            (portRef Y (instanceRef g078))
+          )
+          (instance g079
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef CRED))
+            (portRef A2 (instanceRef g065))
+            (portRef Y (instanceRef g079))
+          )
+          (instance g080
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g079))
+            (portRef A2 (instanceRef g078))
+            (portRef Y (instanceRef g080))
+          )
+          (instance g081
+            (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
+            (portRef A1 (instanceRef MON_ANT))
+            (portRef Y (instanceRef g081))
+          )
+          (instance g082
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef MON))
+            (portRef A2 (instanceRef g081))
+            (portRef Y (instanceRef g082))
+          )
+          (instance g083
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g082))
+            (portRef A2 (instanceRef g078))
+            (portRef Y (instanceRef g083))
+          )
+          (instance g084
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef CRED))
+            (portRef A2 (instanceRef g083))
+            (portRef Y (instanceRef g084))
+          )
+          (instance g085
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g075))
+            (portRef A2 (instanceRef g076))
+            (portRef Y (instanceRef g085))
+          )
+          (instance g086
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g084))
+            (portRef A2 (instanceRef g085))
+            (portRef Y (instanceRef g086))
+          )
+          (instance g087
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef RUN))
+            (portRef A2 (instanceRef g080))
+            (portRef Y (instanceRef g087))
+          )
+          (instance g088
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g075))
+            (portRef A2 (instanceRef g076))
+            (portRef Y (instanceRef g088))
+          )
+          (instance g089
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g087))
+            (portRef A2 (instanceRef g088))
+            (portRef Y (instanceRef g089))
+          )
+          (instance g090
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g080))
+            (portRef A2 (instanceRef g030))
+            (portRef Y (instanceRef g090))
+          )
+          (instance g091
+            (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
+            (portRef A1 (instanceRef g080))
+            (portRef Y (instanceRef g091))
+          )
+          (instance g092
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g091))
+            (portRef A2 (instanceRef R0))
+            (portRef Y (instanceRef g092))
+          )
+          (instance g093
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g090))
+            (portRef A2 (instanceRef g092))
+            (portRef Y (instanceRef g093))
+          )
+          (instance g094
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g076))
+            (portRef A2 (instanceRef g093))
+            (portRef Y (instanceRef g094))
+          )
+          (instance g095
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g080))
+            (portRef A2 (instanceRef g027))
+            (portRef Y (instanceRef g095))
+          )
+          (instance g096
+            (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
+            (portRef A1 (instanceRef g080))
+            (portRef Y (instanceRef g096))
+          )
+          (instance g097
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g096))
+            (portRef A2 (instanceRef R1))
+            (portRef Y (instanceRef g097))
+          )
+          (instance g098
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g095))
+            (portRef A2 (instanceRef g097))
+            (portRef Y (instanceRef g098))
+          )
+          (instance g099
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g076))
+            (portRef A2 (instanceRef g098))
+            (portRef Y (instanceRef g099))
+          )
+          (instance g100
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g080))
+            (portRef A2 (instanceRef g024))
+            (portRef Y (instanceRef g100))
+          )
+          (instance g101
+            (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
+            (portRef A1 (instanceRef g080))
+            (portRef Y (instanceRef g101))
+          )
+          (instance g102
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g101))
+            (portRef A2 (instanceRef R2))
+            (portRef Y (instanceRef g102))
+          )
+          (instance g103
+            (viewRef SYMBOL (cellRef 74HCT32 (libraryRef TTL)))
+            (portRef A1 (instanceRef g100))
+            (portRef A2 (instanceRef g102))
+            (portRef Y (instanceRef g103))
+          )
+          (instance g104
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g076))
+            (portRef A2 (instanceRef g103))
+            (portRef Y (instanceRef g104))
+          )
+          (instance g105
+            (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
+            (portRef A1 (instanceRef R0))
+            (portRef Y (instanceRef g105))
+          )
+          (instance g106
+            (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
+            (portRef A1 (instanceRef R1))
+            (portRef Y (instanceRef g106))
+          )
+          (instance g107
+            (viewRef SYMBOL (cellRef 74HCT04 (libraryRef TTL)))
+            (portRef A1 (instanceRef R2))
+            (portRef Y (instanceRef g107))
+          )
+          (instance g108
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g105))
+            (portRef A2 (instanceRef g106))
+            (portRef Y (instanceRef g108))
+          )
+          (instance g109
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g108))
+            (portRef A2 (instanceRef g107))
+            (portRef Y (instanceRef g109))
+          )
+          (instance g110
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef R0))
+            (portRef A2 (instanceRef g106))
+            (portRef Y (instanceRef g110))
+          )
+          (instance g111
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g110))
+            (portRef A2 (instanceRef g107))
+            (portRef Y (instanceRef g111))
+          )
+          (instance g112
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g105))
+            (portRef A2 (instanceRef R1))
+            (portRef Y (instanceRef g112))
+          )
+          (instance g113
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g112))
+            (portRef A2 (instanceRef g107))
+            (portRef Y (instanceRef g113))
+          )
+          (instance g114
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef R0))
+            (portRef A2 (instanceRef R1))
+            (portRef Y (instanceRef g114))
+          )
+          (instance g115
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g114))
+            (portRef A2 (instanceRef g107))
+            (portRef Y (instanceRef g115))
+          )
+          (instance g116
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g105))
+            (portRef A2 (instanceRef g106))
+            (portRef Y (instanceRef g116))
+          )
+          (instance g117
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g116))
+            (portRef A2 (instanceRef R2))
+            (portRef Y (instanceRef g117))
+          )
+          (instance g118
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef R0))
+            (portRef A2 (instanceRef g106))
+            (portRef Y (instanceRef g118))
+          )
+          (instance g119
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g118))
+            (portRef A2 (instanceRef R2))
+            (portRef Y (instanceRef g119))
+          )
+          (instance g120
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g105))
+            (portRef A2 (instanceRef R1))
+            (portRef Y (instanceRef g120))
+          )
+          (instance g121
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g120))
+            (portRef A2 (instanceRef R2))
+            (portRef Y (instanceRef g121))
+          )
+          (instance g122
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef R0))
+            (portRef A2 (instanceRef R1))
+            (portRef Y (instanceRef g122))
+          )
+          (instance g123
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g122))
+            (portRef A2 (instanceRef R2))
+            (portRef Y (instanceRef g123))
+          )
+          (instance g124
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g109))
+            (portRef A2 (instanceRef DATA))
+            (portRef Y (instanceRef g124))
+          )
+          (instance g125
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g109))
+            (portRef A2 (instanceRef RUN))
+            (portRef Y (instanceRef g125))
+          )
+          (instance g126
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g075))
+            (portRef A2 (instanceRef g076))
+            (portRef Y (instanceRef g126))
+          )
+          (instance g127
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g125))
+            (portRef A2 (instanceRef g126))
+            (portRef Y (instanceRef g127))
+          )
+          (instance g128
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g111))
+            (portRef A2 (instanceRef DATA))
+            (portRef Y (instanceRef g128))
+          )
+          (instance g129
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g111))
+            (portRef A2 (instanceRef RUN))
+            (portRef Y (instanceRef g129))
+          )
+          (instance g130
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g075))
+            (portRef A2 (instanceRef g076))
+            (portRef Y (instanceRef g130))
+          )
+          (instance g131
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g129))
+            (portRef A2 (instanceRef g130))
+            (portRef Y (instanceRef g131))
+          )
+          (instance g132
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g113))
+            (portRef A2 (instanceRef DATA))
+            (portRef Y (instanceRef g132))
+          )
+          (instance g133
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g113))
+            (portRef A2 (instanceRef RUN))
+            (portRef Y (instanceRef g133))
+          )
+          (instance g134
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g075))
+            (portRef A2 (instanceRef g076))
+            (portRef Y (instanceRef g134))
+          )
+          (instance g135
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g133))
+            (portRef A2 (instanceRef g134))
+            (portRef Y (instanceRef g135))
+          )
+          (instance g136
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g115))
+            (portRef A2 (instanceRef DATA))
+            (portRef Y (instanceRef g136))
+          )
+          (instance g137
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g115))
+            (portRef A2 (instanceRef RUN))
+            (portRef Y (instanceRef g137))
+          )
+          (instance g138
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g075))
+            (portRef A2 (instanceRef g076))
+            (portRef Y (instanceRef g138))
+          )
+          (instance g139
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g137))
+            (portRef A2 (instanceRef g138))
+            (portRef Y (instanceRef g139))
+          )
+          (instance g140
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g117))
+            (portRef A2 (instanceRef DATA))
+            (portRef Y (instanceRef g140))
+          )
+          (instance g141
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g117))
+            (portRef A2 (instanceRef RUN))
+            (portRef Y (instanceRef g141))
+          )
+          (instance g142
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g075))
+            (portRef A2 (instanceRef g076))
+            (portRef Y (instanceRef g142))
+          )
+          (instance g143
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g141))
+            (portRef A2 (instanceRef g142))
+            (portRef Y (instanceRef g143))
+          )
+          (instance g144
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g119))
+            (portRef A2 (instanceRef DATA))
+            (portRef Y (instanceRef g144))
+          )
+          (instance g145
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g119))
+            (portRef A2 (instanceRef RUN))
+            (portRef Y (instanceRef g145))
+          )
+          (instance g146
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g075))
+            (portRef A2 (instanceRef g076))
+            (portRef Y (instanceRef g146))
+          )
+          (instance g147
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g145))
+            (portRef A2 (instanceRef g146))
+            (portRef Y (instanceRef g147))
+          )
+          (instance g148
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g121))
+            (portRef A2 (instanceRef DATA))
+            (portRef Y (instanceRef g148))
+          )
+          (instance g149
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g121))
+            (portRef A2 (instanceRef RUN))
+            (portRef Y (instanceRef g149))
+          )
+          (instance g150
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g075))
+            (portRef A2 (instanceRef g076))
+            (portRef Y (instanceRef g150))
+          )
+          (instance g151
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g149))
+            (portRef A2 (instanceRef g150))
+            (portRef Y (instanceRef g151))
+          )
+          (instance g152
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g123))
+            (portRef A2 (instanceRef DATA))
+            (portRef Y (instanceRef g152))
+          )
+          (instance g153
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g123))
+            (portRef A2 (instanceRef RUN))
+            (portRef Y (instanceRef g153))
+          )
+          (instance g154
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g075))
+            (portRef A2 (instanceRef g076))
+            (portRef Y (instanceRef g154))
+          )
+          (instance g155
+            (viewRef SYMBOL (cellRef 74HCT08 (libraryRef TTL)))
+            (portRef A1 (instanceRef g153))
+            (portRef A2 (instanceRef g154))
+            (portRef Y (instanceRef g155))
+          )
         )
       )
     )
   )
-
-  ;; ============================================
-  ;; LIBRERÍA TTL
-  ;; ============================================
-
   (library TTL
-    (technology (numberDefine 1))
     (cell 74HCT08 (cellType PCB)
       (view SYMBOL
         (viewType NETLIST)
@@ -883,8 +1029,6 @@
           (port A4 (direction IN))
           (port B4 (direction IN))
           (port Y4 (direction OUT))
-          (port VCC (direction IN))
-          (port GND (direction IN))
         )
       )
     )
@@ -904,8 +1048,6 @@
           (port A4 (direction IN))
           (port B4 (direction IN))
           (port Y4 (direction OUT))
-          (port VCC (direction IN))
-          (port GND (direction IN))
         )
       )
     )
@@ -925,33 +1067,12 @@
           (port Y5 (direction OUT))
           (port A6 (direction IN))
           (port Y6 (direction OUT))
-          (port VCC (direction IN))
-          (port GND (direction IN))
-        )
-      )
-    )
-    (cell 74HCT74 (cellType PCB)
-      (view SYMBOL
-        (viewType NETLIST)
-        (interface
-          (port D1 (direction IN))
-          (port CLK1 (direction IN))
-          (port Q1 (direction OUT))
-          (port QN1 (direction OUT))
-          (port D2 (direction IN))
-          (port CLK2 (direction IN))
-          (port Q2 (direction OUT))
-          (port QN2 (direction OUT))
-          (port VCC (direction IN))
-          (port GND (direction IN))
         )
       )
     )
   )
-
   (design UVM_DISPENSADORA
     (cellRef UVM_DISPENSADORA (libraryRef WORK))
     (property partNumber (string "UVM-2026C-DISPENSADORA"))
-    (property comment (string "155 compuertas, 41 CI, 6 biestables"))
   )
 )
