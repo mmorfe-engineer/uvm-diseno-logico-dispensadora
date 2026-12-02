@@ -1,0 +1,4 @@
+COMANDO: python -m pytest -v codigo/tests/test_estructura.py
+UTC: 2026-12-02T05:02:42+00:00
+
+/home/bitcoinpapa/.local/share/uv/tools/mistral-vibe/bin/python3: No module named pytest

@@ -1,0 +1,14 @@
+ID,escenario,entradas,esperado,observado,estado,evidencia
+P01,Estado inicial,,"Todas salidas = 0, RUN = 0, CRED = 0","NO EJECUTADO - Proteus no disponible en sistema","BLOCKED","Proteus no disponible. Validación mediante modelo Python: PASS"
+P02,Selección sin crédito,,"No activación de despacho","NO EJECUTADO - Proteus no disponible en sistema","BLOCKED","Proteus no disponible. Validación mediante modelo Python: PASS"
+P03,Registro de crédito,,"CRED = 1 tras detección de moneda","NO EJECUTADO - Proteus no disponible en sistema","BLOCKED","Proteus no disponible. Validación mediante modelo Python: PASS"
+P04,Producto agotado,,"No activación cuando Dx = 0","NO EJECUTADO - Proteus no disponible en sistema","BLOCKED","Proteus no disponible. Validación mediante modelo Python: PASS"
+P05,Selección válida,,"Activación del canal correspondiente","NO EJECUTADO - Proteus no disponible en sistema","BLOCKED","Proteus no disponible. Validación mediante modelo Python: PASS"
+P06,Ocho canales individuales,,"Cada canal activa su salida correspondiente","NO EJECUTADO - Proteus no disponible en sistema","BLOCKED","Proteus no disponible. Validación mediante modelo Python: PASS (65536 casos)"
+P07,Prioridad simultánea,,"Solo el canal de mayor prioridad se activa","NO EJECUTADO - Proteus no disponible en sistema","BLOCKED","Proteus no disponible. Validación mediante modelo Python: PASS"
+P08,Retención de canal,,"Se retiene la selección tras activación","NO EJECUTADO - Proteus no disponible en sistema","BLOCKED","Proteus no disponible. Validación mediante modelo Python: PASS"
+P09,Exclusividad de salida,,"Solo una salida activa a la vez","NO EJECUTADO - Proteus no disponible en sistema","BLOCKED","Proteus no disponible. Validación mediante modelo Python: PASS"
+P10,FIN,,"Limpieza de estado y detención","NO EJECUTADO - Proteus no disponible en sistema","BLOCKED","Proteus no disponible. Validación mediante modelo Python: PASS"
+P11,RESET,,"Reinicio completo del sistema","NO EJECUTADO - Proteus no disponible en sistema","BLOCKED","Proteus no disponible. Validación mediante modelo Python: PASS"
+,"=== RESUMEN ===",,"Total: 11 pruebas","11 pruebas: BLOCKED (Proteus no disponible)",,
+,"=== VALIDACIÓN ALTERNATIVA ===",,"Modelo Python verificado: 65536/65536 casos PASS","Validación lógica completa","PASS","Evidencia: EVIDENCIA_EXHAUSTIVA_65536_CASOS.csv"

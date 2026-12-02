@@ -1,0 +1,1476 @@
+{
+  "version": "UVM-ABC-CORREGIDO-2026C",
+  "description": "Netlist de compuertas elementales con entradas, conexiones, salidas y estado síncrono ideal",
+  "inputs": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "D0",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "CRED",
+    "RUN",
+    "FIN",
+    "RESET",
+    "MON",
+    "MON_ANT",
+    "R0",
+    "R1",
+    "R2",
+    "DATA"
+  ],
+  "gates": [
+    {
+      "id": "g001",
+      "kind": "OR",
+      "in": [
+        "S6",
+        "S7"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g002",
+      "kind": "OR",
+      "in": [
+        "S5",
+        "g001"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g003",
+      "kind": "OR",
+      "in": [
+        "S4",
+        "g002"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g004",
+      "kind": "OR",
+      "in": [
+        "S3",
+        "g003"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g005",
+      "kind": "OR",
+      "in": [
+        "S2",
+        "g004"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g006",
+      "kind": "OR",
+      "in": [
+        "S1",
+        "g005"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g007",
+      "kind": "NOT",
+      "in": [
+        "g006"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g008",
+      "kind": "AND",
+      "in": [
+        "S0",
+        "g007"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g009",
+      "kind": "NOT",
+      "in": [
+        "g005"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g010",
+      "kind": "AND",
+      "in": [
+        "S1",
+        "g009"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g011",
+      "kind": "NOT",
+      "in": [
+        "g004"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g012",
+      "kind": "AND",
+      "in": [
+        "S2",
+        "g011"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g013",
+      "kind": "NOT",
+      "in": [
+        "g003"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g014",
+      "kind": "AND",
+      "in": [
+        "S3",
+        "g013"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g015",
+      "kind": "NOT",
+      "in": [
+        "g002"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g016",
+      "kind": "AND",
+      "in": [
+        "S4",
+        "g015"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g017",
+      "kind": "NOT",
+      "in": [
+        "g001"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g018",
+      "kind": "AND",
+      "in": [
+        "S5",
+        "g017"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g019",
+      "kind": "NOT",
+      "in": [
+        "S7"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g020",
+      "kind": "AND",
+      "in": [
+        "S6",
+        "g019"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g021",
+      "kind": "OR",
+      "in": [
+        "S0",
+        "g006"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g022",
+      "kind": "OR",
+      "in": [
+        "g016",
+        "g018"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g023",
+      "kind": "OR",
+      "in": [
+        "g020",
+        "S7"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g024",
+      "kind": "OR",
+      "in": [
+        "g022",
+        "g023"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g025",
+      "kind": "OR",
+      "in": [
+        "g012",
+        "g014"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g026",
+      "kind": "OR",
+      "in": [
+        "g020",
+        "S7"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g027",
+      "kind": "OR",
+      "in": [
+        "g025",
+        "g026"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g028",
+      "kind": "OR",
+      "in": [
+        "g010",
+        "g014"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g029",
+      "kind": "OR",
+      "in": [
+        "g018",
+        "S7"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g030",
+      "kind": "OR",
+      "in": [
+        "g028",
+        "g029"
+      ],
+      "section": "Codificador 8:3 de prioridad"
+    },
+    {
+      "id": "g031",
+      "kind": "NOT",
+      "in": [
+        "g030"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g032",
+      "kind": "NOT",
+      "in": [
+        "g027"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g033",
+      "kind": "NOT",
+      "in": [
+        "g024"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g034",
+      "kind": "AND",
+      "in": [
+        "g031",
+        "g032"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g035",
+      "kind": "AND",
+      "in": [
+        "g034",
+        "g033"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g036",
+      "kind": "AND",
+      "in": [
+        "g030",
+        "g032"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g037",
+      "kind": "AND",
+      "in": [
+        "g036",
+        "g033"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g038",
+      "kind": "AND",
+      "in": [
+        "g031",
+        "g027"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g039",
+      "kind": "AND",
+      "in": [
+        "g038",
+        "g033"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g040",
+      "kind": "AND",
+      "in": [
+        "g030",
+        "g027"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g041",
+      "kind": "AND",
+      "in": [
+        "g040",
+        "g033"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g042",
+      "kind": "AND",
+      "in": [
+        "g031",
+        "g032"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g043",
+      "kind": "AND",
+      "in": [
+        "g042",
+        "g024"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g044",
+      "kind": "AND",
+      "in": [
+        "g030",
+        "g032"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g045",
+      "kind": "AND",
+      "in": [
+        "g044",
+        "g024"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g046",
+      "kind": "AND",
+      "in": [
+        "g031",
+        "g027"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g047",
+      "kind": "AND",
+      "in": [
+        "g046",
+        "g024"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g048",
+      "kind": "AND",
+      "in": [
+        "g030",
+        "g027"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g049",
+      "kind": "AND",
+      "in": [
+        "g048",
+        "g024"
+      ],
+      "section": "Decodificador y minterminos compartidos"
+    },
+    {
+      "id": "g050",
+      "kind": "AND",
+      "in": [
+        "D0",
+        "g035"
+      ],
+      "section": "Multiplexor 8:1 de disponibilidad"
+    },
+    {
+      "id": "g051",
+      "kind": "AND",
+      "in": [
+        "D1",
+        "g037"
+      ],
+      "section": "Multiplexor 8:1 de disponibilidad"
+    },
+    {
+      "id": "g052",
+      "kind": "AND",
+      "in": [
+        "D2",
+        "g039"
+      ],
+      "section": "Multiplexor 8:1 de disponibilidad"
+    },
+    {
+      "id": "g053",
+      "kind": "AND",
+      "in": [
+        "D3",
+        "g041"
+      ],
+      "section": "Multiplexor 8:1 de disponibilidad"
+    },
+    {
+      "id": "g054",
+      "kind": "AND",
+      "in": [
+        "D4",
+        "g043"
+      ],
+      "section": "Multiplexor 8:1 de disponibilidad"
+    },
+    {
+      "id": "g055",
+      "kind": "AND",
+      "in": [
+        "D5",
+        "g045"
+      ],
+      "section": "Multiplexor 8:1 de disponibilidad"
+    },
+    {
+      "id": "g056",
+      "kind": "AND",
+      "in": [
+        "D6",
+        "g047"
+      ],
+      "section": "Multiplexor 8:1 de disponibilidad"
+    },
+    {
+      "id": "g057",
+      "kind": "AND",
+      "in": [
+        "D7",
+        "g049"
+      ],
+      "section": "Multiplexor 8:1 de disponibilidad"
+    },
+    {
+      "id": "g058",
+      "kind": "OR",
+      "in": [
+        "g050",
+        "g051"
+      ],
+      "section": "Multiplexor 8:1 de disponibilidad"
+    },
+    {
+      "id": "g059",
+      "kind": "OR",
+      "in": [
+        "g052",
+        "g053"
+      ],
+      "section": "Multiplexor 8:1 de disponibilidad"
+    },
+    {
+      "id": "g060",
+      "kind": "OR",
+      "in": [
+        "g054",
+        "g055"
+      ],
+      "section": "Multiplexor 8:1 de disponibilidad"
+    },
+    {
+      "id": "g061",
+      "kind": "OR",
+      "in": [
+        "g056",
+        "g057"
+      ],
+      "section": "Multiplexor 8:1 de disponibilidad"
+    },
+    {
+      "id": "g062",
+      "kind": "OR",
+      "in": [
+        "g058",
+        "g059"
+      ],
+      "section": "Multiplexor 8:1 de disponibilidad"
+    },
+    {
+      "id": "g063",
+      "kind": "OR",
+      "in": [
+        "g060",
+        "g061"
+      ],
+      "section": "Multiplexor 8:1 de disponibilidad"
+    },
+    {
+      "id": "g064",
+      "kind": "OR",
+      "in": [
+        "g062",
+        "g063"
+      ],
+      "section": "Multiplexor 8:1 de disponibilidad"
+    },
+    {
+      "id": "g065",
+      "kind": "AND",
+      "in": [
+        "g064",
+        "g021"
+      ],
+      "section": "Multiplexor 8:1 de disponibilidad"
+    },
+    {
+      "id": "g066",
+      "kind": "AND",
+      "in": [
+        "g021",
+        "g035"
+      ],
+      "section": "Decodificador 3:8 con habilitación"
+    },
+    {
+      "id": "g067",
+      "kind": "AND",
+      "in": [
+        "g021",
+        "g037"
+      ],
+      "section": "Decodificador 3:8 con habilitación"
+    },
+    {
+      "id": "g068",
+      "kind": "AND",
+      "in": [
+        "g021",
+        "g039"
+      ],
+      "section": "Decodificador 3:8 con habilitación"
+    },
+    {
+      "id": "g069",
+      "kind": "AND",
+      "in": [
+        "g021",
+        "g041"
+      ],
+      "section": "Decodificador 3:8 con habilitación"
+    },
+    {
+      "id": "g070",
+      "kind": "AND",
+      "in": [
+        "g021",
+        "g043"
+      ],
+      "section": "Decodificador 3:8 con habilitación"
+    },
+    {
+      "id": "g071",
+      "kind": "AND",
+      "in": [
+        "g021",
+        "g045"
+      ],
+      "section": "Decodificador 3:8 con habilitación"
+    },
+    {
+      "id": "g072",
+      "kind": "AND",
+      "in": [
+        "g021",
+        "g047"
+      ],
+      "section": "Decodificador 3:8 con habilitación"
+    },
+    {
+      "id": "g073",
+      "kind": "AND",
+      "in": [
+        "g021",
+        "g049"
+      ],
+      "section": "Decodificador 3:8 con habilitación"
+    },
+    {
+      "id": "g074",
+      "kind": "NOT",
+      "in": [
+        "RUN"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g075",
+      "kind": "NOT",
+      "in": [
+        "FIN"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g076",
+      "kind": "NOT",
+      "in": [
+        "RESET"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g077",
+      "kind": "AND",
+      "in": [
+        "g075",
+        "g076"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g078",
+      "kind": "AND",
+      "in": [
+        "g074",
+        "g077"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g079",
+      "kind": "AND",
+      "in": [
+        "CRED",
+        "g065"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g080",
+      "kind": "AND",
+      "in": [
+        "g079",
+        "g078"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g081",
+      "kind": "NOT",
+      "in": [
+        "MON_ANT"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g082",
+      "kind": "AND",
+      "in": [
+        "MON",
+        "g081"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g083",
+      "kind": "AND",
+      "in": [
+        "g082",
+        "g078"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g084",
+      "kind": "OR",
+      "in": [
+        "CRED",
+        "g083"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g085",
+      "kind": "AND",
+      "in": [
+        "g075",
+        "g076"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g086",
+      "kind": "AND",
+      "in": [
+        "g084",
+        "g085"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g087",
+      "kind": "OR",
+      "in": [
+        "RUN",
+        "g080"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g088",
+      "kind": "AND",
+      "in": [
+        "g075",
+        "g076"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g089",
+      "kind": "AND",
+      "in": [
+        "g087",
+        "g088"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g090",
+      "kind": "AND",
+      "in": [
+        "g080",
+        "g030"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g091",
+      "kind": "NOT",
+      "in": [
+        "g080"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g092",
+      "kind": "AND",
+      "in": [
+        "g091",
+        "R0"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g093",
+      "kind": "OR",
+      "in": [
+        "g090",
+        "g092"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g094",
+      "kind": "AND",
+      "in": [
+        "g076",
+        "g093"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g095",
+      "kind": "AND",
+      "in": [
+        "g080",
+        "g027"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g096",
+      "kind": "NOT",
+      "in": [
+        "g080"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g097",
+      "kind": "AND",
+      "in": [
+        "g096",
+        "R1"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g098",
+      "kind": "OR",
+      "in": [
+        "g095",
+        "g097"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g099",
+      "kind": "AND",
+      "in": [
+        "g076",
+        "g098"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g100",
+      "kind": "AND",
+      "in": [
+        "g080",
+        "g024"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g101",
+      "kind": "NOT",
+      "in": [
+        "g080"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g102",
+      "kind": "AND",
+      "in": [
+        "g101",
+        "R2"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g103",
+      "kind": "OR",
+      "in": [
+        "g100",
+        "g102"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g104",
+      "kind": "AND",
+      "in": [
+        "g076",
+        "g103"
+      ],
+      "section": "Control secuencial: lógica de estado próximo"
+    },
+    {
+      "id": "g105",
+      "kind": "NOT",
+      "in": [
+        "R0"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g106",
+      "kind": "NOT",
+      "in": [
+        "R1"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g107",
+      "kind": "NOT",
+      "in": [
+        "R2"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g108",
+      "kind": "AND",
+      "in": [
+        "g105",
+        "g106"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g109",
+      "kind": "AND",
+      "in": [
+        "g108",
+        "g107"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g110",
+      "kind": "AND",
+      "in": [
+        "R0",
+        "g106"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g111",
+      "kind": "AND",
+      "in": [
+        "g110",
+        "g107"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g112",
+      "kind": "AND",
+      "in": [
+        "g105",
+        "R1"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g113",
+      "kind": "AND",
+      "in": [
+        "g112",
+        "g107"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g114",
+      "kind": "AND",
+      "in": [
+        "R0",
+        "R1"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g115",
+      "kind": "AND",
+      "in": [
+        "g114",
+        "g107"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g116",
+      "kind": "AND",
+      "in": [
+        "g105",
+        "g106"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g117",
+      "kind": "AND",
+      "in": [
+        "g116",
+        "R2"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g118",
+      "kind": "AND",
+      "in": [
+        "R0",
+        "g106"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g119",
+      "kind": "AND",
+      "in": [
+        "g118",
+        "R2"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g120",
+      "kind": "AND",
+      "in": [
+        "g105",
+        "R1"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g121",
+      "kind": "AND",
+      "in": [
+        "g120",
+        "R2"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g122",
+      "kind": "AND",
+      "in": [
+        "R0",
+        "R1"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g123",
+      "kind": "AND",
+      "in": [
+        "g122",
+        "R2"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g124",
+      "kind": "AND",
+      "in": [
+        "g109",
+        "DATA"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g125",
+      "kind": "AND",
+      "in": [
+        "g109",
+        "RUN"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g126",
+      "kind": "AND",
+      "in": [
+        "g075",
+        "g076"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g127",
+      "kind": "AND",
+      "in": [
+        "g125",
+        "g126"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g128",
+      "kind": "AND",
+      "in": [
+        "g111",
+        "DATA"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g129",
+      "kind": "AND",
+      "in": [
+        "g111",
+        "RUN"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g130",
+      "kind": "AND",
+      "in": [
+        "g075",
+        "g076"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g131",
+      "kind": "AND",
+      "in": [
+        "g129",
+        "g130"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g132",
+      "kind": "AND",
+      "in": [
+        "g113",
+        "DATA"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g133",
+      "kind": "AND",
+      "in": [
+        "g113",
+        "RUN"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g134",
+      "kind": "AND",
+      "in": [
+        "g075",
+        "g076"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g135",
+      "kind": "AND",
+      "in": [
+        "g133",
+        "g134"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g136",
+      "kind": "AND",
+      "in": [
+        "g115",
+        "DATA"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g137",
+      "kind": "AND",
+      "in": [
+        "g115",
+        "RUN"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g138",
+      "kind": "AND",
+      "in": [
+        "g075",
+        "g076"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g139",
+      "kind": "AND",
+      "in": [
+        "g137",
+        "g138"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g140",
+      "kind": "AND",
+      "in": [
+        "g117",
+        "DATA"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g141",
+      "kind": "AND",
+      "in": [
+        "g117",
+        "RUN"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g142",
+      "kind": "AND",
+      "in": [
+        "g075",
+        "g076"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g143",
+      "kind": "AND",
+      "in": [
+        "g141",
+        "g142"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g144",
+      "kind": "AND",
+      "in": [
+        "g119",
+        "DATA"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g145",
+      "kind": "AND",
+      "in": [
+        "g119",
+        "RUN"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g146",
+      "kind": "AND",
+      "in": [
+        "g075",
+        "g076"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g147",
+      "kind": "AND",
+      "in": [
+        "g145",
+        "g146"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g148",
+      "kind": "AND",
+      "in": [
+        "g121",
+        "DATA"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g149",
+      "kind": "AND",
+      "in": [
+        "g121",
+        "RUN"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g150",
+      "kind": "AND",
+      "in": [
+        "g075",
+        "g076"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g151",
+      "kind": "AND",
+      "in": [
+        "g149",
+        "g150"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g152",
+      "kind": "AND",
+      "in": [
+        "g123",
+        "DATA"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g153",
+      "kind": "AND",
+      "in": [
+        "g123",
+        "RUN"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g154",
+      "kind": "AND",
+      "in": [
+        "g075",
+        "g076"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    },
+    {
+      "id": "g155",
+      "kind": "AND",
+      "in": [
+        "g153",
+        "g154"
+      ],
+      "section": "Demultiplexor 1:8 por compuertas"
+    }
+  ],
+  "outputs": {
+    "GS": "g021",
+    "A2": "g024",
+    "A1": "g027",
+    "A0": "g030",
+    "P0": "g008",
+    "P1": "g010",
+    "P2": "g012",
+    "P3": "g014",
+    "P4": "g016",
+    "P5": "g018",
+    "P6": "g020",
+    "P7": "S7",
+    "M0": "g035",
+    "M1": "g037",
+    "M2": "g039",
+    "M3": "g041",
+    "M4": "g043",
+    "M5": "g045",
+    "M6": "g047",
+    "M7": "g049",
+    "DISP_SEL": "g065",
+    "DEC0": "g066",
+    "DEC1": "g067",
+    "DEC2": "g068",
+    "DEC3": "g069",
+    "DEC4": "g070",
+    "DEC5": "g071",
+    "DEC6": "g072",
+    "DEC7": "g073",
+    "AUTORIZACION": "g080",
+    "MONEDA_FLANCO": "g082",
+    "SET_CRED_SEGURO": "g083",
+    "CRED_SIG": "g086",
+    "RUN_SIG": "g089",
+    "MON_ANT_SIG": "MON",
+    "R0_SIG": "g094",
+    "R1_SIG": "g099",
+    "R2_SIG": "g104",
+    "DEMUX0": "g124",
+    "SALIDA0": "g127",
+    "DEMUX1": "g128",
+    "SALIDA1": "g131",
+    "DEMUX2": "g132",
+    "SALIDA2": "g135",
+    "DEMUX3": "g136",
+    "SALIDA3": "g139",
+    "DEMUX4": "g140",
+    "SALIDA4": "g143",
+    "DEMUX5": "g144",
+    "SALIDA5": "g147",
+    "DEMUX6": "g148",
+    "SALIDA6": "g151",
+    "DEMUX7": "g152",
+    "SALIDA7": "g155",
+    "DATA_EN": "DATA"
+  },
+  "gate_count": {
+    "OR": 28,
+    "NOT": 20,
+    "AND": 107
+  },
+  "limitations": [
+    "Modelo booleano de eventos discretos sin retraso analógico",
+    "No es un archivo nativo Proteus",
+    "La netlist representa funciones lógicas; faltan selección de integrados, asignación física de pines y prueba eléctrica"
+  ]
+}

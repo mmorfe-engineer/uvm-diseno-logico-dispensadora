@@ -1,0 +1,9 @@
+﻿CONCEPTO;CANTIDAD;ESTADO;EVIDENCIA
+Puertas conectadas;155;CONFIGURACION VERIFICADA;codigo/core/compuertas.py
+Pruebas pytest identificadas;0;FALLA;resultados/RESUMEN_PRUEBAS_AUTOMATIZADAS.csv
+Casos booleanos S x D;65536;PASA;resultados/EVIDENCIA_EXHAUSTIVA_65536_CASOS.csv
+Casos con resultado PASA;65536;CONTEO;resultados/EVIDENCIA_EXHAUSTIVA_65536_CASOS.csv
+Casos con resultado FALLA;0;CONTEO;resultados/EVIDENCIA_EXHAUSTIVA_65536_CASOS.csv
+Puertas AND;107;CONFIGURACION;codigo/core/compuertas.py
+Puertas NOT;20;CONFIGURACION;codigo/core/compuertas.py
+Puertas OR;28;CONFIGURACION;codigo/core/compuertas.py

@@ -1,0 +1,15 @@
+{
+  "fecha_utc": "2026-11-30T21:53:26+00:00",
+  "red_compuertas": 155,
+  "tipos": {
+    "OR": 28,
+    "NOT": 20,
+    "AND": 107
+  },
+  "filas_analizadas": 65536,
+  "filas_pasan": 65536,
+  "filas_fallan": 0,
+  "pytest_result": 0,
+  "pytest_casos": 11,
+  "csv_evidencia": "/mnt/data/UVM_EVIDENCIA_PRUEBAS_CSV_2026C/resultados/EVIDENCIA_EXHAUSTIVA_65536_CASOS.csv"
+}

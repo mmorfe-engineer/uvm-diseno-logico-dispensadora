@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulador Gráfico Digital Interactivo — Dispensadora de Golosinas (UVM 2026-C)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel-bg: #1e293b;
+      --card-bg: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #475569;
+      --high: #10b981;
+      --low: #64748b;
+      --active-btn: #38bdf8;
+      --accent: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px; min-height: 100vh; }
+    .header { text-align: center; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    .header h1 { font-size: 1.6rem; color: #38bdf8; margin-bottom: 6px; }
+    .header p { color: var(--text-muted); font-size: 0.95rem; }
+    
+    .container { display: grid; grid-template-columns: 360px 1fr; gap: 20px; max-width: 1400px; margin: 0 auto; }
+    
+    /* Control Panel */
+    .controls-panel { background: var(--panel-bg); border-radius: 12px; padding: 20px; border: 1px solid var(--border); }
+    .section-title { font-size: 1.1rem; color: #cbd5e1; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px; display: flex; justify-content: space-between; }
+    
+    .btn-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+    .btn-toggle {
+      background: var(--card-bg); border: 2px solid var(--border); color: white;
+      padding: 10px 4px; border-radius: 6px; cursor: pointer; text-align: center; font-weight: bold; font-size: 0.85rem;
+      transition: all 0.15s; user-select: none;
+    }
+    .btn-toggle:hover { border-color: var(--active-btn); }
+    .btn-toggle.active { background: #0284c7; border-color: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.4); }
+    
+    .switch-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+    .switch-label { font-size: 0.8rem; text-align: center; color: var(--text-muted); }
+    
+    .action-btn {
+      width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: bold; font-size: 0.95rem;
+      cursor: pointer; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-coin { background: #d97706; color: white; }
+    .btn-coin:hover { background: #b45309; }
+    .btn-fin { background: #059669; color: white; }
+    .btn-fin:hover { background: #047857; }
+    .btn-reset { background: #dc2626; color: white; }
+    .btn-reset:hover { background: #b91c1c; }
+    
+    /* Monitor / Status */
+    .status-box { background: #0f172a; border-radius: 8px; padding: 14px; margin-top: 16px; border: 1px solid var(--border); font-family: monospace; font-size: 0.85rem; line-height: 1.6; }
+    .status-row { display: flex; justify-content: space-between; border-bottom: 1px solid #1e293b; padding: 3px 0; }
+    .status-val { font-weight: bold; color: #38bdf8; }
+    .status-val.high { color: var(--high); }
+    .status-val.warn { color: var(--accent); }
+    .status-val.alert { color: var(--danger); }
+    
+    /* Schematic View */
+    .schematic-panel { background: var(--panel-bg); border-radius: 12px; padding: 20px; border: 1px solid var(--border); overflow-x: auto; }
+    svg { width: 100%; min-width: 800px; height: 680px; }
+    
+    .gate-body { fill: #1e293b; stroke: #94a3b8; stroke-width: 2; }
+    .gate-body.active { stroke: var(--high); }
+    .wire { stroke: var(--low); stroke-width: 2; fill: none; }
+    .wire.high { stroke: var(--high); stroke-width: 2.5; }
+    .wire.bus { stroke: #38bdf8; stroke-width: 3.5; }
+    .label { font-size: 11px; fill: #cbd5e1; user-select: none; }
+    .label-title { font-size: 13px; font-weight: bold; fill: #38bdf8; }
+    .node { fill: var(--low); }
+    .node.high { fill: var(--high); }
+    
+    .output-card { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-top: 20px; }
+    .dispense-slot {
+      background: #0f172a; border: 2px solid var(--border); border-radius: 8px; padding: 10px 4px; text-align: center;
+      transition: all 0.2s;
+    }
+    .dispense-slot.active { border-color: var(--high); background: #064e3b; box-shadow: 0 0 14px rgba(16, 185, 129, 0.4); }
+    .led-indicator {
+      width: 14px; height: 14px; border-radius: 50%; background: #475569; margin: 6px auto;
+      transition: all 0.2s;
+    }
+    .led-indicator.on { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>SIMULADOR GRÁFICO DIGITAL INTERACTIVO — DISPENSADORA DE GOLOSINAS</h1>
+    <p>Universidad Valle del Momboy | Diseño Lógico I (2026-C) | Implementación 100% por Compuertas Lógicas</p>
+  </div>
+
+  <div class="container">
+    <!-- Panel Izquierdo: Controles -->
+    <div class="controls-panel">
+      <div class="section-title">
+        <span>Botonera de Selección (S0..S7)</span>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Prioridad S7 > S0</span>
+      </div>
+      <div class="btn-group">
+        <button class="btn-toggle" id="btn-s0" onclick="toggleButton(0)">B0 (Choc)</button>
+        <button class="btn-toggle" id="btn-s1" onclick="toggleButton(1)">B1 (Gallet)</button>
+        <button class="btn-toggle" id="btn-s2" onclick="toggleButton(2)">B2 (Caram)</button>
+        <button class="btn-toggle" id="btn-s3" onclick="toggleButton(3)">B3 (Cereal)</button>
+        <button class="btn-toggle" id="btn-s4" onclick="toggleButton(4)">B4 (Bombon)</button>
+        <button class="btn-toggle" id="btn-s5" onclick="toggleButton(5)">B5 (Chicle)</button>
+        <button class="btn-toggle" id="btn-s6" onclick="toggleButton(6)">B6 (Menta)</button>
+        <button class="btn-toggle" id="btn-s7" onclick="toggleButton(7)">B7 (Turron)</button>
+      </div>
+
+      <div class="section-title">
+        <span>Sensores de Stock (D0..D7)</span>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">1=Disponible</span>
+      </div>
+      <div class="switch-group">
+        <button class="btn-toggle active" id="sw-d0" onclick="toggleStock(0)">D0: 1</button>
+        <button class="btn-toggle active" id="sw-d1" onclick="toggleStock(1)">D1: 1</button>
+        <button class="btn-toggle active" id="sw-d2" onclick="toggleStock(2)">D2: 1</button>
+        <button class="btn-toggle active" id="sw-d3" onclick="toggleStock(3)">D3: 1</button>
+        <button class="btn-toggle active" id="sw-d4" onclick="toggleStock(4)">D4: 1</button>
+        <button class="btn-toggle active" id="sw-d5" onclick="toggleStock(5)">D5: 1</button>
+        <button class="btn-toggle active" id="sw-d6" onclick="toggleStock(6)">D6: 1</button>
+        <button class="btn-toggle active" id="sw-d7" onclick="toggleStock(7)">D7: 1</button>
+      </div>
+
+      <div class="section-title"><span>Eventos y Control</span></div>
+      <button class="action-btn btn-coin" onclick="insertCoin()">🪙 Insertar Moneda (+1 Crédito)</button>
+      <button class="action-btn btn-fin" onclick="triggerFin()">🏁 Sensor FIN (Golosina Entregada)</button>
+      <button class="action-btn btn-reset" onclick="triggerReset()">🔄 RESET Maestro (Parada de Emergencia)</button>
+
+      <div class="status-box">
+        <div class="status-row"><span>Estado del Sistema:</span><span class="status-val" id="lbl-estado">REPOSO</span></div>
+        <div class="status-row"><span>Latch Crédito (Q_cred):</span><span class="status-val" id="lbl-cred">0</span></div>
+        <div class="status-row"><span>Latch Despacho (Q_desp):</span><span class="status-val" id="lbl-desp">0</span></div>
+        <div class="status-row"><span>Validez Selección (GS):</span><span class="status-val" id="lbl-gs">0</span></div>
+        <div class="status-row"><span>Bus Dirección Codif (A2..A0):</span><span class="status-val" id="lbl-bus-a">---</span></div>
+        <div class="status-row"><span>Stock Seleccionado (Y_mux):</span><span class="status-val" id="lbl-ymux">0</span></div>
+        <div class="status-row"><span>Registro Retenido (R2..R0):</span><span class="status-val" id="lbl-bus-r">---</span></div>
+        <div class="status-row"><span>Canal en Despacho:</span><span class="status-val warn" id="lbl-canal-activo">NINGUNO</span></div>
+      </div>
+    </div>
+
+    <!-- Panel Derecho: Esquemático Gráfico Interactivo SVG -->
+    <div class="schematic-panel">
+      <div class="section-title">
+        <span>Diagrama Lógico de Compuertas en Tiempo Real</span>
+        <span style="font-size: 0.8rem; color: #10b981;">● Verde: Nivel Alto (5V) | ● Gris: Nivel Bajo (0V)</span>
+      </div>
+
+      <svg id="svg-circuit" viewBox="0 0 950 620">
+        <!-- Bloque A: Codificador 8:3 -->
+        <rect x="30" y="40" width="160" height="230" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text x="110" y="65" text-anchor="middle" class="label-title">CODIFICADOR 8:3</text>
+        <text x="110" y="80" text-anchor="middle" class="label" style="fill:#94a3b8;">Red AND/NOT/OR</text>
+        <text x="45" y="115" class="label">S0..S7 (Pulsadores)</text>
+        <text x="140" y="160" class="label">A2..A0</text>
+        <text x="155" y="220" class="label">GS</text>
+
+        <!-- Bloque B: Multiplexor 8:1 -->
+        <rect x="250" y="40" width="160" height="230" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+        <text x="330" y="65" text-anchor="middle" class="label-title" style="fill:#f59e0b;">MULTIPLEXOR 8:1</text>
+        <text x="330" y="80" text-anchor="middle" class="label" style="fill:#94a3b8;">Minitérminos m0..m7</text>
+        <text x="265" y="115" class="label">D0..D7 (Stock)</text>
+        <text x="265" y="160" class="label">Sel (A2..A0)</text>
+        <text x="365" y="160" class="label">Y_mux</text>
+
+        <!-- Bloque E: Control Secuencial / Latches -->
+        <rect x="470" y="40" width="180" height="230" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+        <text x="560" y="65" text-anchor="middle" class="label-title" style="fill:#10b981;">CONTROL SECUENCIAL</text>
+        <text x="560" y="80" text-anchor="middle" class="label" style="fill:#94a3b8;">Latches NOR + Reg D</text>
+        <text x="480" y="120" class="label">Moneda -> Set Q_cred</text>
+        <text x="480" y="150" class="label">FIN -> Reset</text>
+        <text x="480" y="180" class="label">Autorización: AND</text>
+        <text x="590" y="210" class="label">Q_desp</text>
+        <text x="590" y="240" class="label">R2..R0</text>
+
+        <!-- Bloque D: Demultiplexor 1:8 -->
+        <rect x="710" y="40" width="180" height="230" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+        <text x="800" y="65" text-anchor="middle" class="label-title" style="fill:#a855f7;">DEMUX 1:8</text>
+        <text x="800" y="80" text-anchor="middle" class="label" style="fill:#94a3b8;">Compuertas AND</text>
+        <text x="720" y="120" class="label">Dato: Q_desp</text>
+        <text x="720" y="160" class="label">Dir: R2..R0</text>
+        <text x="840" y="140" class="label">OUT0..7</text>
+
+        <!-- Cables de Interconexión -->
+        <!-- Bus A2..A0 de Codificador a MUX -->
+        <line x1="190" y1="155" x2="250" y2="155" id="wire-a-to-mux" class="wire bus"/>
+        <!-- Bus A2..A0 a Registro de Control -->
+        <path d="M 220 155 L 220 235 L 470 235" id="wire-a-to-ctrl" class="wire bus"/>
+        <!-- GS de Codificador a Control -->
+        <path d="M 190 215 L 470 215" id="wire-gs" class="wire"/>
+        <!-- Y_mux de MUX a Control -->
+        <line x1="410" y1="155" x2="470" y2="155" id="wire-ymux" class="wire"/>
+        <!-- Q_despacho a DEMUX -->
+        <line x1="650" y1="205" x2="710" y2="120" id="wire-qdesp" class="wire"/>
+        <!-- Bus R2..R0 de Registro a DEMUX -->
+        <line x1="650" y1="235" x2="710" y2="160" id="wire-bus-r" class="wire bus"/>
+
+        <!-- Salidas del DEMUX a los 8 Canales -->
+        <g id="grp-demux-wires">
+          <line x1="890" y1="60" x2="930" y2="60" id="wire-out-0" class="wire"/>
+          <line x1="890" y1="85" x2="930" y2="85" id="wire-out-1" class="wire"/>
+          <line x1="890" y1="110" x2="930" y2="110" id="wire-out-2" class="wire"/>
+          <line x1="890" y1="135" x2="930" y2="135" id="wire-out-3" class="wire"/>
+          <line x1="890" y1="160" x2="930" y2="160" id="wire-out-4" class="wire"/>
+          <line x1="890" y1="185" x2="930" y2="185" id="wire-out-5" class="wire"/>
+          <line x1="890" y1="210" x2="930" y2="210" id="wire-out-6" class="wire"/>
+          <line x1="890" y1="235" x2="930" y2="235" id="wire-out-7" class="wire"/>
+        </g>
+
+        <!-- Detalle de Compuertas Internas Representativas -->
+        <!-- Inversor NOT -->
+        <g transform="translate(60, 310)">
+          <polygon points="0,0 30,15 0,30" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+          <circle cx="34" cy="15" r="4" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+          <text x="45" y="20" class="label">NOT (Inversores de Selección)</text>
+        </g>
+
+        <!-- Compuerta AND -->
+        <g transform="translate(260, 310)">
+          <path d="M 0,0 L 20,0 A 15,15 0 0,1 20,30 L 0,30 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+          <text x="40" y="20" class="label">AND (Minitérminos m_i = A2'·A1·A0)</text>
+        </g>
+
+        <!-- Compuerta OR -->
+        <g transform="translate(540, 310)">
+          <path d="M 0,0 Q 15,5 30,15 Q 15,25 0,30 Q 8,15 0,0 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+          <text x="40" y="20" class="label">OR (Suma Canónica Y_mux = Σ D_i·m_i)</text>
+        </g>
+
+        <!-- Latch NOR -->
+        <g transform="translate(760, 310)">
+          <rect x="0" y="0" width="40" height="30" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+          <text x="20" y="20" text-anchor="middle" class="label" style="font-weight:bold;">NOR</text>
+          <text x="50" y="20" class="label">Latch SR (Crédito/Marcha)</text>
+        </g>
+
+        <!-- Diagrama de Flujo de Operación -->
+        <rect x="30" y="370" width="890" height="230" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+        <text x="50" y="400" class="label-title">CICLO DETERMINISTA DE OPERACIÓN SECUENCIAL POR COMPUERTAS</text>
+
+        <rect x="50" y="420" width="180" height="60" rx="6" fill="#1e293b" stroke="#64748b"/>
+        <text x="140" y="445" text-anchor="middle" class="label" style="font-weight:bold;">1. ENTRADA DE MONEDA</text>
+        <text x="140" y="465" text-anchor="middle" class="label" style="fill:#94a3b8;">Set Latch Crédito (Q_cred=1)</text>
+
+        <text x="245" y="455" text-anchor="middle" class="label-title">→</text>
+
+        <rect x="260" y="420" width="180" height="60" rx="6" fill="#1e293b" stroke="#64748b"/>
+        <text x="350" y="445" text-anchor="middle" class="label" style="font-weight:bold;">2. SELECCIÓN + STOCK</text>
+        <text x="350" y="465" text-anchor="middle" class="label" style="fill:#94a3b8;">Codificador GS=1 + MUX Y=1</text>
+
+        <text x="455" y="455" text-anchor="middle" class="label-title">→</text>
+
+        <rect x="470" y="420" width="180" height="60" rx="6" fill="#1e293b" stroke="#64748b"/>
+        <text x="560" y="445" text-anchor="middle" class="label" style="font-weight:bold;">3. AUTORIZACIÓN + LOAD</text>
+        <text x="560" y="465" text-anchor="middle" class="label" style="fill:#94a3b8;">Retiene Dirección en Reg D</text>
+
+        <text x="665" y="455" text-anchor="middle" class="label-title">→</text>
+
+        <rect x="680" y="420" width="220" height="60" rx="6" fill="#1e293b" stroke="#64748b"/>
+        <text x="790" y="445" text-anchor="middle" class="label" style="font-weight:bold;">4. DESPACHO EXCLUSIVO</text>
+        <text x="790" y="465" text-anchor="middle" class="label" style="fill:#94a3b8;">DEMUX activa exactamente 1 canal</text>
+
+        <path d="M 790 490 L 790 530 L 140 530 L 140 490" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4"/>
+        <text x="465" y="550" text-anchor="middle" class="label" style="fill:#ef4444; font-weight:bold;">5. Sensor FIN extingue crédito y apaga actuador (Reset inmediato)</text>
+      </svg>
+
+      <!-- Visualizador Físico de Salidas -->
+      <div class="section-title" style="margin-top: 16px;">
+        <span>Bandeja de Salida de los Ocho Canales (LEDs y Actuadores)</span>
+      </div>
+      <div class="output-card">
+        <div class="dispense-slot" id="slot-0">
+          <div style="font-weight:bold; font-size:0.8rem;">C0: Choc</div>
+          <div class="led-indicator" id="led-0"></div>
+          <div style="font-size:0.7rem; color:var(--text-muted);" id="mot-0">Motor OFF</div>
+        </div>
+        <div class="dispense-slot" id="slot-1">
+          <div style="font-weight:bold; font-size:0.8rem;">C1: Gallet</div>
+          <div class="led-indicator" id="led-1"></div>
+          <div style="font-size:0.7rem; color:var(--text-muted);" id="mot-1">Motor OFF</div>
+        </div>
+        <div class="dispense-slot" id="slot-2">
+          <div style="font-weight:bold; font-size:0.8rem;">C2: Caram</div>
+          <div class="led-indicator" id="led-2"></div>
+          <div style="font-size:0.7rem; color:var(--text-muted);" id="mot-2">Motor OFF</div>
+        </div>
+        <div class="dispense-slot" id="slot-3">
+          <div style="font-weight:bold; font-size:0.8rem;">C3: Cereal</div>
+          <div class="led-indicator" id="led-3"></div>
+          <div style="font-size:0.7rem; color:var(--text-muted);" id="mot-3">Motor OFF</div>
+        </div>
+        <div class="dispense-slot" id="slot-4">
+          <div style="font-weight:bold; font-size:0.8rem;">C4: Bombon</div>
+          <div class="led-indicator" id="led-4"></div>
+          <div style="font-size:0.7rem; color:var(--text-muted);" id="mot-4">Motor OFF</div>
+        </div>
+        <div class="dispense-slot" id="slot-5">
+          <div style="font-weight:bold; font-size:0.8rem;">C5: Chicle</div>
+          <div class="led-indicator" id="led-5"></div>
+          <div style="font-size:0.7rem; color:var(--text-muted);" id="mot-5">Motor OFF</div>
+        </div>
+        <div class="dispense-slot" id="slot-6">
+          <div style="font-weight:bold; font-size:0.8rem;">C6: Menta</div>
+          <div class="led-indicator" id="led-6"></div>
+          <div style="font-size:0.7rem; color:var(--text-muted);" id="mot-6">Motor OFF</div>
+        </div>
+        <div class="dispense-slot" id="slot-7">
+          <div style="font-weight:bold; font-size:0.8rem;">C7: Turron</div>
+          <div class="led-indicator" id="led-7"></div>
+          <div style="font-size:0.7rem; color:var(--text-muted);" id="mot-7">Motor OFF</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Estado del hardware lógico simulado
+    const state = {
+      buttons: [0, 0, 0, 0, 0, 0, 0, 0],
+      stock: [1, 1, 1, 1, 1, 1, 1, 1],
+      q_credito: 0,
+      q_despacho: 0,
+      r_direccion: [0, 0, 0],
+      canal_activo: -1
+    };
+
+    function toggleButton(idx) {
+      state.buttons[idx] = state.buttons[idx] ? 0 : 1;
+      document.getElementById(`btn-s${idx}`).classList.toggle('active', state.buttons[idx] === 1);
+      evaluateLogic();
+    }
+
+    function toggleStock(idx) {
+      state.stock[idx] = state.stock[idx] ? 0 : 1;
+      const sw = document.getElementById(`sw-d${idx}`);
+      sw.classList.toggle('active', state.stock[idx] === 1);
+      sw.textContent = `D${idx}: ${state.stock[idx]}`;
+      evaluateLogic();
+    }
+
+    function insertCoin() {
+      if (state.q_despacho === 0) {
+        state.q_credito = 1;
+        evaluateLogic();
+      }
+    }
+
+    function triggerFin() {
+      state.q_credito = 0;
+      state.q_despacho = 0;
+      state.canal_activo = -1;
+      evaluateLogic();
+    }
+
+    function triggerReset() {
+      state.q_credito = 0;
+      state.q_despacho = 0;
+      state.r_direccion = [0, 0, 0];
+      state.canal_activo = -1;
+      for (let i = 0; i < 8; i++) {
+        state.buttons[i] = 0;
+        document.getElementById(`btn-s${i}`).classList.remove('active');
+      }
+      evaluateLogic();
+    }
+
+    function evaluateLogic() {
+      // 1. Módulo A: Codificador con prioridad y GS
+      let gs = 0;
+      let ganador = -1;
+      for (let i = 7; i >= 0; i--) {
+        if (state.buttons[i] === 1) {
+          ganador = i;
+          gs = 1;
+          break;
+        }
+      }
+
+      const a2 = ganador >= 0 ? ((ganador >> 2) & 1) : 0;
+      const a1 = ganador >= 0 ? ((ganador >> 1) & 1) : 0;
+      const a0 = ganador >= 0 ? (ganador & 1) : 0;
+
+      // 2. Módulo B: Multiplexor 8:1 de disponibilidad
+      let ymux = 0;
+      if (gs === 1 && ganador >= 0) {
+        ymux = state.stock[ganador];
+      }
+
+      // 3. Módulo E: Condición combinacional de autorización
+      const autorizacion = (state.q_credito === 1 && gs === 1 && ymux === 1 && state.q_despacho === 0) ? 1 : 0;
+
+      // Si autoriza: captura dirección en registro inmutable y activa despacho
+      if (autorizacion === 1) {
+        state.r_direccion = [a2, a1, a0];
+        state.q_despacho = 1;
+        state.canal_activo = ganador;
+      }
+
+      // 4. Módulo D: Demultiplexor 1:8
+      const outputs = [0, 0, 0, 0, 0, 0, 0, 0];
+      if (state.q_despacho === 1) {
+        const dirRetenida = (state.r_direccion[0] << 2) | (state.r_direccion[1] << 1) | state.r_direccion[2];
+        outputs[dirRetenida] = 1;
+        state.canal_activo = dirRetenida;
+      } else {
+        state.canal_activo = -1;
+      }
+
+      // Actualizar interfaz y cables
+      updateUI(gs, a2, a1, a0, ymux, outputs);
+    }
+
+    function updateUI(gs, a2, a1, a0, ymux, outputs) {
+      document.getElementById('lbl-cred').textContent = state.q_credito;
+      document.getElementById('lbl-cred').className = 'status-val ' + (state.q_credito ? 'high' : '');
+
+      document.getElementById('lbl-desp').textContent = state.q_despacho;
+      document.getElementById('lbl-desp').className = 'status-val ' + (state.q_despacho ? 'high' : '');
+
+      document.getElementById('lbl-gs').textContent = gs;
+      document.getElementById('lbl-bus-a').textContent = gs ? `${a2}${a1}${a0} (Canal ${(a2<<2)|(a1<<1)|a0})` : '---';
+
+      document.getElementById('lbl-ymux').textContent = ymux;
+      document.getElementById('lbl-ymux').className = 'status-val ' + (ymux ? 'high' : 'alert');
+
+      document.getElementById('lbl-bus-r').textContent = state.q_despacho ? `${state.r_direccion[0]}${state.r_direccion[1]}${state.r_direccion[2]}` : '---';
+
+      const canalTxt = state.canal_activo >= 0 ? `CANAL ${state.canal_activo}` : 'NINGUNO';
+      document.getElementById('lbl-canal-activo').textContent = canalTxt;
+
+      let estadoStr = 'REPOSO';
+      if (state.q_despacho) estadoStr = 'DISPENSANDO PRODUCTO';
+      else if (state.q_credito) estadoStr = 'CRÉDITO ACTIVO (ESPERANDO SELECCIÓN)';
+      document.getElementById('lbl-estado').textContent = estadoStr;
+
+      // Actualizar cables SVG
+      document.getElementById('wire-gs').className.baseVal = 'wire ' + (gs ? 'high' : '');
+      document.getElementById('wire-ymux').className.baseVal = 'wire ' + (ymux ? 'high' : '');
+      document.getElementById('wire-qdesp').className.baseVal = 'wire ' + (state.q_despacho ? 'high' : '');
+
+      for (let i = 0; i < 8; i++) {
+        const isOut = outputs[i] === 1;
+        document.getElementById(`wire-out-${i}`).className.baseVal = 'wire ' + (isOut ? 'high' : '');
+        document.getElementById(`slot-${i}`).classList.toggle('active', isOut);
+        document.getElementById(`led-${i}`).classList.toggle('on', isOut);
+        document.getElementById(`mot-${i}`).textContent = isOut ? 'MOTOR ACTIVO ⚡' : 'Motor OFF';
+        document.getElementById(`mot-${i}`).style.color = isOut ? '#10b981' : '#94a3b8';
+      }
+    }
+
+    // Inicialización al cargar
+    evaluateLogic();
+  </script>
+</body>
+</html>

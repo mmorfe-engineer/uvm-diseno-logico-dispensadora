@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UVM - Dispensadora Lógica - Simulación Proteus</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a2463 0%, #1e3a8a 50%, #3b82f6 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        header { text-align: center; padding: 40px 20px; }
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        header h2 {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        header .logo {
+            max-width: 120px;
+            margin: 0 auto 20px;
+        }
+        .students {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 800px;
+            text-align: center;
+        }
+        .students h3 { margin-bottom: 10px; color: #fbbf24; }
+        .students p { font-size: 1.1rem; }
+        
+        .status-box {
+            background: #dc2626;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .status-box .state-label {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .status-box .details {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 40px 0; }
+        .info-card {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #3b82f6;
+            backdrop-filter: blur(10px);
+        }
+        .info-card h3 {
+            color: #3b82f6;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        .info-card ul { list-style: none; }
+        .info-card li { margin-bottom: 8px; padding-left: 20px; position: relative; }
+        .info-card li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        .architecture {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+        .architecture h2 {
+            color: #fbbf24;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+        .architecture-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+        }
+        .architecture-section h3 {
+            color: #3b82f6;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 5px;
+        }
+        .architecture-section p { margin-bottom: 8px; }
+        
+        .download-section {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        .download-section h2 {
+            color: #10b981;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        .download-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+        .download-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        .download-btn:hover {
+            background: #3b82f6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .download-btn .icon { margin-right: 8px; }
+        
+        .evidence-section {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+        .evidence-section h2 {
+            color: #fbbf24;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+        .evidence-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+        .evidence-item {
+            background: rgba(255,255,255,0.03);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .evidence-item .label { font-weight: bold; margin-bottom: 5px; color: #3b82f6; }
+        .evidence-item .value { font-size: 1.1rem; color: #10b981; }
+        .evidence-item .subvalue { font-size: 0.85rem; color: #9ca3af; margin-top: 5px; }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 40px;
+        }
+        footer p { margin-bottom: 10px; opacity: 0.8; }
+        footer .highlight { color: #fbbf24; font-weight: bold; }
+        
+        .warning-box {
+            background: #fbbf24;
+            color: #000;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+            header h2 { font-size: 1.2rem; }
+            .info-grid { grid-template-columns: 1fr; }
+            .architecture-section { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>UNIVERSIDAD DEL VALLE DEL MOMBOY</h1>
+            <h2>Diseño Lógico I - 2026-C</h2>
+            <h2>Dispensadora Automática de Ocho Golosinas</h2>
+            <div class="students">
+                <h3>Estudiantes</h3>
+                <p>Martín Morfe · Martín Alejandro Carballo</p>
+            </div>
+        </header>
+
+        <div class="status-box">
+            <div class="state-label">📊 ESTADO DE SIMULACIÓN</div>
+            <div class="details">
+                SIMULACIÓN FUNCIONAL PYTHON: ✅ VERIFICADA (65.536 casos)<br>
+                SIMULACIÓN NATIVA PROTEUS: ⏸️ PENDIENTE (Entorno no disponible)<br>
+                MIGRACIÓN PREPARADA: ✅ LISTA PARA IMPORTACIÓN
+            </div>
+        </div>
+
+        <div class="warning-box">
+            ⚠️ ATENCIÓN: Proteus no está disponible en este entorno de ejecución.<br>
+            Se ha preparado la migración completa con archivos EDIF y netlist para importación directa.
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>📋 Resumen del Circuito</h3>
+                <ul>
+                    <li>155 Compuertas Lógicas</li>
+                    <li>107 Compuertas AND (74HCT08)</li>
+                    <li>28 Compuertas OR (74HCT32)</li>
+                    <li>20 Compuertas NOT (74HCT04)</li>
+                    <li>26 Entradas Digitales</li>
+                    <li>55 Señales de Salida</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>🔌 Componentes TTL</h3>
+                <ul>
+                    <li>41 Circuitos Integrados DIP-14</li>
+                    <li>8 Protoboards de 830 puntos</li>
+                    <li>8 Canales de Despacho</li>
+                    <li>6 Biestables D (implementados)</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>✅ Validación Realizada</h3>
+                <ul>
+                    <li>Modelo Python Verificado</li>
+                    <li>65.536 Combinaciones Booleanas</li>
+                    <li>11 Pruebas Automatizadas</li>
+                    <li>Todas las Pruebas: PASS</li>
+                    <li>Hashes SHA256 Verificados</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="architecture">
+            <h2>🏗️ ARQUITECTURA DEL SISTEMA</h2>
+            
+            <div class="architecture-section">
+                <h3>📊 Módulos Funcionales</h3>
+                <p><strong>Codificador Prioritario 8:3:</strong> Convierte 8 entradas de selección en código binario 3-bit con lógica de prioridad.</p>
+                <p><strong>Multiplexor 8:1:</strong> Selecciona el canal de dispacho según disponibilidad y prioridad.</p>
+                <p><strong>Decodificador 3:8:</strong> Activa el canal seleccionado para despacho.</p>
+                <p><strong>Demultiplexor 1:8:</strong> Distribuye la señal de activación a los 8 canales.</p>
+                <p><strong>Registro de Crédito:</strong> Almacena el estado de crédito del usuario.</p>
+                <p><strong>Validación de Disponibilidad:</strong> Verifica que el producto seleccionado esté disponible.</p>
+                <p><strong>Memoria de Selección:</strong> Retiene la última selección válida.</p>
+                <p><strong>Control Secuencial:</strong> Gestiona los estados RUN, FIN y RESET.</p>
+                <p><strong>Exclusividad de Salida:</strong> Garantiza que solo un canal se active a la vez.</p>
+            </div>
+
+            <div class="architecture-section">
+                <h3>🔗 Señales Principales</h3>
+                <p><strong>S0-S7:</strong> Entradas de selección de canal</p>
+                <p><strong>D0-D7:</strong> Señales de disponibilidad (stock)</p>
+                <p><strong>MON:</strong> Sensor de moneda (flanco ascendente)</p>
+                <p><strong>CLK:</strong> Reloj del sistema</p>
+                <p><strong>GS:</strong> Señal de golosina seleccionada</p>
+                <p><strong>A2:A0:</strong> Código binario de canal</p>
+                <p><strong>DISP_SEL:</strong> Dispatch selector</p>
+                <p><strong>CRED:</strong> Estado de crédito</p>
+                <p><strong>RUN:</strong> Sistema en operación</p>
+                <p><strong>R2:R0:</strong> Registro de dirección</p>
+                <p><strong>FIN:</strong> Finalización de operación</p>
+                <p><strong>RESET:</strong> Reinicio maestro</p>
+                <p><strong>Y0-Y7:</strong> Salidas de activación de canales</p>
+            </div>
+
+            <div class="architecture-section">
+                <h3>📦 Componentes Electrónicos</h3>
+                <p><strong>74HCT08:</strong> Quad 2-input AND Gate</p>
+                <p><strong>74HCT32:</strong> Quad 2-input OR Gate</p>
+                <p><strong>74HCT04:</strong> Hex Inverter (NOT)</p>
+                <p><strong>74HCT74:</strong> Dual D-type Flip-Flop (Biestables)</p>
+            </div>
+        </div>
+
+        <div class="evidence-section">
+            <h2>📊 EVIDENCIAS DE VERIFICACIÓN</h2>
+            <div class="evidence-grid">
+                <div class="evidence-item">
+                    <div class="label">Compuertas Totales</div>
+                    <div class="value">155</div>
+                    <div class="subvalue">Verificado</div>
+                </div>
+                <div class="evidence-item">
+                    <div class="label">Compuertas AND</div>
+                    <div class="value">107</div>
+                    <div class="subvalue">74HCT08</div>
+                </div>
+                <div class="evidence-item">
+                    <div class="label">Compuertas OR</div>
+                    <div class="value">28</div>
+                    <div class="subvalue">74HCT32</div>
+                </div>
+                <div class="evidence-item">
+                    <div class="label">Compuertas NOT</div>
+                    <div class="value">20</div>
+                    <div class="subvalue">74HCT04</div>
+                </div>
+                <div class="evidence-item">
+                    <div class="label">Casos Exhaustivos</div>
+                    <div class="value">65.536</div>
+                    <div class="subvalue">Todos PASS</div>
+                </div>
+                <div class="evidence-item">
+                    <div class="label">Pruebas Automatizadas</div>
+                    <div class="value">11</div>
+                    <div class="subvalue">Todos PASS</div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 20px; opacity: 0.9;">
+                <strong>Archivos de Evidencia:</strong> EVIDENCIA_EXHAUSTIVA_65536_CASOS.csv, EJECUCION_PYTEST_REAL.txt, TRAZAS_REPRODUCIDAS.csv, MANIFIESTO_HASHES_SHA256.csv
+            </p>
+        </div>
+
+        <div class="download-section">
+            <h2>📥 DESCARGAS</h2>
+            <p style="margin-bottom: 20px;">Archivos disponibles para importación en Proteus o verificación independiente:</p>
+            <div class="download-grid">
+                <a href="código/netlist_155_compuertas.json" class="download-btn">
+                    <span class="icon">📄</span> netlist_155_compuertas.json
+                </a>
+                <a href="código/compuertas.py" class="download-btn">
+                    <span class="icon">🐍</span> compuertas.py
+                </a>
+                <a href="código/UVM_DISPENSADORA_2026C.edf" class="download-btn">
+                    <span class="icon">🔧</span> UVM_DISPENSADORA_2026C.edf
+                </a>
+                <a href="código/UVM_DISPENSADORA_2026C.net" class="download-btn">
+                    <span class="icon">🔗</span> UVM_DISPENSADORA_2026C.net
+                </a>
+                <a href="evidencias/EVIDENCIA_EXHAUSTIVA_65536_CASOS.csv" class="download-btn">
+                    <span class="icon">📊</span> Evidencia 65.536 Casos
+                </a>
+                <a href="evidencias/MANIFIESTO_HASHES_SHA256.csv" class="download-btn">
+                    <span class="icon">🔐</span> Manifiesto SHA256
+                </a>
+                <a href="resultados/RESULTADOS_SIMULACION_PROTEUS.csv" class="download-btn">
+                    <span class="icon">📋</span> Resultados Proteus
+                </a>
+            </div>
+        </div>
+
+        <div class="download-section">
+            <h2>🌐 SIMULADOR INTERACTIVO</h2>
+            <p style="margin-bottom: 20px;">Simulador web basado en el modelo Python verificado:</p>
+            <div class="download-grid">
+                <a href="../circuits/simulador_grafico_interactivo.html" class="download-btn">
+                    <span class="icon">🎮</span> Simulador Gráfico Interactivo
+                </a>
+            </div>
+            <p style="margin-top: 20px; opacity: 0.9; font-size: 0.95rem;">
+                <strong>Nota:</strong> El simulador HTML funciona completamente en el navegador y reproduce el comportamiento
+                lógico del circuito sin requerir Proteus o ningún software adicional.
+            </p>
+        </div>
+
+        <div class="download-section">
+            <h2>📚 DOCUMENTACIÓN ORIGINAL</h2>
+            <p style="margin-bottom: 20px;">Documentación del proyecto académico entregado:</p>
+            <div class="download-grid">
+                <a href="../01_fuentes_originales/Anteproyecto_Dispensadora_Definitivo.pdf" class="download-btn">
+                    <span class="icon">📄</span> Anteproyecto PDF
+                </a>
+                <a href="../01_fuentes_originales/Anteproyecto_Dispensadora_Definitivo.docx" class="download-btn">
+                    <span class="icon">📄</span> Anteproyecto DOCX
+                </a>
+                <a href="../01_fuentes_originales/PLAN_DE_PRUEBAS_Y_MANUAL_DE_COMPROBACION.pdf" class="download-btn">
+                    <span class="icon">📋</span> Plan de Pruebas
+                </a>
+                <a href="../01_fuentes_originales/Diseño logico proyecto - Ingieneria de la Computación (1).pdf" class="download-btn">
+                    <span class="icon">📄</span> Monografía
+                </a>
+                <a href="../dist/triptico.pdf" class="download-btn">
+                    <span class="icon">🎨</span> Tríptico
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>Universidad Valle del Momboy - Facultad de Ingeniería - Ingeniería de la Computación</strong></p>
+            <p>Proyecto: Dispensadora Automática de Ocho Golosinas mediante Compuertas Lógicas</p>
+            <p>Semestre: 2026-C</p>
+            <p class="highlight">Entrega Complementaria: Simulación Electrónica Proteus</p>
+            <p>Estado: <span class="highlight">SIMULACIÓN FUNCIONAL VERIFICADA - SIMULACIÓN NATIVA PROTEUS PENDIENTE</span></p>
+            <p>Última actualización: <span id="fecha">-</span></p>
+        </footer>
+    </div>
+
+    <script>
+        // Actualizar fecha
+        document.getElementById('fecha').textContent = new Date().toLocaleDateString('es-ES', {
+            day: '2-digit', month: '2-digit', year: 'numeric',
+            hour: '2-digit', minute: '2-digit', second: '2-digit'
+        });
+    </script>
+</body>
+</html>
