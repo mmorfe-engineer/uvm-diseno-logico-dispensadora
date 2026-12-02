@@ -1,0 +1,134 @@
+================================================================================
+ENLACE DE ENTREGA - ENTREGA COMPLEMENTARIA
+Diseño Lógico I - 2026-C
+Universidad Valle del Momboy
+================================================================================
+
+Estudiantes: Martin Morfe.° / Martin Alejandro Carballo
+Proyecto: Dispensadora Automática de Ocho Golosinas mediante Compuertas Lógicas
+Asignatura: Diseño Lógico I - 2026-C
+
+================================================================================
+DESCRIPCIÓN DE LA ENTREGA
+================================================================================
+
+Entrega complementaria que incluye:
+
+1. MODELO LÓGICO VERIFICADO
+   - 155 compuertas lógicas (107 AND, 28 OR, 20 NOT)
+   - 41 circuitos integrados DIP-14
+   - 6 biestables D (74HCT74)
+   - 65.536 combinaciones booleanas validadas
+   - 11 pruebas automatizadas: 11/11 PASS
+
+2. ARCHIVOS DE MIGRACIÓN (EXPERIMENTALES)
+   - UVM_DISPENSADORA_2026C_CORREGIDO.edf
+   - UVM_DISPENSADORA_2026C_CORREGIDO.net
+   - conversor_edif_corregido.py
+   
+   NOTA: Estos archivos NO han sido validados en Proteus ISIS.
+   Se requieren entorno Windows + Proteus para su validación.
+
+3. PÁGINA WEB FUNCIONAL
+   - Visualización de arquitectura
+   - Resultados de validación
+   - Descargas de archivos
+   - Simulador HTML interactivo
+   
+   ESTADO: FUNCIONAL (verificado localmente)
+
+4. DOCUMENTACIÓN COMPLETA
+   - Documentación original preservada
+   - Evidencias de pruebas
+   - Informes técnicos
+
+================================================================================
+ARCHIVOS DISPONIBLES PARA CONSIGNAR
+================================================================================
+
+Ubicación local:
+📁 /home/bitcoinpapa/Descargas/UVM_PROTEUS_ENTREGA_FINAL/
+
+Archivos:
+1. UVM_SIMULACION_PROTEUS_ENTREGA_COMPLEMENTARIA_2026C.zip (8.5 MB)
+   - Contiene: 31 archivos organizados en estructura /proteus/
+   - Hash SHA256: Ver MANIFIESTO_SHA256.txt
+
+2. INFORME_FINAL.txt (este documento)
+   - Informe técnico detallado
+   - Resultados y limitaciones
+
+3. ENLACE_DE_ENTREGA.txt (este documento)
+   - Descripción y acceso
+
+4. MANIFIESTO_SHA256.txt
+   - Hashes de verificación de integridad
+
+================================================================================
+ACCESO DIRECTO AL REPOSITORIO
+================================================================================
+
+Repositorio Git:
+https://github.com/mmorfe-engineer/uvm-diseno-logico-dispensadora
+
+Branch: main
+Path: /proteus/
+
+Para acceder:
+1. Clonar el repositorio:
+   git clone https://github.com/mmorfe-engineer/uvm-diseno-logico-dispensadora.git
+
+2. Navegar a /proteus/simulador/index.html
+
+3. Abrir en navegador para ver la página web
+
+================================================================================
+ESTADO DE VERIFICACIÓN
+================================================================================
+
+✅ Modelo lógico: VERIFICADO (Python, 65.536 casos PASS)
+✅ Pruebas automatizadas: VERIFICADAS (pytest, 11/11 PASS)
+✅ Arquitectura: PRESERVADA
+✅ Documentación: COMPLETA
+✅ Página web: FUNCIONAL
+✅ Simulador HTML: FUNCIONAL
+
+⚠️  Archivos EDIF/Netlist: EXPERIMENTALES (no validados en Proteus)
+⚠️  GitHub Pages: NO VERIFICADO
+
+================================================================================
+INSTRUCCIONES PARA LA PROFESORA
+================================================================================
+
+1. Para evaluar la simulación funcional:
+   - Abrir /proteus/simulador/simulador_grafico_interactivo.html
+   - Funciona en cualquier navegador sin instalación
+   - Reproduce el comportamiento lógico del circuito
+
+2. Para verificar los resultados:
+   - Revisar EVIDENCIA_EXHAUSTIVA_65536_CASOS.csv
+   - Revisar EJECUCION_PYTEST_REAL.txt
+   - Verificar hashes con MANIFIESTO_SHA256.txt
+
+3. Para validar en Proteus (opcional):
+   - Importar UVM_DISPENSADORA_2026C_CORREGIDO.edf
+   - Requiere: Windows + Proteus ISIS + librerías TTL
+   - Estado: EXPERIMENTAL (no validado en este entorno)
+
+4. Para consignar:
+   - Presentar los archivos en /Descargas/UVM_PROTEUS_ENTREGA_FINAL/
+   - O acceder directamente al repositorio Git
+
+================================================================================
+NOTAS ACADÉMICAS
+================================================================================
+
+- El proyecto original NO ha sido modificado
+- La monografía, planos y documentación original se preservan
+- Esta es una entrega COMPLEMENTARIA que enfoca la simulación electrónica
+- Todas las afirmaciones están respaldadas por evidencia verificable
+- Las limitaciones técnicas se documentan explícitamente
+
+================================================================================
+FIN DEL DOCUMENTO
+================================================================================

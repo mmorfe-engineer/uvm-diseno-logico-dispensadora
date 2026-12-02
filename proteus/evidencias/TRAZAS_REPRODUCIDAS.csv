@@ -1,0 +1,22 @@
+﻿escenario;etapa;CRED;RUN;R;MON_ANT;Y_activas
+Venta 3;Reposo;0;0;0;0;estado posterior
+Venta 3;Moneda (CLK);1;0;0;1;ninguna
+Venta 3;Soltar moneda (CLK);1;0;0;0;ninguna
+Venta 3;Pulsar S3 (CLK);1;1;3;0;3
+Venta 3;FIN (CLK);0;0;3;0;ninguna
+Sin crédito;S2 sin moneda;0;0;0;0;ninguna
+Agotado;S4 sin existencia;1;0;0;0;ninguna
+Agotado;S2 disponible;1;1;2;0;2
+Prioridad;S1 + S5;1;1;5;0;5
+RESET sostenido;Moneda;1;0;0;1;estado posterior
+RESET sostenido;RESET con MON 1;0;0;0;1;ninguna
+RESET sostenido;Soltar RESET, MON sigue 1;0;0;0;1;ninguna
+RESET sostenido;Nuevo flanco de moneda;1;0;0;1;ninguna
+Ocho canales;S0;1;1;0;0;0
+Ocho canales;S1;1;1;1;0;1
+Ocho canales;S2;1;1;2;0;2
+Ocho canales;S3;1;1;3;0;3
+Ocho canales;S4;1;1;4;0;4
+Ocho canales;S5;1;1;5;0;5
+Ocho canales;S6;1;1;6;0;6
+Ocho canales;S7;1;1;7;0;7

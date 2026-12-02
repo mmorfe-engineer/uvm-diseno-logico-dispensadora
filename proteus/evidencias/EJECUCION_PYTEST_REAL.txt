@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/bitcoinpapa/projects/uvm-proteus-final/venv_pytest/bin/python
+cachedir: .pytest_cache
+rootdir: /home/bitcoinpapa/projects/uvm-proteus-final
+collecting ... collected 11 items
+
+evidencias_csv/UVM_EVIDENCIA_PRUEBAS_CSV_2026C/codigo/tests/test_estructura.py::test_red_valida_topologia PASSED [  9%]
+evidencias_csv/UVM_EVIDENCIA_PRUEBAS_CSV_2026C/codigo/tests/test_estructura.py::test_prioridad_256_patrones PASSED [ 18%]
+evidencias_csv/UVM_EVIDENCIA_PRUEBAS_CSV_2026C/codigo/tests/test_estructura.py::test_mux_2048_patrones PASSED [ 27%]
+evidencias_csv/UVM_EVIDENCIA_PRUEBAS_CSV_2026C/codigo/tests/test_estructura.py::test_dec_demux_8x2 PASSED [ 36%]
+evidencias_csv/UVM_EVIDENCIA_PRUEBAS_CSV_2026C/codigo/tests/test_estructura.py::test_sin_credito_ni_stock PASSED [ 45%]
+evidencias_csv/UVM_EVIDENCIA_PRUEBAS_CSV_2026C/codigo/tests/test_estructura.py::test_despacho_ocho_canales PASSED [ 54%]
+evidencias_csv/UVM_EVIDENCIA_PRUEBAS_CSV_2026C/codigo/tests/test_estructura.py::test_reset_con_moneda_sostenida_no_recarga PASSED [ 63%]
+evidencias_csv/UVM_EVIDENCIA_PRUEBAS_CSV_2026C/codigo/tests/test_estructura.py::test_coin_fin_simultaneos_reset_prioritario PASSED [ 72%]
+evidencias_csv/UVM_EVIDENCIA_PRUEBAS_CSV_2026C/codigo/tests/test_estructura.py::test_reset_prioridad_en_arranque PASSED [ 81%]
+evidencias_csv/UVM_EVIDENCIA_PRUEBAS_CSV_2026C/codigo/tests/test_estructura.py::test_salida_motor_inhibida_por_fin_reset PASSED [ 90%]
+evidencias_csv/UVM_EVIDENCIA_PRUEBAS_CSV_2026C/codigo/tests/test_estructura.py::test_digital_escenarios_65536 PASSED [100%]
+
+============================== 11 passed in 5.32s ==============================

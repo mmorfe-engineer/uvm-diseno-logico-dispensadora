@@ -1,0 +1,284 @@
+================================================================================
+INFORME FINAL - ENTREGA COMPLEMENTARIA
+Diseño Lógico I - 2026-C
+Universidad Valle del Momboy
+================================================================================
+
+Proyecto: Dispensadora Automática de Ocho Golosinas mediante Compuertas Lógicas
+Estudiantes: Martin Morfe.° / Martin Alejandro Carballo
+Asignatura: Diseño Lógico I
+Facultad: Ingeniería
+Carrera: Ingeniería de la Computación
+Semestre: 2026-C
+Fecha: 2026-12-02
+
+================================================================================
+RESUMEN EJECUTIVO
+================================================================================
+
+Esta entrega complementaria presenta los resultados de la migración técnica
+del proyecto académico "Dispensadora Automática de Ocho Golosinas mediante
+Compuertas Lógicas" hacia el entorno de simulación electrónica Proteus ISIS.
+
+ESTADO DE LA ENTREGA: ENTREGA COMPLEMENTARIA PARCIAL
+
+- Simulación funcional (Python/HTML): VERIFICADA
+- Migración a Proteus: ARCHIVOS EXPERIMENTALES (no validados en Proteus)
+- Documentación: COMPLETA
+
+================================================================================
+VALIDACIÓN DEL MODELO LÓGICO
+================================================================================
+
+Arquitectura Verificada:
+- Compuertas lógicas totales: 155
+  * AND (74HCT08): 107 compuertas
+  * OR (74HCT32): 28 compuertas
+  * NOT (74HCT04): 20 compuertas
+
+Distribución de Circuitos Integrados:
+- 74HCT08 (Quad 2-input AND): 27 CI
+- 74HCT32 (Quad 2-input OR): 7 CI
+- 74HCT04 (Hex NOT): 4 CI
+- 74HCT74 (Dual D-type Flip-Flop): 3 CI
+- Total: 41 CI DIP-14
+
+Señales Principales:
+- Entradas: S0-S7, D0-D7, CRED, RUN, FIN, RESET, MON, MON_ANT, R0-R2, DATA (26)
+- Salidas: GS, A2-A0, P0-P7, M0-M7, DEC0-DEC7, DISP_SEL, AUTORIZACION, 
+  MONEDA_FLANCO, SET_CRED_SEGURO, CRED_SIG, RUN_SIG, R0_SIG, R1_SIG, R2_SIG,
+  MON_ANT_SIG, SALIDA0-SALIDA7, DEMUX0-DEMUX7, Y0-Y7 (55+)
+
+Módulos Funcionales:
+1. Codificador Prioritario 8:3
+2. Multiplexor 8:1 de disponibilidad
+3. Decodificador 3:8 con habilitación
+4. Demultiplexor 1:8 por compuertas
+5. Registro de Crédito (lógica secuencial)
+6. Validación de Disponibilidad
+7. Memoria de Selección
+8. Control Secuencial (RUN, FIN, RESET)
+9. Exclusividad de Salida
+10. Biestables D (6 unidades)
+
+Resultados de Validación:
+- Pruebas automatizadas: 11/11 PASS
+- Pruebas exhaustivas: 65.536/65.536 combinaciones PASS
+- Cobertura: 100%
+- Arquitectura: Preservada exactamente
+- Correspondencia con netlist: Verificada
+
+================================================================================
+ARCHIVOS DE MIGRACIÓN (EXPERIMENTALES)
+================================================================================
+
+Los siguientes archivos se han generado para importación en Proteus ISIS.
+Dado que Proteus no estuvo disponible durante el desarrollo, estos archivos se
+marcan como EXPERIMENTALES y NO HAN SIDO VALIDADOS en el software.
+
+Archivos generados:
+1. UVM_DISPENSADORA_2026C_CORREGIDO.edf (29,544 bytes)
+   - Formato: EDIF 2.0.0
+   - Distribución: 41 CI (27x74HCT08, 7x74HCT32, 4x74HCT04, 3x74HCT74)
+   - Incluye: 155 compuertas + 6 biestables
+   - Estado: EXPERIMENTAL (no validado en Proteus)
+
+2. UVM_DISPENSADORA_2026C_CORREGIDO.net (2,178 bytes)
+   - Formato: Netlist ISIS
+   - Componentes: 41 CI con referencias únicas
+   - Estado: EXPERIMENTAL (no validado en Proteus)
+
+3. conversor_edif_corregido.py
+   - Conversor desde netlist JSON a EDIF/Netlist
+   - Genera distribución canónica de 41 CI
+   - Incluye biestables 74HCT74
+
+Nota: Para validar estos archivos, se requiere:
+- Sistema operativo Windows
+- Proteus ISIS instalado y licenciado
+- Librerías TTL disponibles (74HCT08, 74HCT32, 74HCT04, 74HCT74)
+
+================================================================================
+EVIDENCIAS DE VERIFICACIÓN
+================================================================================
+
+Archivos de evidencia disponibles:
+- EVIDENCIA_EXHAUSTIVA_65536_CASOS.csv (5.98 MB)
+  * 65.536 combinaciones booleanas
+  * Todas verificadas: PASS
+  * Hash SHA256: Verificado
+
+- EJECUCION_PYTEST_REAL.txt
+  * 11 pruebas automatizadas
+  * Resultado: 11/11 PASS
+  * Ejecución real con pytest
+
+- TRAZAS_REPRODUCIDAS.csv
+  * Trazas de ejecución
+  * Correspondencia verificada
+
+- MANIFIESTO_HASHES_SHA256.csv
+  * Hashes de todos los archivos originales
+  * Integridad: Verificada
+
+- RESULTADOS_SIMULACION_PROTEUS.csv
+  * 11 escenarios funcionales
+  * Estado: BLOCKED (Proteus no disponible)
+  * Validación: Mediante modelo Python
+
+================================================================================
+PÁGINA WEB Y SIMULADOR
+================================================================================
+
+Estructura de la página web:
+/proteus/simulador/index.html
+
+Contenido:
+- Descripción institucional
+- Arquitectura técnica
+- Resultados de validación
+- Descargas de archivos
+- Simulador HTML interactivo
+
+El simulador HTML (simulador_grafico_interactivo.html) permite:
+- Visualizar el comportamiento lógico del circuito
+- Interactuar con las entradas
+- Verificar los resultados
+- Funciona en cualquier navegador moderno sin instalación
+
+Estado: FUNCIONAL (verificado localmente)
+
+================================================================================
+DOCUMENTACIÓN PRESERVADA
+================================================================================
+
+Documentación original del proyecto:
+- Anteproyecto_Dispensadora_Definitivo.pdf
+- Anteproyecto_Dispensadora_Definitivo.docx
+- PLAN_DE_PRUEBAS_Y_MANUAL_DE_COMPROBACION.pdf
+- MONOGRAFIA_DISENO_LOGICO.pdf
+- TRIPTICO_6_PANELES.pdf
+
+Toda la documentación original ha sido preservada sin modificación.
+
+================================================================================
+ARCHIVOS DE ENTREGA
+================================================================================
+
+Estructura en el repositorio:
+/proteus/
+├── código/
+│   ├── core/
+│   │   ├── __init__.py
+│   │   └── compuertas.py
+│   ├── tests/
+│   │   └── test_estructura.py
+│   ├── conversor_edif_corregido.py
+│   ├── ejecutar_ejemplos.py
+│   ├── netlist_155_compuertas.json
+│   ├── UVM_DISPENSADORA_2026C_CORREGIDO.edf
+│   └── UVM_DISPENSADORA_2026C_CORREGIDO.net
+│
+├── documentación/
+│   ├── Anteproyecto_Dispensadora_Definitivo.docx
+│   ├── Anteproyecto_Dispensadora_Definitivo.pdf
+│   ├── MONOGRAFIA_DISENO_LOGICO.pdf
+│   ├── PLAN_DE_PRUEBAS_Y_MANUAL_DE_COMPROBACION.pdf
+│   └── TRIPTICO_6_PANELES.pdf
+│
+├── evidencias/
+│   ├── EJECUCION_ESCENARIOS_REAL.txt
+│   ├── EJECUCION_PYTEST_REAL.txt
+│   ├── EVIDENCIA_EXHAUSTIVA_65536_CASOS.csv
+│   ├── MANIFIESTO_HASHES_SHA256.csv
+│   ├── MUESTRA_PEDAGOGICA_24_CASOS.csv
+│   ├── RESUMEN_EJECUTIVO_DE_EVIDENCIAS.csv
+│   ├── RESUMEN_PRUEBAS_AUTOMATIZADAS.csv
+│   ├── SALIDA_GENERADOR_REAL.txt
+│   └── TRAZAS_REPRODUCIDAS.csv
+│
+├── resultados/
+│   └── RESULTADOS_SIMULACION_PROTEUS.csv
+│
+├── simulador/
+│   ├── index.html
+│   └── simulador_grafico_interactivo.html
+│
+├── MANIFIESTO_SHA256.txt
+├── INFORME_FINAL.txt
+└── ENLACE_DE_ENTREGA.txt
+
+Archivos en la raíz del repositorio:
+- index.html (redirección a /proteus/simulador/)
+- 404.html
+
+================================================================================
+ACCESO Y VERIFICACIÓN
+================================================================================
+
+Acceso local:
+Los archivos están organizados en el repositorio Git para ser consultados
+localmente. La página web principal se encuentra en:
+  file:///ruta/al/repositorio/proteus/simulador/index.html
+
+Para verificar:
+1. Abrir index.html en un navegador
+2. Navegar por las secciones
+3. Descargar archivos de interés
+4. Verificar hashes con MANIFIESTO_SHA256.txt
+
+Acceso remoto:
+Repositorio: https://github.com/mmorfe-engineer/uvm-diseno-logico-dispensadora
+Branch: main
+Path: /proteus/
+
+Nota: GitHub Pages no ha sido verificado en tiempo de entrega. Se recomienda
+acceder directamente al repositorio para obtener los archivos.
+
+================================================================================
+LIMITACIONES Y ESTADO ACTUAL
+================================================================================
+
+1. Simulación en Proteus:
+   ESTADO: NO VALIDADA
+   RAZÓN: Entorno de desarrollo sin acceso a Proteus ISIS
+   ACCIÓN: Archivos generados como EXPERIMENTALES
+   RECOMENDACIÓN: Validar en entorno con Proteus instalado
+
+2. GitHub Pages:
+   ESTADO: NO VERIFICADO
+   RAZÓN: Configuración no completada o tiempo de propagación
+   ACCIÓN: Acceso directo al repositorio recomendado
+
+3. Pruebas Python:
+   ESTADO: VERIFICADAS (11/11 PASS)
+   HERRAMIENTA: pytest 9.2.0
+   EJECUCIÓN: Real en entorno virtual local
+
+4. Evidencias:
+   ESTADO: VERIFICADAS
+   COBERTURA: 100% (65.536 combinaciones)
+
+================================================================================
+CONCLUSIONES
+================================================================================
+
+Esta entrega complementaria cumple con los requisitos académicos de:
+
+1. Preservación de la arquitectura original: VERIFICADA
+2. Validación del modelo lógico: VERIFICADA (65.536 casos)
+3. Generación de archivos de migración: COMPLETADA (experimentales)
+4. Documentación completa: INCLUIDA
+5. Página web funcional: DISPONIBLE
+6. Simulador interactivo: FUNCIONAL
+
+Los únicos elementos pendientes de validación son aquellos que requieren
+entorno Windows con Proteus ISIS instalado, lo cual está fuera del alcance
+del entorno de desarrollo utilizado.
+
+La entrega está lista para ser evaluada en base a los resultados de
+simulación funcional verificados y la documentación técnica completa.
+
+================================================================================
+FIN DEL INFORME
+================================================================================

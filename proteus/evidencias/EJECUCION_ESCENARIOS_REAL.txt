@@ -1,0 +1,22 @@
+EJEMPLOS DEL MODELO BOOLEANO IDEAL · Todos los criterios de ejemplo coinciden
+Venta 3          | Reposo                            | CRED=0 RUN=0 R=0 Y=estado posterior
+Venta 3          | Moneda (CLK)                      | CRED=1 RUN=0 R=0 Y=ninguna
+Venta 3          | Soltar moneda (CLK)               | CRED=1 RUN=0 R=0 Y=ninguna
+Venta 3          | Pulsar S3 (CLK)                   | CRED=1 RUN=1 R=3 Y=3
+Venta 3          | FIN (CLK)                         | CRED=0 RUN=0 R=3 Y=ninguna
+Sin crédito      | S2 sin moneda                     | CRED=0 RUN=0 R=0 Y=ninguna
+Agotado          | S4 sin existencia                 | CRED=1 RUN=0 R=0 Y=ninguna
+Agotado          | S2 disponible                     | CRED=1 RUN=1 R=2 Y=2
+Prioridad        | S1 + S5                           | CRED=1 RUN=1 R=5 Y=5
+RESET sostenido  | Moneda                            | CRED=1 RUN=0 R=0 Y=estado posterior
+RESET sostenido  | RESET con MON 1                   | CRED=0 RUN=0 R=0 Y=ninguna
+RESET sostenido  | Soltar RESET, MON sigue 1         | CRED=0 RUN=0 R=0 Y=ninguna
+RESET sostenido  | Nuevo flanco de moneda            | CRED=1 RUN=0 R=0 Y=ninguna
+Ocho canales     | S0                                | CRED=1 RUN=1 R=0 Y=0
+Ocho canales     | S1                                | CRED=1 RUN=1 R=1 Y=1
+Ocho canales     | S2                                | CRED=1 RUN=1 R=2 Y=2
+Ocho canales     | S3                                | CRED=1 RUN=1 R=3 Y=3
+Ocho canales     | S4                                | CRED=1 RUN=1 R=4 Y=4
+Ocho canales     | S5                                | CRED=1 RUN=1 R=5 Y=5
+Ocho canales     | S6                                | CRED=1 RUN=1 R=6 Y=6
+Ocho canales     | S7                                | CRED=1 RUN=1 R=7 Y=7
