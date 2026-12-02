@@ -1,0 +1,156 @@
+Seccion,Compuerta_ID,Tipo,Entradas,Salida
+Codificador 8:3 de prioridad,g001,OR,S6|S7,g001
+Codificador 8:3 de prioridad,g002,OR,S5|g001,g002
+Codificador 8:3 de prioridad,g003,OR,S4|g002,g003
+Codificador 8:3 de prioridad,g004,OR,S3|g003,g004
+Codificador 8:3 de prioridad,g005,OR,S2|g004,g005
+Codificador 8:3 de prioridad,g006,OR,S1|g005,g006
+Codificador 8:3 de prioridad,g007,NOT,g006,g007
+Codificador 8:3 de prioridad,g008,AND,S0|g007,g008
+Codificador 8:3 de prioridad,g009,NOT,g005,g009
+Codificador 8:3 de prioridad,g010,AND,S1|g009,g010
+Codificador 8:3 de prioridad,g011,NOT,g004,g011
+Codificador 8:3 de prioridad,g012,AND,S2|g011,g012
+Codificador 8:3 de prioridad,g013,NOT,g003,g013
+Codificador 8:3 de prioridad,g014,AND,S3|g013,g014
+Codificador 8:3 de prioridad,g015,NOT,g002,g015
+Codificador 8:3 de prioridad,g016,AND,S4|g015,g016
+Codificador 8:3 de prioridad,g017,NOT,g001,g017
+Codificador 8:3 de prioridad,g018,AND,S5|g017,g018
+Codificador 8:3 de prioridad,g019,NOT,S7,g019
+Codificador 8:3 de prioridad,g020,AND,S6|g019,g020
+Codificador 8:3 de prioridad,g021,OR,S0|g006,g021
+Codificador 8:3 de prioridad,g022,OR,g016|g018,g022
+Codificador 8:3 de prioridad,g023,OR,g020|S7,g023
+Codificador 8:3 de prioridad,g024,OR,g022|g023,g024
+Codificador 8:3 de prioridad,g025,OR,g012|g014,g025
+Codificador 8:3 de prioridad,g026,OR,g020|S7,g026
+Codificador 8:3 de prioridad,g027,OR,g025|g026,g027
+Codificador 8:3 de prioridad,g028,OR,g010|g014,g028
+Codificador 8:3 de prioridad,g029,OR,g018|S7,g029
+Codificador 8:3 de prioridad,g030,OR,g028|g029,g030
+Decodificador y minterminos compartidos,g031,NOT,g030,g031
+Decodificador y minterminos compartidos,g032,NOT,g027,g032
+Decodificador y minterminos compartidos,g033,NOT,g024,g033
+Decodificador y minterminos compartidos,g034,AND,g031|g032,g034
+Decodificador y minterminos compartidos,g035,AND,g034|g033,g035
+Decodificador y minterminos compartidos,g036,AND,g030|g032,g036
+Decodificador y minterminos compartidos,g037,AND,g036|g033,g037
+Decodificador y minterminos compartidos,g038,AND,g031|g027,g038
+Decodificador y minterminos compartidos,g039,AND,g038|g033,g039
+Decodificador y minterminos compartidos,g040,AND,g030|g027,g040
+Decodificador y minterminos compartidos,g041,AND,g040|g033,g041
+Decodificador y minterminos compartidos,g042,AND,g031|g032,g042
+Decodificador y minterminos compartidos,g043,AND,g042|g024,g043
+Decodificador y minterminos compartidos,g044,AND,g030|g032,g044
+Decodificador y minterminos compartidos,g045,AND,g044|g024,g045
+Decodificador y minterminos compartidos,g046,AND,g031|g027,g046
+Decodificador y minterminos compartidos,g047,AND,g046|g024,g047
+Decodificador y minterminos compartidos,g048,AND,g030|g027,g048
+Decodificador y minterminos compartidos,g049,AND,g048|g024,g049
+Multiplexor 8:1 de disponibilidad,g050,AND,D0|g035,g050
+Multiplexor 8:1 de disponibilidad,g051,AND,D1|g037,g051
+Multiplexor 8:1 de disponibilidad,g052,AND,D2|g039,g052
+Multiplexor 8:1 de disponibilidad,g053,AND,D3|g041,g053
+Multiplexor 8:1 de disponibilidad,g054,AND,D4|g043,g054
+Multiplexor 8:1 de disponibilidad,g055,AND,D5|g045,g055
+Multiplexor 8:1 de disponibilidad,g056,AND,D6|g047,g056
+Multiplexor 8:1 de disponibilidad,g057,AND,D7|g049,g057
+Multiplexor 8:1 de disponibilidad,g058,OR,g050|g051,g058
+Multiplexor 8:1 de disponibilidad,g059,OR,g052|g053,g059
+Multiplexor 8:1 de disponibilidad,g060,OR,g054|g055,g060
+Multiplexor 8:1 de disponibilidad,g061,OR,g056|g057,g061
+Multiplexor 8:1 de disponibilidad,g062,OR,g058|g059,g062
+Multiplexor 8:1 de disponibilidad,g063,OR,g060|g061,g063
+Multiplexor 8:1 de disponibilidad,g064,OR,g062|g063,g064
+Multiplexor 8:1 de disponibilidad,g065,AND,g064|g021,g065
+Decodificador 3:8 con habilitación,g066,AND,g021|g035,g066
+Decodificador 3:8 con habilitación,g067,AND,g021|g037,g067
+Decodificador 3:8 con habilitación,g068,AND,g021|g039,g068
+Decodificador 3:8 con habilitación,g069,AND,g021|g041,g069
+Decodificador 3:8 con habilitación,g070,AND,g021|g043,g070
+Decodificador 3:8 con habilitación,g071,AND,g021|g045,g071
+Decodificador 3:8 con habilitación,g072,AND,g021|g047,g072
+Decodificador 3:8 con habilitación,g073,AND,g021|g049,g073
+Control secuencial: lógica de estado próximo,g074,NOT,RUN,g074
+Control secuencial: lógica de estado próximo,g075,NOT,FIN,g075
+Control secuencial: lógica de estado próximo,g076,NOT,RESET,g076
+Control secuencial: lógica de estado próximo,g077,AND,g075|g076,g077
+Control secuencial: lógica de estado próximo,g078,AND,g074|g077,g078
+Control secuencial: lógica de estado próximo,g079,AND,CRED|g065,g079
+Control secuencial: lógica de estado próximo,g080,AND,g079|g078,g080
+Control secuencial: lógica de estado próximo,g081,NOT,MON_ANT,g081
+Control secuencial: lógica de estado próximo,g082,AND,MON|g081,g082
+Control secuencial: lógica de estado próximo,g083,AND,g082|g078,g083
+Control secuencial: lógica de estado próximo,g084,OR,CRED|g083,g084
+Control secuencial: lógica de estado próximo,g085,AND,g075|g076,g085
+Control secuencial: lógica de estado próximo,g086,AND,g084|g085,g086
+Control secuencial: lógica de estado próximo,g087,OR,RUN|g080,g087
+Control secuencial: lógica de estado próximo,g088,AND,g075|g076,g088
+Control secuencial: lógica de estado próximo,g089,AND,g087|g088,g089
+Control secuencial: lógica de estado próximo,g090,AND,g080|g030,g090
+Control secuencial: lógica de estado próximo,g091,NOT,g080,g091
+Control secuencial: lógica de estado próximo,g092,AND,g091|R0,g092
+Control secuencial: lógica de estado próximo,g093,OR,g090|g092,g093
+Control secuencial: lógica de estado próximo,g094,AND,g076|g093,g094
+Control secuencial: lógica de estado próximo,g095,AND,g080|g027,g095
+Control secuencial: lógica de estado próximo,g096,NOT,g080,g096
+Control secuencial: lógica de estado próximo,g097,AND,g096|R1,g097
+Control secuencial: lógica de estado próximo,g098,OR,g095|g097,g098
+Control secuencial: lógica de estado próximo,g099,AND,g076|g098,g099
+Control secuencial: lógica de estado próximo,g100,AND,g080|g024,g100
+Control secuencial: lógica de estado próximo,g101,NOT,g080,g101
+Control secuencial: lógica de estado próximo,g102,AND,g101|R2,g102
+Control secuencial: lógica de estado próximo,g103,OR,g100|g102,g103
+Control secuencial: lógica de estado próximo,g104,AND,g076|g103,g104
+Demultiplexor 1:8 por compuertas,g105,NOT,R0,g105
+Demultiplexor 1:8 por compuertas,g106,NOT,R1,g106
+Demultiplexor 1:8 por compuertas,g107,NOT,R2,g107
+Demultiplexor 1:8 por compuertas,g108,AND,g105|g106,g108
+Demultiplexor 1:8 por compuertas,g109,AND,g108|g107,g109
+Demultiplexor 1:8 por compuertas,g110,AND,R0|g106,g110
+Demultiplexor 1:8 por compuertas,g111,AND,g110|g107,g111
+Demultiplexor 1:8 por compuertas,g112,AND,g105|R1,g112
+Demultiplexor 1:8 por compuertas,g113,AND,g112|g107,g113
+Demultiplexor 1:8 por compuertas,g114,AND,R0|R1,g114
+Demultiplexor 1:8 por compuertas,g115,AND,g114|g107,g115
+Demultiplexor 1:8 por compuertas,g116,AND,g105|g106,g116
+Demultiplexor 1:8 por compuertas,g117,AND,g116|R2,g117
+Demultiplexor 1:8 por compuertas,g118,AND,R0|g106,g118
+Demultiplexor 1:8 por compuertas,g119,AND,g118|R2,g119
+Demultiplexor 1:8 por compuertas,g120,AND,g105|R1,g120
+Demultiplexor 1:8 por compuertas,g121,AND,g120|R2,g121
+Demultiplexor 1:8 por compuertas,g122,AND,R0|R1,g122
+Demultiplexor 1:8 por compuertas,g123,AND,g122|R2,g123
+Demultiplexor 1:8 por compuertas,g124,AND,g109|DATA,g124
+Demultiplexor 1:8 por compuertas,g125,AND,g109|RUN,g125
+Demultiplexor 1:8 por compuertas,g126,AND,g075|g076,g126
+Demultiplexor 1:8 por compuertas,g127,AND,g125|g126,g127
+Demultiplexor 1:8 por compuertas,g128,AND,g111|DATA,g128
+Demultiplexor 1:8 por compuertas,g129,AND,g111|RUN,g129
+Demultiplexor 1:8 por compuertas,g130,AND,g075|g076,g130
+Demultiplexor 1:8 por compuertas,g131,AND,g129|g130,g131
+Demultiplexor 1:8 por compuertas,g132,AND,g113|DATA,g132
+Demultiplexor 1:8 por compuertas,g133,AND,g113|RUN,g133
+Demultiplexor 1:8 por compuertas,g134,AND,g075|g076,g134
+Demultiplexor 1:8 por compuertas,g135,AND,g133|g134,g135
+Demultiplexor 1:8 por compuertas,g136,AND,g115|DATA,g136
+Demultiplexor 1:8 por compuertas,g137,AND,g115|RUN,g137
+Demultiplexor 1:8 por compuertas,g138,AND,g075|g076,g138
+Demultiplexor 1:8 por compuertas,g139,AND,g137|g138,g139
+Demultiplexor 1:8 por compuertas,g140,AND,g117|DATA,g140
+Demultiplexor 1:8 por compuertas,g141,AND,g117|RUN,g141
+Demultiplexor 1:8 por compuertas,g142,AND,g075|g076,g142
+Demultiplexor 1:8 por compuertas,g143,AND,g141|g142,g143
+Demultiplexor 1:8 por compuertas,g144,AND,g119|DATA,g144
+Demultiplexor 1:8 por compuertas,g145,AND,g119|RUN,g145
+Demultiplexor 1:8 por compuertas,g146,AND,g075|g076,g146
+Demultiplexor 1:8 por compuertas,g147,AND,g145|g146,g147
+Demultiplexor 1:8 por compuertas,g148,AND,g121|DATA,g148
+Demultiplexor 1:8 por compuertas,g149,AND,g121|RUN,g149
+Demultiplexor 1:8 por compuertas,g150,AND,g075|g076,g150
+Demultiplexor 1:8 por compuertas,g151,AND,g149|g150,g151
+Demultiplexor 1:8 por compuertas,g152,AND,g123|DATA,g152
+Demultiplexor 1:8 por compuertas,g153,AND,g123|RUN,g153
+Demultiplexor 1:8 por compuertas,g154,AND,g075|g076,g154
+Demultiplexor 1:8 por compuertas,g155,AND,g153|g154,g155

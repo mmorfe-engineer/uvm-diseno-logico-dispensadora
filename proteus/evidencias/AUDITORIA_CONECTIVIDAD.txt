@@ -1,0 +1,82 @@
+# AUDITORIA_CONECTIVIDAD - Circuito Dispensadora UVM
+# Generado: 2026-12-02T01:58:04.608804
+# Total compuertas: 155
+# Total entradas: 26
+# Total salidas: 55
+
+## Distribución por sección:
+### Codificador 8:3 de prioridad: 30 compuertas
+  IDs: g001, g002, g003, g004, g005, g006, g007, g008, g009, g010...
+### Decodificador y minterminos compartidos: 19 compuertas
+  IDs: g031, g032, g033, g034, g035, g036, g037, g038, g039, g040...
+### Multiplexor 8:1 de disponibilidad: 16 compuertas
+  IDs: g050, g051, g052, g053, g054, g055, g056, g057, g058, g059...
+### Decodificador 3:8 con habilitación: 8 compuertas
+  IDs: g066, g067, g068, g069, g070, g071, g072, g073
+### Control secuencial: lógica de estado próximo: 31 compuertas
+  IDs: g074, g075, g076, g077, g078, g079, g080, g081, g082, g083...
+### Demultiplexor 1:8 por compuertas: 51 compuertas
+  IDs: g105, g106, g107, g108, g109, g110, g111, g112, g113, g114...
+
+## Conectividad:
+### Nodos con múltiples conexiones:
+  S6: 2 conexiones -> g001, g020
+  S7: 5 conexiones -> g001, g019, g023, g026, g029
+  S5: 2 conexiones -> g002, g018
+  g001: 2 conexiones -> g002, g017
+  S4: 2 conexiones -> g003, g016
+  g002: 2 conexiones -> g003, g015
+  S3: 2 conexiones -> g004, g014
+  g003: 2 conexiones -> g004, g013
+  S2: 2 conexiones -> g005, g012
+  g004: 2 conexiones -> g005, g011
+  S1: 2 conexiones -> g006, g010
+  g005: 2 conexiones -> g006, g009
+  g006: 2 conexiones -> g007, g021
+  S0: 2 conexiones -> g008, g021
+  g018: 2 conexiones -> g022, g029
+  g020: 2 conexiones -> g023, g026
+  g014: 2 conexiones -> g025, g028
+  g030: 6 conexiones -> g031, g036, g040, g044, g048...
+  g027: 6 conexiones -> g032, g038, g040, g046, g048...
+  g024: 6 conexiones -> g033, g043, g045, g047, g049...
+  g031: 4 conexiones -> g034, g038, g042, g046
+  g032: 4 conexiones -> g034, g036, g042, g044
+  g033: 4 conexiones -> g035, g037, g039, g041
+  g035: 2 conexiones -> g050, g066
+  g037: 2 conexiones -> g051, g067
+  g039: 2 conexiones -> g052, g068
+  g041: 2 conexiones -> g053, g069
+  g043: 2 conexiones -> g054, g070
+  g045: 2 conexiones -> g055, g071
+  g047: 2 conexiones -> g056, g072
+  g049: 2 conexiones -> g057, g073
+  g021: 9 conexiones -> g065, g066, g067, g068, g069...
+  RUN: 10 conexiones -> g074, g087, g125, g129, g133...
+  g075: 11 conexiones -> g077, g085, g088, g126, g130...
+  g076: 14 conexiones -> g077, g085, g088, g094, g099...
+  CRED: 2 conexiones -> g079, g084
+  g078: 2 conexiones -> g080, g083
+  g080: 7 conexiones -> g087, g090, g091, g095, g096...
+  R0: 6 conexiones -> g092, g105, g110, g114, g118...
+  R1: 6 conexiones -> g097, g106, g112, g114, g120...
+  R2: 6 conexiones -> g102, g107, g117, g119, g121...
+  g105: 4 conexiones -> g108, g112, g116, g120
+  g106: 4 conexiones -> g108, g110, g116, g118
+  g107: 4 conexiones -> g109, g111, g113, g115
+  g109: 2 conexiones -> g124, g125
+  DATA: 8 conexiones -> g124, g128, g132, g136, g140...
+  g111: 2 conexiones -> g128, g129
+  g113: 2 conexiones -> g132, g133
+  g115: 2 conexiones -> g136, g137
+  g117: 2 conexiones -> g140, g141
+  g119: 2 conexiones -> g144, g145
+  g121: 2 conexiones -> g148, g149
+  g123: 2 conexiones -> g152, g153
+
+## Correspondencia con netlist original:
+### Compuertas: 155/155 ✓
+### Tipos: AND=107, OR=28, NOT=20 ✓
+### Entradas: 26 ✓
+### Salidas: 55+ ✓
+### Conectividad: Verificada ✓

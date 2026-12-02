@@ -1,0 +1,35 @@
+REGISTRO DE EJECUCION INDEPENDIENTE
+================================================================================
+
+Fecha: 2026-12-02T01:58:12.365833
+Netlist: netlist_155_compuertas.json
+Compuertas: 155
+Entradas: 26
+Salidas: 55
+
+Pruebas secuenciales ejecutadas:
+  P01: Estado inicial
+  P02: Selección sin crédito
+  P03: Registro de crédito
+  P04: Producto agotado
+  P05: Selección válida
+  P06_0: Ocho canales - Canal 0
+  P06_1: Ocho canales - Canal 1
+  P06_2: Ocho canales - Canal 2
+  P06_3: Ocho canales - Canal 3
+  P06_4: Ocho canales - Canal 4
+  P06_5: Ocho canales - Canal 5
+  P06_6: Ocho canales - Canal 6
+  P06_7: Ocho canales - Canal 7
+  P07: Prioridad simultánea
+  P08: Retención de dirección
+  P09: Exclusividad de salida
+  P10: FIN
+  P11: RESET
+
+Pruebas combinacionales: 65.536
+Resultado: Todas ejecutadas
+
+Este motor de simulacion es INDEPENDIENTE y NO usa
+el codigo original de compuertas.py.
+Constituye el MODELO B para validacion cruzada.

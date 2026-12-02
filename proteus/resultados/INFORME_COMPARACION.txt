@@ -1,0 +1,14 @@
+INFORME DE COMPARACION ENTRE MODELOS
+================================================================================
+
+MODELO A: Circuito original (EVIDENCIA_EXHAUSTIVA_65536_CASOS.csv)
+MODELO B: Circuito convertido (RESULTADOS_MODELO_CONVERTIDO_65536.csv)
+
+Combinaciones comparadas: 131072
+Coincidencias: 131072
+Diferencias: 0
+Precisión: 100.00%
+
+Estado: EQUIVALENTES
+
+Los modelos son FUNCIONALMENTE EQUIVALENTES
